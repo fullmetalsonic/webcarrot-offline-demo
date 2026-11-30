@@ -7,8 +7,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 // Frozen oracles from openpilot/selfdrive/carrot at this official commit.
-const OFFICIAL_SHA = '8391409993343755de87040ab12cb71d0815c9aa';
-const OFFICIAL_PARAM_COUNT = 217;
+const OFFICIAL_SHA = '2c380c9bec3a05a547e259f0717d3f0e029b3fe1';
+const OFFICIAL_PARAM_COUNT = 223;
 // web/js/pages/setting.js:781 and web/src/ui/components/numeric_stepper/numeric_stepper.js:18.
 // Official config.py UNIT_CYCLE; this is the actual increment, not p.unit times it.
 const EXPECTED_STEPS = [1, 2, 5, 10, 50, 100];
@@ -16,7 +16,7 @@ const SETTING_CONTROL_KINDS = ["toggle", "segmented", "select", "slider"];
 const TESLA_FEATURES = ['TeslaAutoTurnSignals', 'TeslaCanTrafficStop', 'TeslaManualLaneSignals', 'TeslaModelDesireSignals', 'TeslaModelPathSignals', 'TeslaAutoSpeedLimit'];
 const WEEKLY_TOGGLES = ['ManualTurnIndicator', ...TESLA_FEATURES.slice(1), 'CanfdBlinkerKick'];
 // Source classification: pinned common/params_keys.h intersected with the settings schema.
-const NATIVE_INT_KEYS = `AChangeCostStarting AdjustLaneOffset AlwaysLateral ApplyModelSpeed AutoBlinkerControl AutoCruiseControl AutoCurveSpeedFactor AutoCurveSpeedLowerLimit AutoEngage AutoGasCancelSpeed AutoGasSyncSpeed AutoGasTokSpeed AutoNaviCountDownMode AutoNaviRearCameraHoldDistance AutoNaviSpeedBumpEndDistance AutoNaviSpeedBumpSpeed AutoNaviSpeedBumpTime AutoNaviSpeedCtrlEnd AutoNaviSpeedCtrlMode AutoNaviSpeedDecelRate AutoNaviSpeedSafetyFactor AutoRoadSpeedAdjust AutoRoadSpeedLimitOffset AutoSpeedUptoRoadSpeedLimit AutoTurnControl AutoTurnControlRightLaneChange AutoTurnControlSpeedTurn AutoTurnControlTurnEnd AutoTurnMapChange BlinkerLatchedTurn CameraYawTrimDeg CancelButtonMode CanfdBlinkerKickMode CanfdBlinkerTest CanfdDebug CanfdHDA2 CarrotCruiseAtcDecel CarrotCruiseDecel CarrotTireTrajectory CcncClusterDisplay CcncTrafficBackground CenterToFrontRatio ClusterHud ClusterHudBrightness ClusterHudCameraViewMode ClusterHudDebug ClusterHudEncoder ClusterHudMirror ClusterHudOrientation ClusterHudPanelLayout ClusterHudRadarDisplay ClusterHudRadarInfo ClusterHudRadarSourceColor ClusterHudScreenMode ClusterHudTheme ClusterNaviMapFps ClusterNaviMapTheme ClusterNaviMapType CommaPedalEnabled CruiseButtonLongDelay CruiseButtonMode CruiseButtonTest1 CruiseButtonTest2 CruiseButtonTest3 CruiseCoastingPercent CruiseEcoControl CruiseGapLevels CruiseMaxVals0 CruiseMaxVals1 CruiseMaxVals2 CruiseMaxVals3 CruiseMaxVals4 CruiseMaxVals5 CruiseMaxVals6 CruiseOnDist CruiseSpeed1 CruiseSpeed2 CruiseSpeed3 CruiseSpeed4 CruiseSpeed5 CruiseSpeedUnit CruiseSpeedUnitBasic CustomSR CustomSteerDeltaDown CustomSteerDeltaDownLC CustomSteerDeltaUp CustomSteerDeltaUpLC CustomSteerMax DisableMinSteerSpeed DriverMonitoringMode DynamicTFollowLC EnableCornerRadar EnableRadarTracks HDPuse HapticFeedbackWhenSpeedCamera HardwareC3xLite HotspotOnBoot HyundaiCameraSCC IsLdwsCar LaneChangeBsd LaneChangeDelay LaneChangeNeedTorque LaneLineCheck LatMpcAccelCost LatMpcInputOffset LatMpcJerkCost LatMpcMotionCost LatMpcPathCost LatMpcSteeringRateCost LatSmoothSec LatSuspendAngleDeg LateralTorqueAccelFactor LateralTorqueCustom LateralTorqueFriction LateralTorqueKd LateralTorqueKf LateralTorqueKiV LateralTorqueKpV LeadAccelResponse LeadAccelResponseTF1 LeadAccelResponseTF2 LeadAccelResponseTF3 LeadAccelResponseTF4 LfaButtonMode LongActuatorDelay LongTuningKf LongTuningKiV LongTuningKpV MapTurnSpeedFactor MapboxStyle MaxAngleFrames MaxTimeOffroadMin MuteDoor MuteSeatbelt MyDrivingMode MyDrivingModeAuto NNFF OnnxBsdEnabled OnnxBsdIntervalMs OnnxBsdSmoothingMs OnnxBsdThreshold OnnxLaneIntervalMs OnnxLaneThreshold PaddleMode PathOffset RecordRoadCam ShareData ShowCameraWithCluster ShowCustomBrightness ShowDateTime ShowDebugUI ShowDeviceState ShowLaneInfo ShowModelView ShowPathColor ShowPathColorCruiseOff ShowPathColorLane ShowPathMode ShowPathModeLane ShowPlotMode ShowRadarInfo ShowTpms SignalAssistMode SoftwareMenu SoundVolumeAdjust SoundVolumeAdjustEngage SpeedFromPCM SpeedTFFactor SteerActuatorDelay SteerRatioRate StopDistanceCarrot StoppingAccel TFollowDecelBoost TFollowGap1 TFollowGap2 TFollowGap3 TFollowGap4 TrafficLightDetectMode TrafficStopDistanceAdjust TurnSpeedControlMode UseLaneLineCurveSpeed UseLaneLineSpeed VEgoStopping VehicleNaviCanControl VehicleSpeedCameraControlMode VehicleSpeedCameraDistanceTime`.split(' ');
+const NATIVE_INT_KEYS = `AChangeCostStarting AdjustLaneOffset AlwaysLateral ApplyModelSpeed AutoBlinkerControl AutoCruiseControl AutoCurveSpeedFactor AutoCurveSpeedLowerLimit AutoEngage AutoGasCancelSpeed AutoGasSyncSpeed AutoGasTokSpeed AutoNaviCountDownMode AutoNaviRearCameraHoldDistance AutoNaviSpeedBumpEndDistance AutoNaviSpeedBumpSpeed AutoNaviSpeedBumpTime AutoNaviSpeedCtrlEnd AutoNaviSpeedCtrlMode AutoNaviSpeedDecelRate AutoNaviSpeedSafetyFactor AutoRoadSpeedAdjust AutoRoadSpeedLimitOffset AutoSpeedUptoRoadSpeedLimit AutoTurnControl AutoTurnControlRightLaneChange AutoTurnControlSpeedTurn AutoTurnControlTurnEnd AutoTurnMapChange BlinkerLatchedTurn CameraYawTrimDeg CancelButtonMode CanfdBlinkerKickMode CanfdBlinkerTest CanfdDebug CanfdHDA2 CarrotCruiseAtcDecel CarrotCruiseDecel CarrotTireTrajectory CcncClusterDisplay CcncTrafficBackground CenterToFrontRatio ClusterHud ClusterHudBrightness ClusterHudCameraViewMode ClusterHudDebug ClusterHudEncoder ClusterHudMirror ClusterHudOrientation ClusterHudPanelLayout ClusterHudRadarDisplay ClusterHudRadarInfo ClusterHudRadarSourceColor ClusterHudScreenMode ClusterHudTheme ClusterNaviMapFps ClusterNaviMapTheme ClusterNaviMapType CommaPedalEnabled CruiseButtonLongDelay CruiseButtonMode CruiseButtonTest1 CruiseButtonTest2 CruiseButtonTest3 CruiseCoastingPercent CruiseEcoControl CruiseGapLevels CruiseMaxVals0 CruiseMaxVals1 CruiseMaxVals2 CruiseMaxVals3 CruiseMaxVals4 CruiseMaxVals5 CruiseMaxVals6 CruiseOnDist CruiseSpeed1 CruiseSpeed2 CruiseSpeed3 CruiseSpeed4 CruiseSpeed5 CruiseSpeedUnit CruiseSpeedUnitBasic CustomSR CustomSteerDeltaDown CustomSteerDeltaDownLC CustomSteerDeltaUp CustomSteerDeltaUpLC CustomSteerMax DisableMinSteerSpeed DriverMonitoringMode DynamicTFollowLC EnableCornerRadar EnableRadarTracks HDPuse HapticFeedbackWhenSpeedCamera HardwareC3xLite HotspotOnBoot HyundaiCameraSCC IsLdwsCar LaneChangeBsd LaneChangeDelay LaneChangeNeedTorque LaneLineCheck LatMpcAccelCost LatMpcInputOffset LatMpcJerkCost LatMpcMotionCost LatMpcPathCost LatMpcSteeringRateCost LatSmoothSec LatSuspendAngleDeg LateralTorqueAccelFactor LateralTorqueCustom LateralTorqueFriction LateralTorqueKd LateralTorqueKf LateralTorqueKiV LateralTorqueKpV LeadAccelResponse LeadAccelResponseTF1 LeadAccelResponseTF2 LeadAccelResponseTF3 LeadAccelResponseTF4 LfaButtonMode LongActuatorDelay LongTuningKf LongTuningKiV LongTuningKpV MapTurnSpeedFactor MapboxStyle MaxAngleFrames MaxTimeOffroadMin MuteDoor MuteSeatbelt MyDrivingMode MyDrivingModeAuto NNFF OnnxBsdEnabled OnnxBsdIntervalMs OnnxBsdSmoothingMs OnnxBsdThreshold OnnxLaneIntervalMs OnnxLaneThreshold PaddleMode PathOffset RecordRoadCam ShareData ShowCameraWithCluster ShowCustomBrightness ShowDateTime ShowDebugUI ShowDeviceState ShowLaneInfo ShowModelView ShowPathColor ShowPathColorCruiseOff ShowPathColorLane ShowPathMode ShowPathModeLane ShowPlotMode ShowRadarInfo ShowTpms SignalAssistMode SoftwareMenu SoundVolumeAdjust SoundVolumeAdjustEngage SpeedFromPCM SpeedTFFactor SteerActuatorDelay SteerRatioRate StopDistanceCarrot StoppingAccel TFollowDecelBoost TFollowGap1 TFollowGap2 TFollowGap3 TFollowGap4 TrafficLightDetectMode TrafficStopDistanceAdjust TurnSpeedControlMode UseLaneLineCurveSpeed UseLaneLineSpeed VEgoStopping VehicleNaviCanControl VehicleNaviCurveCtrlEnd VehicleNaviCurveSpeedFactor VehicleSpeedCameraControlMode VehicleSpeedCameraDistanceTime`.split(' ');
 // Frozen outputs from the official params.py restore_param_values_from_backup/get_param_values.
 // The native boundary enforces signed int32; UI direct-entry Math.round is a different stage.
 const INT_RESTORE_CASES = [
@@ -266,8 +266,8 @@ test('Embedded settings schema and menu match the frozen official source', () =>
   const demo = loadDemo();
   assert.equal(demo.run('SOURCE_SHA'), OFFICIAL_SHA);
   const schemaDigest = createHash('sha256').update(demo.run('JSON.stringify(SCHEMA)')).digest('hex');
-  // Frozen independently from carrot_settings.json Git blob e4c23248f9678cdb74ce28a55e6c4825fe55a730.
-  assert.equal(schemaDigest, '03359df162b3521c54dd9ac588922a516e3b0531325ac026522e8cf590429c26');
+  // Frozen independently from carrot_settings.json Git blob 3082bda2b34388d6ca0726d8d4c4b1111199e307.
+  assert.equal(schemaDigest, 'ae395d0a0bcdbc5d56a4f61fb3b64059ae3b811190b3abd3a44af714ada8a0fd');
   const alwaysLateralDescriptions = {
     descr: '크루즈가 켜져있지 않아도 조향제어를 허용합니다.\n시스템 시작 후 최초 입력 준비 확인 전에는 조향하지 않습니다. 한 번 통과하면 이 검사는 다시 차단하지 않으며 기존 주행 중 안전 처리는 유지됩니다.\nTesla는 실제 정차 시에도 조향할 수 있으며, 저속 이동 중 조향 제한은 유지됩니다.\n차량 CAN 확장이 있는 Tesla는 화면의 세 손가락 접촉마다 이 설정을 즉시 전환합니다. 실험 모드는 바뀌지 않습니다. 끄더라도 활성 크루즈의 조향까지 해제하지는 않습니다.\n지속적인 CAN 제어기 오류 또는 반복되는 캐스퍼 전방 안전 시스템 오류가 확인되면 경고와 함께 상시 조향도 해제되며, 오류가 해소되기 전에는 다시 켤 수 없습니다.\n0: 끄기, 1: 켜기',
     edescr: 'Allow lateral control even when cruise is not active.\nSteering waits for initial input readiness after system startup. Once passed, this check does not block again; existing runtime safety handling remains unchanged.\nTesla can steer at true standstill; minimum steering-speed limits still apply while moving.\nOn Tesla with the vehicle CAN extension, each distinct three-finger screen contact toggles this setting live, not Experimental Mode. OFF does not disengage steering under active cruise.\nConfirmed persistent CAN-controller errors or recurring Casper front-safety-system faults trigger an alert and disable always-on steering too; re-engagement is blocked until the fault clears.\n0: OFF, 1: ON',
@@ -275,7 +275,7 @@ test('Embedded settings schema and menu match the frozen official source', () =>
   };
   for (const [field, text] of Object.entries(alwaysLateralDescriptions)) assert.equal(demo.param('AlwaysLateral')[field], text, 'AlwaysLateral.' + field);
   assert.equal(demo.params.length, OFFICIAL_PARAM_COUNT);
-  assert.equal(demo.numeric.length, 102);
+  assert.equal(demo.numeric.length, 104);
   assert.equal(demo.run('Object.values(CAR_CATALOG).flat().length'), 333);
 });
 
@@ -1725,10 +1725,10 @@ test('Draft metadata corruption is blocked and cleanup failures never destroy re
   assert.match(await removeFailure.exportedText(), /9007199254740993/);
 });
 
-test('All 186 native INT controls display the actual restored readback without normalizing untouched exports', async () => {
+test('All 188 native INT controls display the actual restored readback without normalizing untouched exports', async () => {
   const demo = loadDemo();
-  assert.equal(NATIVE_INT_KEYS.length, 186);
-  assert.equal(new Set(NATIVE_INT_KEYS).size, 186);
+  assert.equal(NATIVE_INT_KEYS.length, 188);
+  assert.equal(new Set(NATIVE_INT_KEYS).size, 188);
   assert.equal(INT_RESTORE_CASES.length, 43);
   for (const [raw, restored] of INT_RESTORE_CASES.filter(([, value]) => value !== null)) {
     const fixture = { ...Object.fromEntries(NATIVE_INT_KEYS.map(name => [name, raw])), FutureUnknown: ['001', null] };
@@ -1897,4 +1897,95 @@ test('Future Unicode decimal blocks rejected by the source cannot enable a fourt
     assert.equal(await demo.exportedText(), before, 'invalid source characters remain exact until an explicit valid edit');
     assert.equal(demo.run('state.dirty.size'), 0);
   }
+});
+
+// Frozen equations from official units.js (Git blob 9e8fb7acccbc8357fdfdc6a3de346855d52edc30).
+function sourceDisplayUnits(p, metric) {
+  let scale = 1, precision = 4;
+  let unit = { speedKph: 'km/h', speedSelected: 'km/h', distanceCm: 'cm', distanceM: 'm', timeSec: 's', timeMs: 'ms', timeMin: 'min', percent: '%', degree: 'deg' }[p.display_unit] || '';
+  if (!metric) {
+    if (p.display_unit === 'speedKph') { scale = 1 / 1.609344; unit = 'mph'; precision = 2; }
+    if (p.display_unit === 'speedSelected') unit = 'mph';
+    if (p.display_unit === 'distanceCm') { scale = 1 / 30.48; unit = 'ft'; }
+    if (p.display_unit === 'distanceM') {
+      const miles = Math.max(Math.abs(p.min), Math.abs(p.max)) >= 1609.344;
+      scale = miles ? 1 / 1609.344 : 1 / 0.3048; unit = miles ? 'mi' : 'ft'; precision = miles ? 5 : 3;
+    }
+  }
+  const sentinel = v => (p.unit_sentinels || []).includes(Number(v));
+  const display = v => sentinel(v) ? Number(v) : Number(v) * scale;
+  const raw = v => sentinel(v) ? Number(v) : Number(v) / scale;
+  const number = v => scale === 1 ? String(v) : String(Number(display(v).toFixed(precision)));
+  return { display, raw, number, step: unit === 'mi' ? 0.01 : 1, format: v => sentinel(v) ? String(v) : number(v) + unit };
+}
+
+test('Metric and imperial editor formatting matches the official equations for all declared integer values', async () => {
+  const demo = loadDemo();
+  for (const metric of [true, false]) {
+    await demo.importJson({ IsMetric: metric });
+    for (const p of demo.params.filter(p => p.display_unit)) {
+      const oracle = sourceDisplayUnits(p, metric);
+      const actual = JSON.parse(demo.run(`JSON.stringify((()=>{const p=BY_NAME.get(${JSON.stringify(p.name)}),u=getSettingUnits(p),a=[];for(let v=p.min;v<=p.max;v++)a.push([u.format(v),Math.round(u.toRaw(u.number(v)))]);return a})())`));
+      assert.deepEqual(actual, Array.from({length:p.max-p.min+1}, (_,i) => [oracle.format(p.min+i),p.min+i]), `${p.name}:${metric}`);
+    }
+  }
+  assert.equal(demo.run('settingValueLabel(BY_NAME.get("AutoNaviSpeedBumpSpeed"),35)'), '21.75mph');
+  assert.equal(demo.run('settingValueLabel(BY_NAME.get("StopDistanceCarrot"),600)'), '19.685ft');
+  assert.equal(demo.run('settingValueLabel(BY_NAME.get("AutoRoadSpeedLimitOffset"),-1)'), '-1');
+  for (const [raw, metric] of [[false,false],['0',false],['False',false],[' yes ',true],[null,false],['1',true]]) {
+    await demo.importJson({IsMetric:raw});
+    assert.equal(demo.run('getSettingUnits(BY_NAME.get("AutoGasTokSpeed")).unit'), metric?'km/h':'mph');
+    assert.deepEqual(await demo.exported(), {IsMetric:raw});
+  }
+});
+
+test('Every numeric row and multiplier steps in imperial display units then commits native raw integers', async () => {
+  const demo = loadDemo();
+  await demo.importJson({ IsMetric: false });
+  for (const p of demo.numeric) {
+    const u = sourceDisplayUnits(p, false);
+    for (const factor of EXPECTED_STEPS) {
+      demo.selectStep(p, factor);
+      for (const current of new Set([p.min,p.min+1,Math.round((p.min+p.max)/2),p.max-1,p.max])) {
+        for (const sign of [-1,1]) {
+          demo.setRaw(p.name,current);
+          demo.press(p,sign);
+          const displayNext=nextStepValue({current:u.display(current),fallback:u.display(p.default),step:factor*u.step,sign,min:u.display(p.min),max:u.display(p.max)});
+          assert.equal(Number(demo.run(`state.backup[${JSON.stringify(p.name)}]`)),normalizeSettingNumericValue(u.raw(displayNext),p,current),`${p.name}:${current}:x${factor}:${sign}`);
+        }
+      }
+    }
+  }
+});
+
+test('Converted no-op dialogs, missing-key previews and import/edit/reload/export preserve original raw tokens', async () => {
+  const storage=new Map(),session=new Map(),demo=loadDemo({storage,session}),p=demo.param('AutoNaviSpeedBumpSpeed');
+  const text=String.raw`{
+  "IsMetric": "False",
+  "AutoNaviSpeedBumpSpeed": 35.0,
+  "StopDistanceCarrot": " 0600 ",
+  "AutoTurnControlRightLaneChange": "1609",
+  "FutureUnknown": {"precise":900719925474099312345,"decimal":1.000000000000000000001},
+  "VehicleNaviCurveControl": true
+}`;
+  await demo.importText(text);
+  demo.click({edit:p.name});
+  assert.match(demo.element('choiceBody').innerHTML,/value="21.75"/);
+  demo.direct(p,' 21.75 ');
+  assert.equal((await demo.exportedText()).trim(),text);
+  demo.direct(demo.param('StopDistanceCarrot'),'19.685');
+  assert.equal((await demo.exportedText()).trim(),text);
+  demo.direct(demo.param('AutoTurnControlRightLaneChange'),'0.99979');
+  assert.equal((await demo.exportedText()).trim(),text);
+  const absent=demo.param('VehicleNaviCurveSpeedFactor');
+  demo.click({edit:absent.name});demo.run('closeChoice()');
+  assert.equal((await demo.exportedText()).trim(),text,'preview/cancel does not insert new settings');
+  demo.direct(p,'25');
+  const edited=text.replace('"AutoNaviSpeedBumpSpeed": 35.0','"AutoNaviSpeedBumpSpeed": "40"');
+  assert.equal((await demo.exportedText()).trim(),edited);
+  const reloaded=loadDemo({storage,session,startup:true});
+  assert.equal((await reloaded.exportedText()).trim(),edited);
+  for(const invalid of ['', 'bogus', 'Infinity']) {reloaded.direct(p,invalid);assert.equal((await reloaded.exportedText()).trim(),edited);}
+  reloaded.direct(p,'1000');
+  assert.equal((await reloaded.exported()).AutoNaviSpeedBumpSpeed,'100');
 });
