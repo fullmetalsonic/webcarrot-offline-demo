@@ -1,4 +1,4 @@
-# WebCarrot 오프라인 설정 데모 v1.0.23 | WebCarrot Offline Settings Demo v1.0.23
+# WebCarrot 오프라인 설정 데모 v1.0.24 | WebCarrot Offline Settings Demo v1.0.24
 
 [데모 바로 실행 · Open the demo](https://fullmetalsonic.github.io/webcarrot-offline-demo/) · [최신 HTML 다운로드 · Download the latest HTML](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases/latest/download/webcarrot-offline-demo.html) · [변경 기록 · Releases](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases)
 
@@ -34,6 +34,7 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 ## 업데이트
 
+- **v1.0.24**는 공식 carrot-wip [abbe9fa](https://github.com/ajouatom/openpilot/commit/abbe9fa525cbd420188f91623fd11580698d7dac)의 설정 221개를 반영합니다. 원본에서 제거된 구형 SPAS 출력 `CanfdBlinkerControl`과 정차 시험 `CanfdBlinkerTest`는 화면에서 제외합니다. 기존 백업의 해당 키·값은 그대로 보존합니다. Panda 출력 모드는 **ECU 응답 필수 / 피기백 허용** 선택창으로 맞추고, Panda 출력과 Tesla 자동 속도 휠의 전체 설명을 갱신했습니다.
 - **v1.0.23**은 공식 carrot-wip [2c380c9](https://github.com/ajouatom/openpilot/commit/2c380c9bec3a05a547e259f0717d3f0e029b3fe1)의 설정 223개를 반영합니다. 차량 내비 커브·MPP·램프 감속, 속도 계수·종료 및 교차로 보조 6개 설정과 변경된 설명·단위를 원본에 맞췄습니다. 백업의 `IsMetric`에 따라 km/h·m·cm 또는 mph·ft·mi로 표시하고, 배율·길게 누르기·직접 입력도 같은 단위로 계산합니다. 원본에서 선택 단위로 해석하는 크루즈 속도값은 이중 변환하지 않습니다. 변환은 편집기에만 적용하며 수정하지 않은 값·미지원 키·새로 추가된 설정의 누락 상태는 그대로 보존합니다.
 - **v1.0.22**는 공식 carrot-wip [8391409](https://github.com/ajouatom/openpilot/commit/8391409993343755de87040ab12cb71d0815c9aa)의 설정 217개를 반영합니다. 깜박이 제어를 차량·하드웨어의 전용 그룹으로 옮기고, 우회전 전 자동 차선변경 거리 상한을 2,000m로 확장했습니다. 원본에서 제거된 `StopGoLongAssist`, `CanfdBlinkerKickModelMode`는 화면에서 제외하며 기존 백업에 들어 있는 값은 내보낼 때 보존합니다. 변경된 10개 항목의 표시명·전체 설명도 반영했습니다.
 - **v1.0.21**은 공식 carrot-wip [2760b40](https://github.com/ajouatom/openpilot/commit/2760b406e2187ec82e0f9027b248b57f72d44a9f)의 설정 219개를 반영합니다. Tesla 전용 그룹에 기존 5개 항목과 자동 속도 휠을 배치하고, 정차·출발 롱컨 보정, CANFD 깜빡이 및 CCNC 계기판 설정을 추가했습니다. 기존 항목 8개의 표시명 또는 설명도 원본에 맞췄습니다.
@@ -55,7 +56,7 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 ## 데모의 범위
 
-현재 임베디드 원본 정의에는 **파라미터 223개**와 **차량 문서 이름 333개**가 포함됩니다. 서버 연결이 필요한 주행·로그·터미널·실제 장치 설정 기능은 제공하지 않습니다. 원본 정의 자체에 설명이 없는 파라미터에는 데모가 설명을 지어내지 않습니다.
+현재 임베디드 원본 정의에는 **파라미터 221개**와 **차량 문서 이름 333개**가 포함됩니다. 서버 연결이 필요한 주행·로그·터미널·실제 장치 설정 기능은 제공하지 않습니다. 원본 정의 자체에 설명이 없는 파라미터에는 데모가 설명을 지어내지 않습니다.
 
 원본 carrot-wip가 바뀌어도 이 저장소의 데모가 자동으로 바뀌지는 않습니다. 공식 복원 코드를 시험용 저장소에서 검증했으며, 실제 콤마 복원과 재시작 후 값 확인은 별도입니다.
 
@@ -104,6 +105,7 @@ The device shows three longitudinal tuning settings on the Ray EV after confirmi
 
 ### Updates
 
+- **v1.0.24** matches the 221 settings in official carrot-wip [abbe9fa](https://github.com/ajouatom/openpilot/commit/abbe9fa525cbd420188f91623fd11580698d7dac). The retired SPAS output `CanfdBlinkerControl` and parked trial `CanfdBlinkerTest` are removed from the menu; their imported keys and raw values remain intact. Panda output mode now uses the source **ECU reply required / Allow piggyback** choice dialog. Full Panda output and Tesla automatic speed-wheel descriptions were updated.
 - **v1.0.23** matches all 223 settings in official carrot-wip [2c380c9](https://github.com/ajouatom/openpilot/commit/2c380c9bec3a05a547e259f0717d3f0e029b3fe1). It adds the six vehicle-navigation curve/MPP/ramp, speed-factor/end and junction-assist settings, with updated source descriptions and units. The imported `IsMetric` selects metric or imperial display, stepping, hold and direct-entry units. Cruise values already interpreted in the selected speed unit are not converted twice. Conversion stays inside the editor: untouched values, unsupported keys and missing new settings remain intact in exports.
 - **v1.0.22** matches the 217 settings in official carrot-wip [8391409](https://github.com/ajouatom/openpilot/commit/8391409993343755de87040ab12cb71d0815c9aa). Indicator controls have their own Vehicle & Hardware group, and the pre-turn lane-change distance supports up to 2,000m. The upstream-removed `StopGoLongAssist` and `CanfdBlinkerKickModelMode` are removed from the menu. Their imported backup values are preserved on export. Labels or full descriptions for ten definitions were synchronized.
 - **v1.0.21** matches the 219 settings in official carrot-wip [2760b40](https://github.com/ajouatom/openpilot/commit/2760b406e2187ec82e0f9027b248b57f72d44a9f). The new Tesla group contains five relocated settings and the automatic speed wheel. The update also adds stop/go longitudinal assist and the CANFD blinker and CCNC cluster settings, and refreshes labels or descriptions for eight existing settings.
@@ -125,7 +127,7 @@ The device shows three longitudinal tuning settings on the Ray EV after confirmi
 
 ### Scope
 
-The embedded upstream definitions currently include **223 parameters** and **333 vehicle document names**. Features that require a device connection—drive controls, logs, terminal and live device settings—are not available. The demo does not invent descriptions when the upstream definition has none.
+The embedded upstream definitions currently include **221 parameters** and **333 vehicle document names**. Features that require a device connection—drive controls, logs, terminal and live device settings—are not available. The demo does not invent descriptions when the upstream definition has none.
 
 The demo does not automatically track changes in upstream carrot-wip. Restore compatibility was checked with the official code and a test parameter store; a physical Comma restore and post-restart readback are separate checks.
 
