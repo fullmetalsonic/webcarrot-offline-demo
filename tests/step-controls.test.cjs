@@ -7,8 +7,8 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 // Frozen oracles from openpilot/selfdrive/carrot at this official commit.
-const OFFICIAL_SHA = 'abbe9fa525cbd420188f91623fd11580698d7dac';
-const OFFICIAL_PARAM_COUNT = 221;
+const OFFICIAL_SHA = '960874fd24a3322ffaa232f537b86d7abf04fa46';
+const OFFICIAL_PARAM_COUNT = 230;
 // web/js/pages/setting.js:781 and web/src/ui/components/numeric_stepper/numeric_stepper.js:18.
 // Official config.py UNIT_CYCLE; this is the actual increment, not p.unit times it.
 const EXPECTED_STEPS = [1, 2, 5, 10, 50, 100];
@@ -16,7 +16,7 @@ const SETTING_CONTROL_KINDS = ["toggle", "segmented", "select", "slider"];
 const TESLA_FEATURES = ['TeslaAutoTurnSignals', 'TeslaCanTrafficStop', 'TeslaManualLaneSignals', 'TeslaModelDesireSignals', 'TeslaModelPathSignals', 'TeslaAutoSpeedLimit'];
 const WEEKLY_TOGGLES = ['ManualTurnIndicator', ...TESLA_FEATURES.slice(1), 'CanfdBlinkerKick'];
 // Source classification: pinned common/params_keys.h intersected with the settings schema.
-const NATIVE_INT_KEYS = `AChangeCostStarting AdjustLaneOffset AlwaysLateral ApplyModelSpeed AutoBlinkerControl AutoCruiseControl AutoCurveSpeedFactor AutoCurveSpeedLowerLimit AutoEngage AutoGasCancelSpeed AutoGasSyncSpeed AutoGasTokSpeed AutoNaviCountDownMode AutoNaviRearCameraHoldDistance AutoNaviSpeedBumpEndDistance AutoNaviSpeedBumpSpeed AutoNaviSpeedBumpTime AutoNaviSpeedCtrlEnd AutoNaviSpeedCtrlMode AutoNaviSpeedDecelRate AutoNaviSpeedSafetyFactor AutoRoadSpeedAdjust AutoRoadSpeedLimitOffset AutoSpeedUptoRoadSpeedLimit AutoTurnControl AutoTurnControlRightLaneChange AutoTurnControlSpeedTurn AutoTurnControlTurnEnd AutoTurnMapChange BlinkerLatchedTurn CameraYawTrimDeg CancelButtonMode CanfdBlinkerKickMode CanfdDebug CanfdHDA2 CarrotCruiseAtcDecel CarrotCruiseDecel CarrotTireTrajectory CcncClusterDisplay CcncTrafficBackground CenterToFrontRatio ClusterHud ClusterHudBrightness ClusterHudCameraViewMode ClusterHudDebug ClusterHudEncoder ClusterHudMirror ClusterHudOrientation ClusterHudPanelLayout ClusterHudRadarDisplay ClusterHudRadarInfo ClusterHudRadarSourceColor ClusterHudScreenMode ClusterHudTheme ClusterNaviMapFps ClusterNaviMapTheme ClusterNaviMapType CommaPedalEnabled CruiseButtonLongDelay CruiseButtonMode CruiseButtonTest1 CruiseButtonTest2 CruiseButtonTest3 CruiseCoastingPercent CruiseEcoControl CruiseGapLevels CruiseMaxVals0 CruiseMaxVals1 CruiseMaxVals2 CruiseMaxVals3 CruiseMaxVals4 CruiseMaxVals5 CruiseMaxVals6 CruiseOnDist CruiseSpeed1 CruiseSpeed2 CruiseSpeed3 CruiseSpeed4 CruiseSpeed5 CruiseSpeedUnit CruiseSpeedUnitBasic CustomSR CustomSteerDeltaDown CustomSteerDeltaDownLC CustomSteerDeltaUp CustomSteerDeltaUpLC CustomSteerMax DisableMinSteerSpeed DriverMonitoringMode DynamicTFollowLC EnableCornerRadar EnableRadarTracks HDPuse HapticFeedbackWhenSpeedCamera HardwareC3xLite HotspotOnBoot HyundaiCameraSCC IsLdwsCar LaneChangeBsd LaneChangeDelay LaneChangeNeedTorque LaneLineCheck LatMpcAccelCost LatMpcInputOffset LatMpcJerkCost LatMpcMotionCost LatMpcPathCost LatMpcSteeringRateCost LatSmoothSec LatSuspendAngleDeg LateralTorqueAccelFactor LateralTorqueCustom LateralTorqueFriction LateralTorqueKd LateralTorqueKf LateralTorqueKiV LateralTorqueKpV LeadAccelResponse LeadAccelResponseTF1 LeadAccelResponseTF2 LeadAccelResponseTF3 LeadAccelResponseTF4 LfaButtonMode LongActuatorDelay LongTuningKf LongTuningKiV LongTuningKpV MapTurnSpeedFactor MapboxStyle MaxAngleFrames MaxTimeOffroadMin MuteDoor MuteSeatbelt MyDrivingMode MyDrivingModeAuto NNFF OnnxBsdEnabled OnnxBsdIntervalMs OnnxBsdSmoothingMs OnnxBsdThreshold OnnxLaneIntervalMs OnnxLaneThreshold PaddleMode PathOffset RecordRoadCam ShareData ShowCameraWithCluster ShowCustomBrightness ShowDateTime ShowDebugUI ShowDeviceState ShowLaneInfo ShowModelView ShowPathColor ShowPathColorCruiseOff ShowPathColorLane ShowPathMode ShowPathModeLane ShowPlotMode ShowRadarInfo ShowTpms SignalAssistMode SoftwareMenu SoundVolumeAdjust SoundVolumeAdjustEngage SpeedFromPCM SpeedTFFactor SteerActuatorDelay SteerRatioRate StopDistanceCarrot StoppingAccel TFollowDecelBoost TFollowGap1 TFollowGap2 TFollowGap3 TFollowGap4 TrafficLightDetectMode TrafficStopDistanceAdjust TurnSpeedControlMode UseLaneLineCurveSpeed UseLaneLineSpeed VEgoStopping VehicleNaviCanControl VehicleNaviCurveCtrlEnd VehicleNaviCurveSpeedFactor VehicleSpeedCameraControlMode VehicleSpeedCameraDistanceTime`.split(' ');
+const NATIVE_INT_KEYS = `AChangeCostStarting AdjustLaneOffset AlwaysLateral ApplyModelSpeed AutoBlinkerControl AutoCruiseControl AutoCurveSpeedFactor AutoCurveSpeedLowerLimit AutoEngage AutoGasCancelSpeed AutoGasSyncSpeed AutoGasTokSpeed AutoNaviCountDownMode AutoNaviRearCameraHoldDistance AutoNaviSpeedBumpEndDistance AutoNaviSpeedBumpSpeed AutoNaviSpeedBumpTime AutoNaviSpeedCtrlEnd AutoNaviSpeedCtrlMode AutoNaviSpeedDecelRate AutoNaviSpeedSafetyFactor AutoRoadSpeedAdjust AutoRoadSpeedLimitOffset AutoSpeedUptoRoadSpeedLimit AutoTurnControl AutoTurnControlRightLaneChange AutoTurnControlSpeedTurn AutoTurnControlTurnEnd AutoTurnMapChange BlinkerLatchedTurn CameraYawTrimDeg CancelButtonMode CanfdBlinkerKickMode CanfdDebug CanfdHDA2 CarrotCruiseAtcDecel CarrotCruiseDecel CarrotTireTrajectory CcncClusterDisplay CcncTrafficBackground CenterToFrontRatio ClusterHud ClusterHudBrightness ClusterHudCameraViewMode ClusterHudDebug ClusterHudEncoder ClusterHudMirror ClusterHudOrientation ClusterHudPanelLayout ClusterHudRadarDisplay ClusterHudRadarInfo ClusterHudRadarSourceColor ClusterHudScreenMode ClusterHudTheme ClusterNaviMapFps ClusterNaviMapTheme ClusterNaviMapType CommaPedalEnabled CruiseButtonLongDelay CruiseButtonMode CruiseButtonTest1 CruiseButtonTest2 CruiseButtonTest3 CruiseCoastingPercent CruiseEcoControl CruiseGapLevels CruiseMaxVals0 CruiseMaxVals1 CruiseMaxVals2 CruiseMaxVals3 CruiseMaxVals4 CruiseMaxVals5 CruiseMaxVals6 CruiseOnDist CruiseSpeed1 CruiseSpeed2 CruiseSpeed3 CruiseSpeed4 CruiseSpeed5 CruiseSpeedUnit CruiseSpeedUnitBasic CustomSR CustomSteerDeltaDown CustomSteerDeltaDownLC CustomSteerDeltaUp CustomSteerDeltaUpLC CustomSteerMax DisableMinSteerSpeed DriverMonitoringMode DynamicTFollowLC EnableCornerRadar EnableRadarTracks HDPuse HapticFeedbackWhenSpeedCamera HardwareC3xLite HotspotOnBoot HyundaiCameraSCC IsLdwsCar LaneChangeBsd LaneChangeDelay LaneChangeNeedTorque LaneLineCheck LatMpcAccelCost LatMpcInputOffset LatMpcJerkCost LatMpcMotionCost LatMpcPathCost LatMpcSteeringRateCost LatSmoothSec LatSuspendAngleDeg LateralTorqueAccelFactor LateralTorqueCustom LateralTorqueFriction LateralTorqueKd LateralTorqueKf LateralTorqueKiV LateralTorqueKpV LeadAccelResponse LeadAccelResponseTF1 LeadAccelResponseTF2 LeadAccelResponseTF3 LeadAccelResponseTF4 LfaButtonMode LongActuatorDelay LongTuningKf LongTuningKiV LongTuningKpV MapTurnSpeedFactor MapboxStyle MaxAngleFrames MaxTimeOffroadMin MuteDoor MuteSeatbelt MyDrivingMode MyDrivingModeAuto NNFF OnnxBsdEnabled OnnxBsdIntervalMs OnnxBsdSmoothingMs OnnxBsdThreshold OnnxLaneIntervalMs OnnxLaneThreshold PaddleMode PathOffset RecordRoadCam ShareData ShowCameraWithCluster ShowCustomBrightness ShowDateTime ShowDebugUI ShowDeviceState ShowLaneInfo ShowModelView ShowPathColor ShowPathColorCruiseOff ShowPathColorLane ShowPathMode ShowPathModeLane ShowPlotMode ShowRadarInfo ShowTpms SignalAssistMode SoftwareMenu SoundVolumeAdjust SoundVolumeAdjustEngage SpeedFromPCM SpeedTFFactor SteerActuatorDelay SteerRatioRate StopDistanceCarrot StoppingAccel TFollowDecelBoost TFollowGap1 TFollowGap2 TFollowGap3 TFollowGap4 TrafficLightDetectMode TrafficStopDistanceAdjust TurnSpeedControlMode UseLaneLineCurveSpeed UseLaneLineSpeed VEgoStopping VehicleNaviAtcMode VehicleNaviAtcTurnSpeed VehicleNaviAtcHighwaySpeed VehicleNaviAtcTurnEnd VehicleNaviAtcRightLaneChange VehicleNaviCanControl VehicleNaviCurveCtrlEnd VehicleNaviCurveSpeedFactor VehicleSpeedCameraControlMode VehicleSpeedCameraDistanceTime`.split(' ');
 // Frozen outputs from the official params.py restore_param_values_from_backup/get_param_values.
 // The native boundary enforces signed int32; UI direct-entry Math.round is a different stage.
 const INT_RESTORE_CASES = [
@@ -266,8 +266,8 @@ test('Embedded settings schema and menu match the frozen official source', () =>
   const demo = loadDemo();
   assert.equal(demo.run('SOURCE_SHA'), OFFICIAL_SHA);
   const schemaDigest = createHash('sha256').update(demo.run('JSON.stringify(SCHEMA)')).digest('hex');
-  // Frozen independently from carrot_settings.json Git blob 3d438533e5edf5c1590f6c982867d47a5ea2cd06.
-  assert.equal(schemaDigest, '1e1cdb472867ff6f939f661cd764a2655da1527588e8716e8cd9e11399745ed5');
+  // Frozen independently from carrot_settings.json Git blob 749fa94d389beb18adbc45b7ac4a167a65f6c172.
+  assert.equal(schemaDigest, '312ed7589341b11d7a1d2fda3e5c9c8aa93340c8f1ceb8f2abc84840a6abeadc');
   const alwaysLateralDescriptions = {
     descr: '크루즈가 켜져있지 않아도 조향제어를 허용합니다.\n시스템 시작 후 최초 입력 준비 확인 전에는 조향하지 않습니다. 한 번 통과하면 이 검사는 다시 차단하지 않으며 기존 주행 중 안전 처리는 유지됩니다.\nTesla는 실제 정차 시에도 조향할 수 있으며, 저속 이동 중 조향 제한은 유지됩니다.\n차량 CAN 확장이 있는 Tesla는 화면의 세 손가락 접촉마다 이 설정을 즉시 전환합니다. 실험 모드는 바뀌지 않습니다. 끄더라도 활성 크루즈의 조향까지 해제하지는 않습니다.\n지속적인 CAN 제어기 오류 또는 반복되는 캐스퍼 전방 안전 시스템 오류가 확인되면 경고와 함께 상시 조향도 해제되며, 오류가 해소되기 전에는 다시 켤 수 없습니다.\n0: 끄기, 1: 켜기',
     edescr: 'Allow lateral control even when cruise is not active.\nSteering waits for initial input readiness after system startup. Once passed, this check does not block again; existing runtime safety handling remains unchanged.\nTesla can steer at true standstill; minimum steering-speed limits still apply while moving.\nOn Tesla with the vehicle CAN extension, each distinct three-finger screen contact toggles this setting live, not Experimental Mode. OFF does not disengage steering under active cruise.\nConfirmed persistent CAN-controller errors or recurring Casper front-safety-system faults trigger an alert and disable always-on steering too; re-engagement is blocked until the fault clears.\n0: OFF, 1: ON',
@@ -275,7 +275,7 @@ test('Embedded settings schema and menu match the frozen official source', () =>
   };
   for (const [field, text] of Object.entries(alwaysLateralDescriptions)) assert.equal(demo.param('AlwaysLateral')[field], text, 'AlwaysLateral.' + field);
   assert.equal(demo.params.length, OFFICIAL_PARAM_COUNT);
-  assert.equal(demo.numeric.length, 103);
+  assert.equal(demo.numeric.length, 107);
   assert.equal(demo.run('Object.values(CAR_CATALOG).flat().length'), 333);
 });
 
@@ -442,8 +442,7 @@ test('Weekly additions retain the official menu order, full descriptions and war
     ]],
     ['TESLA', [['Tesla 기능', TESLA_FEATURES]]],
     ['STEER', [
-      ['차로 변경 (자동 턴)', ['LaneChangeNeedTorque', 'LaneChangeDelay', 'LaneChangeBsd', 'LaneLineCheck',
-        'AutoTurnControl', 'AutoTurnControlSpeedTurn', 'AutoTurnControlTurnEnd', 'AutoTurnMapChange']],
+      ['차로 변경', ['LaneChangeNeedTorque', 'LaneChangeDelay', 'LaneChangeBsd', 'LaneLineCheck']],
     ]],
     ['CRUISE', [['정차·재출발', ['StopDistanceCarrot', 'StoppingAccel', 'VEgoStopping', 'AChangeCostStarting']]]],
   ]) {
@@ -1614,7 +1613,7 @@ test('Stored BOOL coercion and inferred BOOL controls follow the official restor
   const demo = loadDemo();
   // Pinned params-service.py _coerce_bool: string true/1/yes/on, otherwise scalar truthiness.
   // ShowPathEnd and ShowRouteInfo infer BOOL; the other keys here are native BOOL.
-  for (const name of ['VehicleNaviSchoolZoneControl', 'SoftHoldOnCancel', 'CanfdBlinkerKick', 'TeslaAutoSpeedLimit', 'ShowPathEnd', 'ShowRouteInfo']) {
+  for (const name of ['VehicleNaviSchoolZoneControl', 'SoftHoldOnCancel', 'CanfdBlinkerKick', 'TeslaAutoSpeedLimit', 'ShowPathEnd', 'ShowRouteInfo', 'UseHiPass', 'VehicleNaviRouteDrive', 'VehicleNaviAtcSeparateSettings', 'VehicleNaviAtcMapChange']) {
     const p = demo.param(name);
     assert.deepEqual([p.min, p.max], [0, 1]);
     for (const raw of ['yes', 'ON', 'true', '1', 'false', 'off', '0', 'unexpected', 2, -1, 0, true, false]) {
@@ -1627,6 +1626,37 @@ test('Stored BOOL coercion and inferred BOOL controls follow the official restor
       assert.deepEqual(await demo.exported(), { ...fixture, [name]: expected ? '0' : '1' });
     }
   }
+});
+
+test('Official ATC and vNAVI menus retain source stages, moved detail rows and absent backup keys', async () => {
+  const demo=loadDemo();
+  const before=`{
+  "VehicleNaviAtcMode": 3.0,
+  "VehicleNaviCurveSpeedFactor": "250",
+  "FutureUnknown": {"precise":900719925474099312345,"values":[false,null," 01 "]}
+}\n`;
+  await demo.importText(before);
+  assert.deepEqual(JSON.parse(demo.run('JSON.stringify(SCHEMA.menu.map(c=>c.id))')),['ATC','DRIVING','VEHICLE','DISPLAY','SYSTEM']);
+  demo.click({action:'cat:ATC'});
+  assert.match(demo.element('screen').innerHTML,/data-action="group:ATC_GENERAL"/);
+  assert.match(demo.element('screen').innerHTML,/data-action="group:ATC_VNAVI"/);
+  demo.click({action:'group:ATC_GENERAL'});
+  assert.deepEqual([...demo.element('screen').innerHTML.matchAll(/data-param="([^"]+)"/g)].map(m=>m[1]),['AutoTurnControl','AutoTurnControlSpeedTurn','AutoTurnControlTurnEnd','AutoTurnMapChange']);
+  demo.click({action:'detail:AutoTurnControl'});
+  assert.match(demo.element('screen').innerHTML,/data-param="AutoTurnControlRightLaneChange"/);
+  demo.click({action:'cat:ATC'});demo.click({action:'group:ATC_VNAVI'});
+  const names=['VehicleNaviAtcSeparateSettings','VehicleNaviRouteDrive','VehicleNaviAtcMode','VehicleNaviAtcTurnSpeed','VehicleNaviAtcHighwaySpeed','UseHiPass','VehicleNaviAtcTurnEnd','VehicleNaviAtcMapChange','VehicleNaviAtcRightLaneChange'];
+  assert.deepEqual([...demo.element('screen').innerHTML.matchAll(/data-param="([^"]+)"/g)].map(m=>m[1]),names);
+  assert.match(demo.control(demo.param('VehicleNaviAtcMode')),/data-value="3"[^>]*aria-pressed="true"/);
+  for(const name of names.filter(n=>n!=='VehicleNaviAtcMode'))assert.match(demo.card(demo.param(name)),/data-missing/);
+  demo.click({action:'cat:DRIVING'});demo.click({action:'group:VNAVI'});
+  assert.match(demo.element('screen').innerHTML,/data-param="VehicleNaviSectionAvgControl"/);
+  assert.match(demo.element('screen').innerHTML,/data-param="VehicleNaviCurveSpeedFactor"/);
+  assert.equal(await demo.exportedText(),before,'moving and viewing existing/new controls never fills absent backup keys');
+  const factor=demo.param('VehicleNaviCurveSpeedFactor');
+  assert.deepEqual([factor.min,factor.max,factor.default],[50,300,100]);
+  demo.selectStep(factor,50);demo.press(factor,1);
+  assert.equal(await demo.exportedText(),before.replace('"250"','"300"'));
 });
 
 test('Native INT binary controls do not present invalid boolean strings as a successfully restored ON value', async () => {
@@ -1732,10 +1762,10 @@ test('Draft metadata corruption is blocked and cleanup failures never destroy re
   assert.match(await removeFailure.exportedText(), /9007199254740993/);
 });
 
-test('All 187 native INT controls display the actual restored readback without normalizing untouched exports', async () => {
+test('All 192 native INT controls display the actual restored readback without normalizing untouched exports', async () => {
   const demo = loadDemo();
-  assert.equal(NATIVE_INT_KEYS.length, 187);
-  assert.equal(new Set(NATIVE_INT_KEYS).size, 187);
+  assert.equal(NATIVE_INT_KEYS.length, 192);
+  assert.equal(new Set(NATIVE_INT_KEYS).size, 192);
   assert.equal(INT_RESTORE_CASES.length, 43);
   for (const [raw, restored] of INT_RESTORE_CASES.filter(([, value]) => value !== null)) {
     const fixture = { ...Object.fromEntries(NATIVE_INT_KEYS.map(name => [name, raw])), FutureUnknown: ['001', null] };
