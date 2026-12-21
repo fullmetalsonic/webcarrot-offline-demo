@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 // Frozen oracles from openpilot/selfdrive/carrot at this official commit.
-const OFFICIAL_SHA = '562c031a688d388746ce153f3e4f6cffdd7e1886';
+const OFFICIAL_SHA = '6bffc9aca797d888eb8d7c993c2f67d343601371';
 const OFFICIAL_PARAM_COUNT = 232;
 const DEFAULT_FILE_KEY_COUNT = 227; // menu ∩ get_all_param_values_for_backup()
 // web/js/pages/setting.js:781 and web/src/ui/components/numeric_stepper/numeric_stepper.js:18.
@@ -267,8 +267,8 @@ test('Embedded settings schema and menu match the frozen official source', () =>
   const demo = loadDemo();
   assert.equal(demo.run('SOURCE_SHA'), OFFICIAL_SHA);
   const schemaDigest = createHash('sha256').update(demo.run('JSON.stringify(SCHEMA)')).digest('hex');
-  // Frozen independently from carrot_settings.json Git blob a95c5ef870413a2257bbaf897fe4bc58a314aaca.
-  assert.equal(schemaDigest, 'f0d9f966731e222dddc9302ebcd61e4dfa3742980f9e641c37ffc76eaf0c05c3');
+  // Frozen independently from carrot_settings.json Git blob bfe4a060a65bc7716998839b07108498f2566d42.
+  assert.equal(schemaDigest, 'c6c1ec974838bc17451dafcca779a4c4508eff1427d860b329fcf90da1c25bb5');
   const alwaysLateralDescriptions = {
     descr: "크루즈가 꺼져 있어도 자동 조향을 허용함.\n이 설정을 꺼도 작동 중인 크루즈의 조향은 유지됨.\nTesla는 정차 중에도 조향할 수 있음.",
     edescr: "Allow steering with cruise off. Disabling keeps steering during active cruise.\nTesla may steer at a standstill.",
@@ -2028,15 +2028,15 @@ test('Converted no-op dialogs, missing-key previews and import/edit/reload/expor
   assert.equal((await reloaded.exported()).AutoNaviSpeedBumpSpeed,'100');
 });
 
-test('Official file backup covers 227 menu keys and 28 device keys without inventing device history', async () => {
+test('Official file backup covers 227 menu keys and 29 device keys without inventing device history', async () => {
   const demo = loadDemo({ startup: true });
   const keys = JSON.parse(demo.run('JSON.stringify([...FILE_KEYS].sort())'));
   const deviceKeys = JSON.parse(demo.run('JSON.stringify(DEVICE_PARAMS.map(p=>p.name))'));
   // get_all_param_values_for_backup() on the pinned native registry, sorted and joined with LF.
-  assert.equal(createHash('sha256').update(keys.join('\n')).digest('hex'), 'f3735cf4e198b0a71ecfe84fcb6b2843f8cd595223944f00d1cad38a67fc0002');
-  assert.equal(keys.length, 255);
-  assert.equal(deviceKeys.length, 28);
-  assert.equal(new Set(deviceKeys).size, 28);
+  assert.equal(createHash('sha256').update(keys.join('\n')).digest('hex'), '14a87f903eb48bc59c11909c7f6f42b0f161ad5dd8d436a2dc8d521e94cf5a9f');
+  assert.equal(keys.length, 256);
+  assert.equal(deviceKeys.length, 29);
+  assert.equal(new Set(deviceKeys).size, 29);
   const defaults = await demo.exported();
   assert.deepEqual(Object.keys(defaults).sort(), keys.filter(key => !deviceKeys.includes(key)));
   assert.equal(defaults.CarrotCruiseMode, '0');
@@ -2045,12 +2045,12 @@ test('Official file backup covers 227 menu keys and 28 device keys without inven
   for (const key of ['DriverMonitoringEnabled','ModelVSignalDecel']) assert.match(demo.card(demo.param(key)), /data-excluded/);
   assert.ok(demo.run('CAR_CATALOG.Genesis.includes("Genesis GV80 PE (with HDA II) 2027")'));
   demo.click({ tab: 'tools' });
-  assert.match(demo.element('screen').innerHTML, /CD210 · Scarab.*설정 백업에 포함되지 않습니다/);
+  assert.match(demo.element('screen').innerHTML, /CD210 · Scarab · K-model Nav.*설정 백업에 포함되지 않습니다/);
   demo.click({ action: 'deviceInfo' });
-  assert.match(demo.element('screen').innerHTML, /28개 중 0개/);
+  assert.match(demo.element('screen').innerHTML, /29개 중 0개/);
   const fixture = Object.fromEntries(deviceKeys.map((key,i)=>[key, ' '+i+' ']));
   await demo.importJson(fixture);
-  assert.equal(demo.run('state.sourceRecognized'), 28);
+  assert.equal(demo.run('state.sourceRecognized'), 29);
   demo.click({ action: 'deviceInfo' });
   const groups = [...demo.element('screen').innerHTML.matchAll(/data-action="(deviceGroup:[^"]+)"/g)];
   const rows = [];
@@ -2131,4 +2131,44 @@ test('Unchanged direct input cannot convert invalid backup values through a disp
     assert.equal(await demo.exportedText(),before);
     assert.equal(demo.run('state.dirty.size'),0);
   }
+});
+
+test('Official cruise mode 3 and LFA guidance preserve inactive and missing backup fields', async () => {
+  const demo = loadDemo({ startup: true });
+  await demo.importText('{"CarrotCruiseMode":"2","LfaButtonMode":" 01 ","ParallaxHorn":" True ","Future":{"id":9007199254740993}}');
+  const original = await demo.exportedText();
+  const cruise = demo.param('CarrotCruiseMode');
+  assert.deepEqual([cruise.min, cruise.default, cruise.max, cruise.unit], [0, 0, 3, 1]);
+  assert.deepEqual(cruise.related, ['LfaButtonMode', 'CarrotCruiseDecel', 'CarrotCruiseAtcDecel']);
+  assert.equal(demo.param('ParallaxHorn'), undefined);
+  demo.click({ action: 'cat:DRIVING' });
+  for (const [group, name, values] of [
+    ['CRUISE', 'CarrotCruiseMode', [0, 1, 2, 3]],
+    ['BUTTON_PRESET', 'LfaButtonMode', [0, 1, 2]],
+  ]) {
+    demo.click({ action: 'group:' + group });
+    const body = demo.element('screen').innerHTML;
+    const descr = demo.param(name).descr;
+    assert.ok(body.includes(descr));
+    assert.match(descr, /당크 레디/);
+    assert.match(descr, /부팅 시 꺼짐/);
+    assert.deepEqual([...body.matchAll(new RegExp('data-set="' + name + '" data-value="(\\d+)"', 'g'))].map(m => Number(m[1])), values);
+    demo.run('back()');
+  }
+  assert.match(cruise.descr, /마이크.*USB.*Jetson/);
+  demo.click({ action: 'deviceInfo' });
+  demo.click({ action: 'deviceGroup:Legacy' });
+  const legacy = demo.element('screen').innerHTML;
+  assert.match(legacy, /data-device-key="ParallaxHorn"/);
+  assert.doesNotMatch(legacy, /data-device="ParallaxHorn"/);
+  assert.equal(await demo.exportedText(), original);
+  demo.click({ set: 'CarrotCruiseMode', value: '3' });
+  assert.equal(await demo.exportedText(), original.replace('"CarrotCruiseMode": "2"', '"CarrotCruiseMode": "3"'));
+  demo.click({ set: 'LfaButtonMode', value: '2' });
+  const edited = await demo.exportedText();
+  assert.equal(edited, original.replace('"CarrotCruiseMode": "2"', '"CarrotCruiseMode": "3"').replace('" 01 "', '"2"'));
+  assert.equal(await loadDemo({ startup: true, session: demo.session }).exportedText(), edited);
+  await demo.importJson({ Extra: false });
+  demo.click({ set: 'CarrotCruiseMode', value: '3' });
+  assert.deepEqual(await demo.exported(), { Extra: false, CarrotCruiseMode: '3' });
 });

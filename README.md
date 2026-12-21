@@ -1,4 +1,4 @@
-# WebCarrot 오프라인 설정 데모 v1.0.26 | WebCarrot Offline Settings Demo v1.0.26
+# WebCarrot 오프라인 설정 데모 v1.0.27 | WebCarrot Offline Settings Demo v1.0.27
 
 [데모 바로 실행 · Open the demo](https://fullmetalsonic.github.io/webcarrot-offline-demo/) · [최신 HTML 다운로드 · Download the latest HTML](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases/latest/download/webcarrot-offline-demo.html) · [변경 기록 · Releases](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases)
 
@@ -19,9 +19,9 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 **설정 → 디바이스** 또는 **도구 → 디바이스 백업 항목 보기**에서 기기 언어, 오픈파일럿 활성화, 가속 페달 조작 시 해제, 미터법, 주행 성향, 차량을 편집합니다. 주행 성향은 누를 때마다 네 단계를 순환합니다. 언어 변경은 콤마용 설정이며 데모 화면은 한국어로 유지됩니다.
 
-- 공식 파일 백업 대상은 255개입니다. 당근파일럿 설정에 227개가 있고 디바이스에서 나머지 28개를 확인할 수 있습니다. 이 중 기기 상태와 주행 기록, 이전 버전 값 등 22개는 읽기 전용입니다.
+- 공식 파일 백업 대상은 256개입니다. 당근파일럿 설정에 227개가 있고 디바이스에서 나머지 29개를 확인할 수 있습니다. 이 중 기기 상태와 주행 기록, 이전 버전 값 등 23개는 읽기 전용입니다.
 - 새 데모는 공식 파일 백업 대상인 메뉴 기본값 227개로 시작합니다. 기기 기록이나 차량 선택을 임의로 채우지 않습니다. 기존 파일을 가져오면 없는 키는 직접 편집할 때만 추가됩니다.
-- 내부 모델(CD210 · Scarab) 선택은 [별도 파일](https://github.com/ajouatom/openpilot/blob/562c031a688d388746ce153f3e4f6cffdd7e1886/openpilot/common/big_model_catalog.py#L95-L108)에 저장됩니다. 외부 모델 선택도 일반 백업에 들어가지 않습니다. 콤마의 웹캐럿에서 **도구 → 모델 변경**을 사용하세요.
+- 내부 모델(CD210 · Scarab · K-model Nav) 선택은 [별도 파일](https://github.com/ajouatom/openpilot/blob/6bffc9aca797d888eb8d7c993c2f67d343601371/openpilot/common/big_model_catalog.py#L95-L108)에 저장됩니다. 외부 모델 선택도 일반 백업에 들어가지 않습니다. 콤마의 웹캐럿에서 **도구 → 모델 변경**을 사용하세요.
 
 ## 차량 선택과 백업 보존
 
@@ -42,6 +42,7 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 ## 업데이트
 
+- **v1.0.27**은 공식 carrot-wip [6bffc9a](https://github.com/ajouatom/openpilot/commit/6bffc9aca797d888eb8d7c993c2f67d343601371)의 당근크루즈모드 3번 선택지와 LFA 버튼 설명을 반영합니다. 백업의 `ParallaxHorn`은 **디바이스 → 이전 버전 항목**에서 읽기 전용으로 표시합니다. 기존 파일에 없으면 추가하지 않습니다.
 - **v1.0.26**은 공식 carrot-wip [562c031](https://github.com/ajouatom/openpilot/commit/562c031a688d388746ce153f3e4f6cffdd7e1886)의 설정과 설명, 디바이스 백업 항목, Genesis GV80 PE (with HDA II) 2027을 반영합니다. 잘못된 형식의 숫자를 직접 입력창에서 그대로 적용해도 원래 값이 유지됩니다.
 - **v1.0.25**는 공식 carrot-wip [960874f](https://github.com/ajouatom/openpilot/commit/960874fd24a3322ffaa232f537b86d7abf04fa46)의 설정 230개를 반영합니다. 최상위 **ATC · 자동회전** 메뉴와 주행 제어의 **순정 내비 (vNAVI)** 그룹으로 기존 항목을 재배치했습니다. 하이패스·vNAVI 경로주행 및 전용 ATC 설정 9개를 추가하고, 순정 내비 커브 속도 비율의 상한을 300으로 확장했습니다. 변경된 6개 항목의 전체 설명도 반영했습니다. 가져온 백업의 미수정 값·미지원 키는 보존하며, 누락된 새 설정은 직접 적용하기 전까지 백업에 추가하지 않습니다.
 - **v1.0.24**는 공식 carrot-wip [abbe9fa](https://github.com/ajouatom/openpilot/commit/abbe9fa525cbd420188f91623fd11580698d7dac)의 설정 221개를 반영합니다. 원본에서 제거된 구형 SPAS 출력 `CanfdBlinkerControl`과 정차 시험 `CanfdBlinkerTest`는 화면에서 제외합니다. 기존 백업의 해당 키·값은 그대로 보존합니다. Panda 출력 모드는 **ECU 응답 필수 / 피기백 허용** 선택창으로 맞추고, Panda 출력과 Tesla 자동 속도 휠의 전체 설명을 갱신했습니다.
@@ -99,9 +100,9 @@ On a phone, browser Back closes vehicle and value dialogs first, then walks back
 
 Open **설정 → 디바이스** (Settings → Device) or **도구 → 디바이스 백업 항목 보기** (Tools → View device backup items). Edit the device language, openpilot enable switch, accelerator disengagement, metric units, driving personality or vehicle. Tap the personality to cycle through the four choices. Device language changes the value for the Comma device. The demo stays in Korean.
 
-- The official file backup covers 255 keys. The CarrotPilot menu covers 227 and Device shows the remaining 28. Of these, 22 entries for device state, history, legacy values and other parameters without an official editor are read-only.
+- The official file backup covers 256 keys. The CarrotPilot menu covers 227 and Device shows the remaining 29. Of these, 23 entries for device state, history, legacy values and other parameters without an official editor are read-only.
 - A new demo starts with the 227 eligible menu defaults. It leaves vehicle choices and device records unset. Importing a file adds no missing keys until you edit them.
-- The [internal model choice](https://github.com/ajouatom/openpilot/blob/562c031a688d388746ce153f3e4f6cffdd7e1886/openpilot/common/big_model_catalog.py#L95-L108) (CD210 or Scarab) and external model choice live in separate files. Use **도구 → 모델 변경** (Tools → Change model) on the device.
+- The [internal model choice](https://github.com/ajouatom/openpilot/blob/6bffc9aca797d888eb8d7c993c2f67d343601371/openpilot/common/big_model_catalog.py#L95-L108) (CD210, Scarab or K-model Nav) and external model choice live in separate files. Use **도구 → 모델 변경** (Tools → Change model) on the device.
 
 ### Vehicle selection and backup preservation
 
@@ -123,6 +124,7 @@ The device shows three longitudinal tuning settings on the Ray EV after confirmi
 
 ### Updates
 
+- **v1.0.27** follows official carrot-wip [6bffc9a](https://github.com/ajouatom/openpilot/commit/6bffc9aca797d888eb8d7c993c2f67d343601371). It adds option 3 to Carrot Cruise Mode and updates the LFA button description. The inactive `ParallaxHorn` preference is read-only under Device → Legacy. Backups without it stay unchanged.
 - **v1.0.26** follows official carrot-wip [562c031](https://github.com/ajouatom/openpilot/commit/562c031a688d388746ce153f3e4f6cffdd7e1886) for settings, descriptions, device backup items and Genesis GV80 PE (with HDA II) 2027. Applying an unchanged invalid numeric entry preserves its original value.
 - **v1.0.25** matches all 230 settings in official carrot-wip [960874f](https://github.com/ajouatom/openpilot/commit/960874fd24a3322ffaa232f537b86d7abf04fa46). Existing controls move into the top-level **ATC · Auto Turn** menu and **Driving / Stock Navi (vNAVI)** groups. Nine Hi-Pass, vNAVI route-driving and dedicated ATC settings were added; the stock-navigation curve-speed factor now allows up to 300. Full descriptions for six existing settings were synchronized. Untouched values and unsupported keys remain preserved, and absent new settings are not inserted until explicitly applied.
 - **v1.0.24** matches the 221 settings in official carrot-wip [abbe9fa](https://github.com/ajouatom/openpilot/commit/abbe9fa525cbd420188f91623fd11580698d7dac). The retired SPAS output `CanfdBlinkerControl` and parked trial `CanfdBlinkerTest` are removed from the menu; their imported keys and raw values remain intact. Panda output mode now uses the source **ECU reply required / Allow piggyback** choice dialog. Full Panda output and Tesla automatic speed-wheel descriptions were updated.

@@ -5,7 +5,7 @@
 - Repository: fullmetalsonic/webcarrot-offline-demo (public).
 - Pages source: main branch, repository root.
 - `index.html` and the Release asset `webcarrot-offline-demo.html` must be byte-identical.
-- Published v1.0.26 uses official ajouatom/openpilot carrot-wip commit `562c031a688d388746ce153f3e4f6cffdd7e1886` (232 settings and 334 vehicle document names).
+- Version 1.0.27 uses official ajouatom/openpilot carrot-wip commit `6bffc9aca797d888eb8d7c993c2f67d343601371` (232 settings and 334 vehicle document names).
 - Source schema and vehicle catalog are embedded; no runtime device connection.
 - Published v1.0.0 on 2026-09-24. Pages built successfully and unauthenticated latest-Release API returned HTTP 200 with CORS allowed.
 - Published v1.0.1 on 2026-09-24. Pages built successfully; the latest stable Release API returned HTTP 200 with CORS allowed and `v1.0.1`.
@@ -274,3 +274,9 @@ Only the demo, public documentation and source license notices belong here. Neve
 - Chromium used a network-isolated candidate and a simulated v1.0.25 upgrade. With a test Params store, the official backup and validated restore functions preserved 249 untouched values and stored six edits. A raw `CruiseGapLevels` of 4 with a vehicle maximum of 3 also appears in the upstream preview for the unedited original. Re-backup retained 4. No physical Comma or phone was used.
 - Published [v1.0.26](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases/tag/v1.0.26) at commit `e93d025fa8a9fad2cb3bcfacf039a25d4b683c74`. The source HTML, both public Pages URLs and the anonymous latest-Release download were identical (260423 bytes, SHA-256 `b2bd4e9b110fcfa4314c0015e43ac2c28f4019d0428411a56a427dae3dd4ddef`). The public API returned HTTP 200, CORS `*` and a stable release. The downloaded HTML passed 133 tests. Ten simulated update responses covered stable versions, invalid releases, unavailable assets, throttling, network failure and timeout.
 - On public Pages, Chromium exercised the 255-key import at 320, 390 and 800 CSS pixels, changed the five device settings and vehicle, reloaded, downloaded and re-imported the result. The official restore service with a test store reproduced all 255 values. A second run supplied only the archived first v1.0.25 document. Its actual update button opened public v1.0.26. JSON downloads matched byte-for-byte before and after updating, after reload and while offline. Both manual update checks passed, all seven live Release API responses returned HTTP 200 and no page errors occurred.
+
+## v1.0.27 · official cruise and backup settings (2026-12-21)
+
+- Official carrot-wip `6bffc9aca797d888eb8d7c993c2f67d343601371`, settings blob `bfe4a060a65bc7716998839b07108498f2566d42`. The 232 settings retain their menu order. `CarrotCruiseMode` now has choices 0 through 3 and links to `LfaButtonMode`. Both descriptions changed in Korean, English and Chinese. Vehicle visibility and the 334 vehicle names are unchanged.
+- The official backup helper returns 256 keys. The 227 menu defaults remain unchanged. The 29 other keys include the inactive `ParallaxHorn` preference, displayed read-only under Legacy. Keep it absent from imports that lack it. `ObdBleAddress` lacks a native default. Internal model choices now include K-model Nav and remain outside Params backups.
+- The sorted file key digest (SHA-256, LF separator) is `14a87f903eb48bc59c11909c7f6f42b0f161ad5dd8d436a2dc8d521e94cf5a9f`. All 63 upstream settings tests passed in an isolated test environment, including the capability and vehicle visibility checks.
