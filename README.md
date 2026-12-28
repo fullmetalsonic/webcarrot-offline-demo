@@ -1,4 +1,4 @@
-# WebCarrot 오프라인 설정 데모 v1.0.27 | WebCarrot Offline Settings Demo v1.0.27
+# WebCarrot 오프라인 설정 데모 v1.0.28 | WebCarrot Offline Settings Demo v1.0.28
 
 [데모 바로 실행 · Open the demo](https://fullmetalsonic.github.io/webcarrot-offline-demo/) · [최신 HTML 다운로드 · Download the latest HTML](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases/latest/download/webcarrot-offline-demo.html) · [변경 기록 · Releases](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases)
 
@@ -10,8 +10,10 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 1. 위의 **데모 바로 실행**을 누릅니다. 오프라인에서 사용하려면 **최신 HTML 다운로드**로 단일 HTML 파일을 저장해 엽니다.
 2. **도구 → JSON 백업 불러오기**에서 기존 콤마 파라미터 백업을 선택합니다. 백업이 없으면 데모가 제공하는 원본 기본값으로 시작할 수 있습니다.
-3. **설정**에서 분류와 그룹을 따라가거나 검색해 파라미터를 찾습니다. ±를 길게 누르면 반복 조절되고, 가운데 값을 누르면 직접 입력할 수 있습니다. **기본값**은 확인 후 해당 항목만 바꿉니다.
+3. **설정 → 화면 표시 → 밝기·주행화면 → 당근웹 선택**에서 **0 레거시** 또는 **1 모던**을 선택합니다. 기본은 모던입니다. 데모는 바로 전환되며 콤마에서는 재부팅 후 적용됩니다. **온로드 그래픽**은 별도로 유지됩니다.
 4. **도구 → 백업 JSON 내보내기**를 누릅니다. 콤마의 파일 복원에서 지원하는 키와 값만 적용됩니다. 기기에 적용할 때는 그 기기의 백업을 먼저 가져와 필요한 항목만 편집하고, 복원 후 변경값을 확인하세요.
+
+설정을 검색하거나 분류별로 찾아 값을 편집하세요. 숫자 가운데를 누르면 직접 입력할 수 있습니다. 백업에 `CarrotWebMode`가 없으면 모던으로 열고, 직접 변경할 때만 이 키를 추가합니다.
 
 휴대폰 브라우저의 뒤로가기는 차량 선택·값 선택창을 닫고, 설정 하위 그룹을 한 단계씩 거슬러 올라갑니다. 설정 첫 화면에서는 브라우저 기본 뒤로가기가 동작합니다.
 
@@ -19,16 +21,16 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 **설정 → 디바이스** 또는 **도구 → 디바이스 백업 항목 보기**에서 기기 언어, 오픈파일럿 활성화, 가속 페달 조작 시 해제, 미터법, 주행 성향, 차량을 편집합니다. 주행 성향은 누를 때마다 네 단계를 순환합니다. 언어 변경은 콤마용 설정이며 데모 화면은 한국어로 유지됩니다.
 
-- 공식 파일 백업 대상은 256개입니다. 당근파일럿 설정에 227개가 있고 디바이스에서 나머지 29개를 확인할 수 있습니다. 이 중 기기 상태와 주행 기록, 이전 버전 값 등 23개는 읽기 전용입니다.
-- 새 데모는 공식 파일 백업 대상인 메뉴 기본값 227개로 시작합니다. 기기 기록이나 차량 선택을 임의로 채우지 않습니다. 기존 파일을 가져오면 없는 키는 직접 편집할 때만 추가됩니다.
-- 내부 모델(CD210 · Scarab · K-model Nav) 선택은 [별도 파일](https://github.com/ajouatom/openpilot/blob/6bffc9aca797d888eb8d7c993c2f67d343601371/openpilot/common/big_model_catalog.py#L95-L108)에 저장됩니다. 외부 모델 선택도 일반 백업에 들어가지 않습니다. 콤마의 웹캐럿에서 **도구 → 모델 변경**을 사용하세요.
+- 공식 파일 백업 대상은 274개입니다. 당근파일럿 설정에 244개가 있고 디바이스에서 나머지 30개를 확인할 수 있습니다. 이 중 기기 상태와 주행 기록, 이전 버전 값 등 24개는 읽기 전용입니다.
+- 새 데모는 공식 파일 백업 대상인 메뉴 기본값 244개로 시작합니다. 기기 기록이나 차량 선택을 임의로 채우지 않습니다. 기존 파일을 가져오면 없는 키는 직접 편집할 때만 추가됩니다.
+- 내부 모델(CD210 · Scarab · K-model Nav) 선택은 [별도 파일](https://github.com/ajouatom/openpilot/blob/ac1dc247adc107c1efdb34546d49b1cae0bd0584/openpilot/common/big_model_catalog.py#L95-L108)에 저장됩니다. 외부 모델 선택도 일반 백업에 들어가지 않습니다. 콤마의 웹캐럿에서 **도구 → 모델 변경**을 사용하세요.
 
 ## 차량 선택과 백업 보존
 
 - 데모에서 **차량 선택**을 누르면 제조사 → 모델 → 확인 순서로 `CarSelected3` 값을 편집합니다. 기기에 즉시 적용되지는 않습니다. 실제 적용은 JSON 백업을 콤마에서 복원한 뒤 재시작해야 합니다.
 - 기존 백업을 불러오면 설정 수 차이를 이유로 파라미터를 자동 추가하거나 지우지 않습니다. 모르는 키, 수정하지 않은 값의 자료형과 중첩값은 내보낼 때 유지됩니다. 명시적으로 변경한 값만 저장되며, 선택한 차량은 `CarSelected3`에 기록됩니다.
 - 이진 설정은 원본에 등록된 BOOL/INT 자료형으로 해석합니다. BOOL의 `"True"`, `"yes"`, `"on"` 등은 원본 복원 규칙에 따라 표시하고, INT에서 복원할 수 없는 문자열 등은 확인이 필요한 원본 값으로 표시합니다. 편집 전 원래 값은 내보내기에서 유지됩니다.
-- 일반 정수 설정과 갭 단계 정보도 원본 복원 규칙으로 표시·증감 시작값을 계산합니다. 예를 들어 정수 설정에 `"2.5"`가 있으면 복원값 2에서 +1을 계산하며, 편집 전에는 원래 `"2.5"`를 보존합니다. 직접 입력은 원본 웹캐럿의 입력 보정 규칙을 따릅니다.
+- 정수 설정의 원본 값이 `"2.5"`라면 레거시는 2를 기준으로 증감하고 모던은 정수가 아닌 값으로 표시합니다. 두 화면 모두 직접 편집하기 전까지 원본 값을 보존합니다.
 - 불러온 파일 이름과 임시 보관 상태를 화면에서 확인할 수 있습니다. 같은 탭을 새로고침하면 임시 보관한 작업을 복원합니다. 탭을 닫거나 다른 브라우저로 옮길 때는 JSON 파일로 내보내세요. 저장소가 차단되거나 가득 차면 경고하며, 손상된 보관본을 읽었을 때는 새 백업을 불러오거나 **새 데모 시작**을 선택하기 전까지 내보내기를 막습니다.
 - 파일을 읽는 동안 편집·내보내기·새 데모 시작을 막습니다. 다른 파일을 연속 선택하면 마지막 선택만 적용합니다. 새 파일이 적용되면 이전 편집창과 조작은 종료됩니다. 메뉴 밖 키나 중첩된 형식은 임의로 풀거나 지우지 않고 안내와 함께 보존합니다.
 - 화면의 유효값과 백업 원본이 다르면 구분해 표시합니다. 사용자가 값을 명시적으로 적용하면 해당 원본 키에 저장하고, 보기·취소만 했을 때는 누락된 키도 추가하지 않습니다. 내보내기 파일명에는 공식 데모 구분, 원본 파일 이름과 시각이 들어갑니다.
@@ -38,10 +40,14 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 - 레이 EV의 페달 제어 상태에 따라 표시되는 롱컨 튜닝 항목 3개는 콤마에서 실제 차량 능력을 확인해야 열립니다. 데모는 해당 정보가 없을 때의 원본 브랜드 필터를 적용합니다.
 - ONNX 차선·BSD의 세부값 6개는 원본 `detail_parent` 관계에 따라 **상세 설정**에서 열며, 일반 목록과 설정 개수에는 포함하지 않습니다.
 
+- 연구 모드는 미리보기 전용입니다. 공식 백업과 복원에서 제외되며, 가져온 파일의 `CarrotResearchMode`는 그대로 보존합니다.
+- 공식 모던 웹의 일부 기기 패키지는 최신 소스보다 복원 목록이 오래되어 Tesla 12개와 `JetlinkTransport`를 건너뛸 수 있습니다. 복원 후 기기 값을 확인하세요.
+
 **복원 호환성:** 콤마의 일반 파일 복원은 지원하지 않는 키와 `DriverMonitoringEnabled`, `ModelVSignalDecel` 등 제외 항목을 건너뜁니다. `"True"`·`"False"`는 BOOL 키에 쓸 수 있지만 INT 키에서는 실패할 수 있습니다. 데모는 가져온 값을 자동으로 바꾸지 않습니다. 콤마는 일부 값이 실패해도 복원 응답을 반환할 수 있으며, 파일 복원은 설정 화면의 범위 보정과 다릅니다. 새 데모의 기본값 묶음은 실제 기기에서 받은 전체 백업과 다릅니다.
 
 ## 업데이트
 
+- **v1.0.28**은 공식 carrot-wip [ac1dc24](https://github.com/ajouatom/openpilot/commit/ac1dc247adc107c1efdb34546d49b1cae0bd0584)의 설정 250개를 반영했습니다. 모던과 레거시를 선택할 수 있으며, 화면별로 숫자 조절과 차량 목록이 달라집니다.
 - **v1.0.27**은 공식 carrot-wip [6bffc9a](https://github.com/ajouatom/openpilot/commit/6bffc9aca797d888eb8d7c993c2f67d343601371)의 당근크루즈모드 3번 선택지와 LFA 버튼 설명을 반영합니다. 백업의 `ParallaxHorn`은 **디바이스 → 이전 버전 항목**에서 읽기 전용으로 표시합니다. 기존 파일에 없으면 추가하지 않습니다.
 - **v1.0.26**은 공식 carrot-wip [562c031](https://github.com/ajouatom/openpilot/commit/562c031a688d388746ce153f3e4f6cffdd7e1886)의 설정과 설명, 디바이스 백업 항목, Genesis GV80 PE (with HDA II) 2027을 반영합니다. 잘못된 형식의 숫자를 직접 입력창에서 그대로 적용해도 원래 값이 유지됩니다.
 - **v1.0.25**는 공식 carrot-wip [960874f](https://github.com/ajouatom/openpilot/commit/960874fd24a3322ffaa232f537b86d7abf04fa46)의 설정 230개를 반영합니다. 최상위 **ATC · 자동회전** 메뉴와 주행 제어의 **순정 내비 (vNAVI)** 그룹으로 기존 항목을 재배치했습니다. 하이패스·vNAVI 경로주행 및 전용 ATC 설정 9개를 추가하고, 순정 내비 커브 속도 비율의 상한을 300으로 확장했습니다. 변경된 6개 항목의 전체 설명도 반영했습니다. 가져온 백업의 미수정 값·미지원 키는 보존하며, 누락된 새 설정은 직접 적용하기 전까지 백업에 추가하지 않습니다.
@@ -55,7 +61,7 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 - **v1.0.17**은 백업 처리 수리입니다. 새로고침 후 기본값이 내보내지는 문제, 읽기 완료 순서 역전, 이전 편집창의 값 덮어쓰기, 업데이트 보관본의 탭 간 덮어쓰기, 표시값과 저장값의 불일치를 수정했습니다. 원본 설정 212개와 차량 목록은 v1.0.16 기준을 유지합니다.
 - **v1.0.16**은 공식 carrot-wip [0df8361](https://github.com/ajouatom/openpilot/commit/0df83618f196357165a29218c9a588b0131c7d20) 기준입니다. 수동 턴 자동깜박이와 Tesla CAN 빨간불 정지·수동 차로변경 램프·모델 의도 램프·모델 경로 램프 설정을 추가했습니다. 새 항목은 모두 기본 꺼짐이며, 원본의 전체 설명·주의문과 메뉴 순서를 반영했습니다. 수동 차로변경 표시·항상 조향·Tesla 자동 방향지시등·현대 카메라 SCC 설명도 갱신했습니다.
 - **v1.0.15**는 공식 ajouatom/openpilot의 carrot-wip 커밋 [14c5398](https://github.com/ajouatom/openpilot/commit/14c5398fca00d298c2791ecf43f46b3e3fd6cc38)을 기준으로 합니다. `CommaPedalEnabled`를 추가하고 우회전 전 자동 차선변경을 0~500m 거리 설정으로 갱신했습니다. 그 설정에서 `1`은 최신 콤마에서 기존 켜짐 값인 250m로 해석됩니다.
-- 배율은 **x1 → x2 → x5 → x10 → x50 → x100** 순서로 바뀌고, 각 설정의 배율은 같은 브라우저에서 유지됩니다. ±를 누른 채 0.9초가 지나면 약 0.16초 간격으로 반복합니다. 직접 입력은 원본처럼 범위를 벗어난 숫자를 경계값으로 맞추고 정수로 반올림합니다. **무게중심 비율**의 0 또는 31~69 규칙도 적용합니다.
+- 모던은 항목의 조절 단위에 배율을 곱하고 범위에 맞는 배율만 표시합니다. ±를 누르면 한 번 조절됩니다. 레거시는 **×1 → ×2 → ×5 → ×10 → ×50 → ×100**을 순환하며 ±를 0.9초 이상 누르면 약 0.16초마다 반복합니다. 예를 들어 `VEgoStopping`을 50에서 ×5로 한 번 올리면 모던은 75, 레거시는 55가 됩니다.
 - v1.0.25 기준 차량 문서 이름은 333개였습니다. v1.0.10에서 기존 데모 차량 목록에 누락됐던 Tesla Model 3·Model Y의 HW3/HW4 문서 이름 4개를 복구해 공식 목록 333개와 맞췄습니다. 이번 업스트림에 새로 추가된 차종은 아닙니다.
 - v1.0.7의 검색창 유지 방식은 보존해 한글 조합 중 입력창을 다시 만들지 않습니다.
 - v1.0.6에서는 운전자 감시 메뉴의 `DisableDM`을 `DriverMonitoringMode`와 `CarrotVisionEnabled`로 교체했습니다. 기존 백업의 `DisableDM` 값은 내보낼 때 보존합니다.
@@ -67,7 +73,7 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 ## 데모의 범위
 
-현재 임베디드 원본 정의에는 **파라미터 232개**와 **차량 문서 이름 334개**가 포함됩니다. 서버 연결이 필요한 주행·로그·터미널·실제 장치 설정 기능은 제공하지 않습니다. 원본 정의 자체에 설명이 없는 파라미터에는 데모가 설명을 지어내지 않습니다.
+현재 임베디드 원본 정의에는 **파라미터 250개**와 **차량 이름 모던 341개, 레거시 334개**가 포함됩니다. 서버 연결이 필요한 주행·로그·터미널·실제 장치 설정 기능은 제공하지 않습니다. 원본 정의 자체에 설명이 없는 파라미터에는 데모가 설명을 지어내지 않습니다.
 
 원본 carrot-wip가 바뀌어도 이 저장소의 데모가 자동으로 바뀌지는 않습니다. 공식 복원 코드를 시험용 저장소에서 검증했으며, 실제 콤마 복원과 재시작 후 값 확인은 별도입니다.
 
@@ -91,8 +97,10 @@ The demo interface is currently in Korean; this README explains it in English as
 
 1. Select **Open the demo** above. To work offline, download the single HTML file and open it on your device.
 2. In the Korean **도구** (Tools) menu, select **JSON 백업 불러오기** (Import parameter backup) to load a Comma parameter backup. You can also start with the demo's included upstream defaults.
-3. In **설정** (Settings), browse or search for a parameter. Hold ± to repeat or tap the current value to enter a number. **기본값** (Default) asks for confirmation and changes only that parameter.
+3. Go to **설정 → 화면 표시 → 밝기·주행화면 → 당근웹 선택** and choose **0 레거시** (Legacy) or **1 모던** (Modern, default). The demo switches immediately. The device uses your choice after a reboot. The on-road graphics setting remains independent.
 4. In **도구** (Tools), select **백업 JSON 내보내기** (Export parameter backup). Comma's file restore applies supported keys and values. For a device, start with its own backup, edit only the intended settings, and check those settings after restore.
+
+Browse or search to edit settings. Tap a numeric value for direct entry. A backup without `CarrotWebMode` opens in Modern and keeps that key absent until you edit it.
 
 On a phone, browser Back closes vehicle and value dialogs first, then walks back through settings groups one level at a time. At the top-level Settings screen, normal browser Back is allowed.
 
@@ -100,16 +108,16 @@ On a phone, browser Back closes vehicle and value dialogs first, then walks back
 
 Open **설정 → 디바이스** (Settings → Device) or **도구 → 디바이스 백업 항목 보기** (Tools → View device backup items). Edit the device language, openpilot enable switch, accelerator disengagement, metric units, driving personality or vehicle. Tap the personality to cycle through the four choices. Device language changes the value for the Comma device. The demo stays in Korean.
 
-- The official file backup covers 256 keys. The CarrotPilot menu covers 227 and Device shows the remaining 29. Of these, 23 entries for device state, history, legacy values and other parameters without an official editor are read-only.
-- A new demo starts with the 227 eligible menu defaults. It leaves vehicle choices and device records unset. Importing a file adds no missing keys until you edit them.
-- The [internal model choice](https://github.com/ajouatom/openpilot/blob/6bffc9aca797d888eb8d7c993c2f67d343601371/openpilot/common/big_model_catalog.py#L95-L108) (CD210, Scarab or K-model Nav) and external model choice live in separate files. Use **도구 → 모델 변경** (Tools → Change model) on the device.
+- The official file backup covers 274 keys. The CarrotPilot menu covers 244 and Device shows the remaining 30. Of these, 24 entries for device state, history, legacy values and other parameters without an official editor are read-only.
+- A new demo starts with the 244 eligible menu defaults. It leaves vehicle choices and device records unset. Importing a file adds no missing keys until you edit them.
+- The [internal model choice](https://github.com/ajouatom/openpilot/blob/ac1dc247adc107c1efdb34546d49b1cae0bd0584/openpilot/common/big_model_catalog.py#L95-L108) (CD210, Scarab or K-model Nav) and external model choice live in separate files. Use **도구 → 모델 변경** (Tools → Change model) on the device.
 
 ### Vehicle selection and backup preservation
 
 - **차량 선택** (Vehicle selection) edits `CarSelected3` through make → model → confirmation. The demo does not write to a device. To apply the choice, restore the exported JSON on the Comma device and restart it.
 - Importing a backup does not add or delete parameters just because the parameter counts differ. Unknown keys and unedited values, including their JSON types and nested structures, are preserved on export. Only explicit edits are saved; the chosen vehicle is recorded as `CarSelected3`.
 - Binary values follow the original registered BOOL/INT types. BOOL strings such as `"True"`, `"yes"` and `"on"` follow the official restore rules; invalid INT strings are marked for review. Original values remain intact until an explicit edit.
-- General integer settings and gap capability also use the official restored integer as the displayed value and step starting point. For example, a stored `"2.5"` restores to 2, so +1 starts there; the original token is preserved before editing. Direct entry follows the original WebCarrot input normalization rules.
+- For a stored integer setting of `"2.5"`, Legacy starts from 2 and Modern flags a non-integer value. Both preserve the original value until you edit it.
 - The screen identifies the loaded file and draft status. A reload in the same tab restores the draft. Export JSON before closing the tab or moving to another browser. Blocked/full storage is reported. A corrupt saved draft blocks export until a valid import or an explicit new demo.
 - Editing, export and reset are blocked during import; the last selected file wins. A committed import invalidates previous editors and gestures. Unknown keys and nested formats are retained with appropriate notices.
 - Effective values and stored originals are distinguished. Explicit Apply writes the chosen key; browsing and cancellation keep missing keys absent. Export names identify the official demo, source filename and timestamp.
@@ -120,10 +128,13 @@ Recognized Hyundai/Kia/Genesis and Toyota/Lexus models follow the official visib
 
 The device shows three longitudinal tuning settings on the Ray EV after confirming active pedal control from live vehicle data. The demo applies upstream's brand filter for cases without that capability data.
 
+Research mode is preview-only and excluded from official backup and restore. A supplied `CarrotResearchMode` value stays intact. Some prebuilt Modern packages use an older restore list and may skip 12 Tesla keys and `JetlinkTransport`. Check the values on the device after restoring.
+
 **Restore compatibility:** The device skips unsupported and excluded keys such as `DriverMonitoringEnabled` and `ModelVSignalDecel`. The strings `"True"` and `"False"` work for BOOL keys, but can fail for INT keys. The demo preserves imported values. Restore can return a response even when some entries fail, and it does not apply the settings screen's range correction. A new demo's default export is different from a full device backup.
 
 ### Updates
 
+- **v1.0.28** follows the 250 settings in official carrot-wip [ac1dc24](https://github.com/ajouatom/openpilot/commit/ac1dc247adc107c1efdb34546d49b1cae0bd0584). Switch between Modern and Legacy to use their respective controls and vehicle lists.
 - **v1.0.27** follows official carrot-wip [6bffc9a](https://github.com/ajouatom/openpilot/commit/6bffc9aca797d888eb8d7c993c2f67d343601371). It adds option 3 to Carrot Cruise Mode and updates the LFA button description. The inactive `ParallaxHorn` preference is read-only under Device → Legacy. Backups without it stay unchanged.
 - **v1.0.26** follows official carrot-wip [562c031](https://github.com/ajouatom/openpilot/commit/562c031a688d388746ce153f3e4f6cffdd7e1886) for settings, descriptions, device backup items and Genesis GV80 PE (with HDA II) 2027. Applying an unchanged invalid numeric entry preserves its original value.
 - **v1.0.25** matches all 230 settings in official carrot-wip [960874f](https://github.com/ajouatom/openpilot/commit/960874fd24a3322ffaa232f537b86d7abf04fa46). Existing controls move into the top-level **ATC · Auto Turn** menu and **Driving / Stock Navi (vNAVI)** groups. Nine Hi-Pass, vNAVI route-driving and dedicated ATC settings were added; the stock-navigation curve-speed factor now allows up to 300. Full descriptions for six existing settings were synchronized. Untouched values and unsupported keys remain preserved, and absent new settings are not inserted until explicitly applied.
@@ -137,7 +148,7 @@ The device shows three longitudinal tuning settings on the Ray EV after confirmi
 - **v1.0.17** repairs backup lifecycle problems: default exports after reload, reversed import completion, stale editor writes, cross-tab update handoff overwrites and displayed/stored value mismatches. The 212-setting schema and vehicle catalog remain pinned to v1.0.16.
 - **v1.0.16** follows official carrot-wip [0df8361](https://github.com/ajouatom/openpilot/commit/0df83618f196357165a29218c9a588b0131c7d20). It adds Manual Turn Indicator and Tesla CAN Red Light Stop, Manual Lane Lamps, Model Desire Lamps and Model Path Lamps. All five default to OFF. Full upstream descriptions, cautions and menu order are included, with revised descriptions for Manual Lane Change Indicator, Always Lateral, Tesla Automatic Turn Signals and Hyundai Camera SCC.
 - **v1.0.15** follows official ajouatom/openpilot carrot-wip commit [14c5398](https://github.com/ajouatom/openpilot/commit/14c5398fca00d298c2791ecf43f46b3e3fd6cc38). It adds `CommaPedalEnabled` and updates the pre-turn lane-change setting to a 0–500m distance. Current device code interprets the stored value `1` as the legacy enabled value of 250m.
-- The **x1 → x2 → x5 → x10 → x50 → x100** cycle persists per setting in the same browser. Holding ± repeats after 0.9 seconds and then about every 0.16 seconds. Direct entry clamps to the allowed range and rounds to integers, including the **center of gravity ratio** rule of 0 or 31–69.
+- Modern multiplies the base step by a range-dependent factor and adjusts once per press. Legacy cycles through **×1 → ×2 → ×5 → ×10 → ×50 → ×100** and repeats about every 0.16 seconds after a 0.9-second hold. Starting at 50, one ×5 increment of `VEgoStopping` gives 75 in Modern and 55 in Legacy.
 - The v1.0.25 catalog contained 333 vehicle document names. In v1.0.10, four previously omitted Tesla Model 3/Model Y HW3/HW4 document names were restored, matching the 333-name official catalog. These are corrections to the existing demo, not newly added upstream vehicles.
 - The v1.0.7 search behavior is preserved: the input stays mounted during Korean text composition.
 - v1.0.6 replaced `DisableDM` in the driver monitoring menu with `DriverMonitoringMode` and `CarrotVisionEnabled`. Imported `DisableDM` values remain in exported backups.
@@ -149,7 +160,7 @@ The device shows three longitudinal tuning settings on the Ray EV after confirmi
 
 ### Scope
 
-The embedded upstream definitions currently include **232 parameters** and **334 vehicle document names**. Features that require a device connection—drive controls, logs, terminal and live device settings—are not available. The demo does not invent descriptions when the upstream definition has none.
+The embedded upstream definitions currently include **250 parameters** and **341 vehicle names in Modern or 334 in Legacy**. Features that require a device connection—drive controls, logs, terminal and live device settings—are not available. The demo does not invent descriptions when the upstream definition has none.
 
 The demo does not automatically track changes in upstream carrot-wip. Restore compatibility was checked with the official code and a test parameter store; a physical Comma restore and post-restart readback are separate checks.
 

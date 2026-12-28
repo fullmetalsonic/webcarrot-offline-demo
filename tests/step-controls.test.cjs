@@ -7,9 +7,9 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 // Frozen oracles from openpilot/selfdrive/carrot at this official commit.
-const OFFICIAL_SHA = '6bffc9aca797d888eb8d7c993c2f67d343601371';
-const OFFICIAL_PARAM_COUNT = 232;
-const DEFAULT_FILE_KEY_COUNT = 227; // menu ∩ get_all_param_values_for_backup()
+const OFFICIAL_SHA = 'ac1dc247adc107c1efdb34546d49b1cae0bd0584';
+const OFFICIAL_PARAM_COUNT = 250;
+const DEFAULT_FILE_KEY_COUNT = 244; // menu ∩ get_all_param_values_for_backup()
 // web/js/pages/setting.js:781 and web/src/ui/components/numeric_stepper/numeric_stepper.js:18.
 // Official config.py UNIT_CYCLE; this is the actual increment, not p.unit times it.
 const EXPECTED_STEPS = [1, 2, 5, 10, 50, 100];
@@ -17,7 +17,7 @@ const SETTING_CONTROL_KINDS = ["toggle", "segmented", "select", "slider"];
 const TESLA_FEATURES = ['TeslaAutoTurnSignals', 'TeslaCanTrafficStop', 'TeslaManualLaneSignals', 'TeslaModelDesireSignals', 'TeslaModelPathSignals', 'TeslaAutoSpeedLimit'];
 const WEEKLY_TOGGLES = ['ManualTurnIndicator', ...TESLA_FEATURES.slice(1), 'CanfdBlinkerKick'];
 // Source classification: pinned common/params_keys.h intersected with the settings schema.
-const NATIVE_INT_KEYS = `AChangeCostStarting AdjustLaneOffset AlwaysLateral ApplyModelSpeed AutoBlinkerControl AutoCruiseControl AutoCurveSpeedFactor AutoCurveSpeedLowerLimit AutoEngage AutoGasCancelSpeed AutoGasSyncSpeed AutoGasTokSpeed AutoNaviCountDownMode AutoNaviRearCameraHoldDistance AutoNaviSpeedBumpEndDistance AutoNaviSpeedBumpSpeed AutoNaviSpeedBumpTime AutoNaviSpeedCtrlEnd AutoNaviSpeedCtrlMode AutoNaviSpeedDecelRate AutoNaviSpeedSafetyFactor AutoRoadSpeedAdjust AutoRoadSpeedLimitOffset AutoSpeedUptoRoadSpeedLimit AutoTurnControl AutoTurnControlRightLaneChange AutoTurnControlSpeedTurn AutoTurnControlTurnEnd AutoTurnMapChange BlinkerLatchedTurn CameraYawTrimDeg CancelButtonMode CanfdBlinkerKickMode CanfdDebug CanfdHDA2 CarrotCruiseAtcDecel CarrotCruiseDecel CarrotCruiseMode CarrotTireTrajectory CcncClusterDisplay CcncTrafficBackground CenterToFrontRatio ClusterHud ClusterHudBrightness ClusterHudCameraViewMode ClusterHudDebug ClusterHudEncoder ClusterHudMirror ClusterHudOrientation ClusterHudPanelLayout ClusterHudRadarDisplay ClusterHudRadarInfo ClusterHudRadarSourceColor ClusterHudScreenMode ClusterHudTheme ClusterNaviMapFps ClusterNaviMapTheme ClusterNaviMapType CommaPedalEnabled CruiseButtonLongDelay CruiseButtonMode CruiseButtonTest1 CruiseButtonTest2 CruiseButtonTest3 CruiseCoastingPercent CruiseEcoControl CruiseGapLevels CruiseMaxVals0 CruiseMaxVals1 CruiseMaxVals2 CruiseMaxVals3 CruiseMaxVals4 CruiseMaxVals5 CruiseMaxVals6 CruiseOnDist CruiseSpeed1 CruiseSpeed2 CruiseSpeed3 CruiseSpeed4 CruiseSpeed5 CruiseSpeedUnit CruiseSpeedUnitBasic CustomSR CustomSteerDeltaDown CustomSteerDeltaDownLC CustomSteerDeltaUp CustomSteerDeltaUpLC CustomSteerMax DisableMinSteerSpeed DriverMonitoringMode DynamicTFollowLC EnableCornerRadar EnableRadarTracks HDPuse HapticFeedbackWhenSpeedCamera HardwareC3xLite HotspotOnBoot HyundaiCameraSCC IsLdwsCar LaneChangeBsd LaneChangeDelay LaneChangeNeedTorque LaneLineCheck LatMpcAccelCost LatMpcInputOffset LatMpcJerkCost LatMpcMotionCost LatMpcPathCost LatMpcSteeringRateCost LatSmoothSec LatSuspendAngleDeg LateralTorqueAccelFactor LateralTorqueCustom LateralTorqueFriction LateralTorqueKd LateralTorqueKf LateralTorqueKiV LateralTorqueKpV LeadAccelResponse LeadAccelResponseTF1 LeadAccelResponseTF2 LeadAccelResponseTF3 LeadAccelResponseTF4 LfaButtonMode LongActuatorDelay LongTuningKf LongTuningKiV LongTuningKpV MapTurnSpeedFactor MapboxStyle MaxAngleFrames MaxTimeOffroadMin MuteDoor MuteSeatbelt MyDrivingMode MyDrivingModeAuto NNFF OnnxBsdEnabled OnnxBsdIntervalMs OnnxBsdSmoothingMs OnnxBsdThreshold OnnxLaneIntervalMs OnnxLaneThreshold PaddleMode PathOffset RecordRoadCam ShareData ShowCameraWithCluster ShowCustomBrightness ShowDateTime ShowDebugUI ShowDeviceState ShowLaneInfo ShowModelView ShowPathColor ShowPathColorCruiseOff ShowPathColorLane ShowPathMode ShowPathModeLane ShowPlotMode ShowRadarInfo ShowTpms SignalAssistMode SoftwareMenu SoundVolumeAdjust SoundVolumeAdjustEngage SpeedFromPCM SpeedTFFactor SteerActuatorDelay SteerRatioRate StopDistanceCarrot StoppingAccel TFollowDecelBoost TFollowGap1 TFollowGap2 TFollowGap3 TFollowGap4 TrafficLightDetectMode TrafficStopDistanceAdjust TurnSpeedControlMode UseLaneLineCurveSpeed UseLaneLineSpeed VEgoStopping VehicleNaviAtcMode VehicleNaviAtcTurnSpeed VehicleNaviAtcHighwaySpeed VehicleNaviAtcTurnEnd VehicleNaviAtcRightLaneChange VehicleNaviCanControl VehicleNaviCurveCtrlEnd VehicleNaviCurveSpeedFactor VehicleSpeedCameraControlMode VehicleSpeedCameraDistanceTime`.split(' ');
+const NATIVE_INT_KEYS = `AChangeCostStarting AdjustLaneOffset AlwaysLateral ApplyModelSpeed AutoBlinkerControl AutoCruiseControl AutoCurveSpeedFactor AutoCurveSpeedLowerLimit AutoEngage AutoGasCancelSpeed AutoGasSyncSpeed AutoGasTokSpeed AutoNaviCountDownMode AutoNaviRearCameraHoldDistance AutoNaviSpeedBumpEndDistance AutoNaviSpeedBumpSpeed AutoNaviSpeedBumpTime AutoNaviSpeedCtrlEnd AutoNaviSpeedCtrlMode AutoNaviSpeedDecelRate AutoNaviSpeedSafetyFactor AutoRoadSpeedAdjust AutoRoadSpeedLimitOffset AutoSpeedUptoRoadSpeedLimit AutoTurnControl AutoTurnControlRightLaneChange AutoTurnControlSpeedTurn AutoTurnControlTurnEnd AutoTurnMapChange BlinkerLatchedTurn CameraYawTrimDeg CancelButtonMode CanfdBlinkerKickMode CanfdDebug CanfdHDA2 CarrotCruiseAtcDecel CarrotCruiseDecel CarrotCruiseMode CarrotTireTrajectory CarrotUiRenderer CarrotWebMode CcncClusterDisplay CcncTrafficBackground CenterToFrontRatio ClusterHud ClusterHudBrightness ClusterHudCameraViewMode ClusterHudDebug ClusterHudEncoder ClusterHudMirror ClusterHudOrientation ClusterHudPanelLayout ClusterHudRadarDisplay ClusterHudRadarInfo ClusterHudRadarSourceColor ClusterHudScreenMode ClusterHudTheme ClusterNaviMapFps ClusterNaviMapTheme ClusterNaviMapType CommaPedalEnabled CruiseButtonLongDelay CruiseButtonMode CruiseButtonTest1 CruiseButtonTest2 CruiseButtonTest3 CruiseCoastingPercent CruiseEcoControl CruiseGapLevels CruiseMaxVals0 CruiseMaxVals1 CruiseMaxVals2 CruiseMaxVals3 CruiseMaxVals4 CruiseMaxVals5 CruiseMaxVals6 CruiseOnDist CruiseSpeed1 CruiseSpeed2 CruiseSpeed3 CruiseSpeed4 CruiseSpeed5 CruiseSpeedUnit CruiseSpeedUnitBasic CustomSR CustomSteerDeltaDown CustomSteerDeltaDownLC CustomSteerDeltaUp CustomSteerDeltaUpLC CustomSteerMax DisableMinSteerSpeed DriverMonitoringMode DynamicTFollowLC EnableCornerRadar EnableRadarTracks HDPuse HapticFeedbackWhenSpeedCamera HardwareC3xLite HotspotOnBoot HyundaiCameraSCC IsLdwsCar JetlinkTransport LaneChangeBsd LaneChangeDelay LaneChangeNeedTorque LaneLineCheck LatMpcAccelCost LatMpcInputOffset LatMpcJerkCost LatMpcMotionCost LatMpcPathCost LatMpcSteeringRateCost LatSmoothSec LatSuspendAngleDeg LateralTorqueAccelFactor LateralTorqueCustom LateralTorqueFriction LateralTorqueKd LateralTorqueKf LateralTorqueKiV LateralTorqueKpV LeadAccelResponse LeadAccelResponseTF1 LeadAccelResponseTF2 LeadAccelResponseTF3 LeadAccelResponseTF4 LfaButtonMode LongActuatorDelay LongTuningKf LongTuningKiV LongTuningKpV MapTurnSpeedFactor MapboxStyle MaxAngleFrames MaxTimeOffroadMin ModeLimiterSync MuteDoor MuteSeatbelt MyDrivingMode MyDrivingModeAuto NNFF OnnxBsdEnabled OnnxBsdIntervalMs OnnxBsdSmoothingMs OnnxBsdThreshold OnnxLaneIntervalMs OnnxLaneThreshold PaddleMode PathOffset RecordRoadCam ShareData ShowCameraWithCluster ShowCustomBrightness ShowDateTime ShowDebugUI ShowDeviceState ShowLaneInfo ShowModelView ShowPathColor ShowPathColorCruiseOff ShowPathColorLane ShowPathMode ShowPathModeLane ShowPlotMode ShowRadarInfo ShowTpms SignalAssistMode SoftwareMenu SoundVolumeAdjust SoundVolumeAdjustEngage SpeedFromPCM SpeedTFFactor SteerActuatorDelay SteerRatioRate StopDistanceCarrot StoppingAccel TFollowDecelBoost TFollowGap1 TFollowGap2 TFollowGap3 TFollowGap4 TeslaBlindspotAlert TeslaStalkFullTap TeslaStalkHalfTap TeslaStalkHoldAction TeslaWheelHoldAction TeslaWheelLeftHold TeslaWheelLeftTap TeslaWheelRightHold TeslaWheelRightTap TrafficLightDetectMode TrafficStopDistanceAdjust TurnSpeedControlMode UseLaneLineCurveSpeed UseLaneLineSpeed VEgoStopping VehicleNaviAtcHighwaySpeed VehicleNaviAtcMode VehicleNaviAtcRightLaneChange VehicleNaviAtcTurnEnd VehicleNaviAtcTurnSpeed VehicleNaviCanControl VehicleNaviCurveCtrlEnd VehicleNaviCurveSpeedFactor VehicleSpeedCameraControlMode VehicleSpeedCameraDistanceTime`.split(' ');
 // Frozen outputs from the official params.py restore_param_values_from_backup/get_param_values.
 // The native boundary enforces signed int32; UI direct-entry Math.round is a different stage.
 const INT_RESTORE_CASES = [
@@ -154,7 +154,7 @@ function loadDemo({ storage = new Map(), storageBlocked = false, storageFailure 
   const document = {
     addEventListener(type, listener) { listen('document', type, listener); },
     getElementById: element, querySelectorAll() { return []; },
-    createElement() { return element('download'); }, body: { style: {}, append() {} },
+    createElement() { return element('download'); }, body: { style: {}, classList: { toggle() {} }, append() {} },
   };
   class TestURL extends URL {}
   TestURL.createObjectURL = blob => { exportedBlob = blob; return 'blob:step-test'; };
@@ -263,12 +263,20 @@ function validInitial(p) {
     ? Number(p.default) : Number(p.min);
 }
 
+// Select the original Python web through its actual setting for the legacy editor oracles.
+function loadLegacy(options) {
+  const demo = loadDemo(options);
+  demo.setRaw('CarrotWebMode', 0);
+  assert.equal(demo.run('modernWeb()'), false);
+  return demo;
+}
+
 test('Embedded settings schema and menu match the frozen official source', () => {
   const demo = loadDemo();
   assert.equal(demo.run('SOURCE_SHA'), OFFICIAL_SHA);
   const schemaDigest = createHash('sha256').update(demo.run('JSON.stringify(SCHEMA)')).digest('hex');
-  // Frozen independently from carrot_settings.json Git blob bfe4a060a65bc7716998839b07108498f2566d42.
-  assert.equal(schemaDigest, 'c6c1ec974838bc17451dafcca779a4c4508eff1427d860b329fcf90da1c25bb5');
+  // Frozen independently from carrot_settings.json Git blob 57ef5d2c97a4970a7dfcd13432b6bdd3941e54c0.
+  assert.equal(schemaDigest, '600375a418085c6e69a6d5098b590c83d6047fb9051a0d64eaa65c5e5d469940');
   const alwaysLateralDescriptions = {
     descr: "크루즈가 꺼져 있어도 자동 조향을 허용함.\n이 설정을 꺼도 작동 중인 크루즈의 조향은 유지됨.\nTesla는 정차 중에도 조향할 수 있음.",
     edescr: "Allow steering with cruise off. Disabling keeps steering during active cruise.\nTesla may steer at a standstill.",
@@ -280,8 +288,8 @@ test('Embedded settings schema and menu match the frozen official source', () =>
   assert.equal(demo.run('Object.values(CAR_CATALOG).flat().length'), 334);
 });
 
-test('All numeric rows expose the official six-step cycle, including narrow ranges', () => {
-  const demo = loadDemo();
+test('Legacy web: All numeric rows expose the official six-step cycle, including narrow ranges', () => {
+  const demo = loadLegacy();
   for (const p of demo.numeric) {
     demo.setRaw(p.name, validInitial(p));
     for (const factor of [...EXPECTED_STEPS, EXPECTED_STEPS[0]]) {
@@ -294,8 +302,8 @@ test('All numeric rows expose the official six-step cycle, including narrow rang
   }
 });
 
-test('Production +/- clicks match the official oracle for every numeric row, factor and bound', () => {
-  const demo = loadDemo();
+test('Legacy web: Production +/- clicks match the official oracle for every numeric row, factor and bound', () => {
+  const demo = loadLegacy();
   for (const p of demo.numeric) {
     for (const factor of EXPECTED_STEPS) {
       demo.setRaw(p.name, validInitial(p));
@@ -316,8 +324,8 @@ test('Production +/- clicks match the official oracle for every numeric row, fac
   }
 });
 
-test('Numeric text dialogs normalize finite input and leave invalid input unchanged on every numeric row', () => {
-  const demo = loadDemo();
+test('Legacy web: Numeric text dialogs normalize finite input and leave invalid input unchanged on every numeric row', () => {
+  const demo = loadLegacy();
   for (const p of demo.numeric) {
     demo.setRaw(p.name, validInitial(p));
     demo.selectStep(p, 50);
@@ -342,8 +350,8 @@ test('Numeric text dialogs normalize finite input and leave invalid input unchan
   }
 });
 
-test('Center of gravity ratio matches fixed upstream gap boundaries and explicit-entry examples', async () => {
-  const demo = loadDemo(), p = demo.params.find(p => p.name === 'CenterToFrontRatio');
+test('Legacy web: Center of gravity ratio matches fixed upstream gap boundaries and explicit-entry examples', async () => {
+  const demo = loadLegacy(), p = demo.params.find(p => p.name === 'CenterToFrontRatio');
   assert.deepEqual([p.min, p.nonzero_min, p.max, p.default], [0, 31, 69, 0]);
   // Fixed expectations also check the frozen oracle rather than deriving every
   // expectation from the same normalization algorithm as production.
@@ -393,7 +401,7 @@ test('Imported gap values stay byte-for-value intact until an explicit edit', as
 });
 
 test('Official additions retain menu paths, detail visibility, search and control kinds', () => {
-  const demo = loadDemo();
+  const demo = loadLegacy();
   assert.equal(demo.param('PaddleMode').max, 3, 'personal fork mode 4 is excluded');
   for (const [name, path] of [
     ['CenterToFrontRatio', ['DRIVING', 'STEER', 'STEER_FEEL']],
@@ -441,7 +449,7 @@ test('Weekly additions retain the official menu order, full descriptions and war
       ['시작 동작', ['AlwaysLateral', 'AutoEngage', 'DisableMinSteerSpeed']],
       ['오토크루즈', ['AutoCruiseControl', 'SoftHoldOnCancel', 'AutoGasTokSpeed', 'AutoGasCancelSpeed', 'AutoGasSyncSpeed', 'CruiseOnDist']],
     ]],
-    ['TESLA', [['Tesla 기능', TESLA_FEATURES]]],
+    ['TESLA', [['Tesla 기능', [...TESLA_FEATURES, 'TeslaSpeedSync', 'TeslaDashSpeed', 'TeslaWheelHoldAction', 'TeslaStalkHoldAction', 'TeslaWheelLeftTap', 'TeslaWheelRightTap', 'TeslaWheelLeftHold', 'TeslaWheelRightHold', 'TeslaStalkHalfTap', 'TeslaStalkFullTap', 'TeslaBlindspotAlert', 'TeslaBlindspotMuteStopped']]]],
     ['STEER', [
       ['차로 변경', ['LaneChangeNeedTorque', 'LaneChangeDelay', 'LaneChangeBsd', 'LaneLineCheck']],
     ]],
@@ -556,6 +564,7 @@ test('Weekly toggle imports preserve missing keys, original types, nested values
 test('Removed settings stay out of menus while their imported raw values survive edit and reload', async () => {
   const session = new Map(), demo = loadDemo({ session, startup: true });
   const before = `{
+  "CarrotWebMode": "0",
   "TeslaAutoSpeedLimit": "yes",
   "CanfdBlinkerKick": -1,
   "CanfdBlinkerKickMode": 1.0,
@@ -597,7 +606,7 @@ test('Removed settings stay out of menus while their imported raw values survive
 });
 
 test('ATC distance is a 0–2000 numeric row and x1 preserves the official stored value', () => {
-  const demo = loadDemo(), p = demo.param('AutoTurnControlRightLaneChange');
+  const demo = loadLegacy(), p = demo.param('AutoTurnControlRightLaneChange');
   assert.deepEqual([p.min, p.max, p.default, p.unit, p.control], [0, 2000, 0, 50, 'slider']);
   assert.match(demo.card(p), /data-mult="AutoTurnControlRightLaneChange">x1/);
   demo.press(p, 1);
@@ -619,7 +628,7 @@ test('Numeric steps start at typed restore values; invalid restores retain raw d
     [51.625, 53, 51], ['50.625', 52, 50], ['50.5', 51, 49], [9, 10, 10], ['101', 100, 100],
     ['legacy', null, null], [null, null, null], [{ unsupported: true }, null, null],
   ]) {
-    const fixture = { [p.name]: raw, FutureUnknown: { exact: 0.123456789012345, list: [false, null] } };
+    const fixture = { CarrotWebMode: '0', [p.name]: raw, FutureUnknown: { exact: 0.123456789012345, list: [false, null] } };
     for (const [sign, expected] of [[1, up], [-1, down]]) {
       await demo.importJson(fixture);
       assert.deepEqual(await demo.exported(), fixture, 'rendering retains the original JSON value');
@@ -637,7 +646,7 @@ test('Numeric steps start at typed restore values; invalid restores retain raw d
 
 test('Unchanged stored values keep original types; explicit missing-key edits and changed resets are deliberate', async () => {
   const demo = loadDemo(), p = demo.param('VEgoStopping');
-  const fixture = { VEgoStopping: 50, ClusterHudScreenMode: 0, CanfdHDA2: true, VehicleNaviSchoolZoneControl: 'True' };
+  const fixture = { CarrotWebMode: '0', VEgoStopping: 50, ClusterHudScreenMode: 0, CanfdHDA2: true, VehicleNaviSchoolZoneControl: 'True' };
   await demo.importJson(fixture);
   demo.direct(p, ' 50.1 ');
   demo.click({ default: p.name });
@@ -673,7 +682,7 @@ test('Untouched numeric tokens retain precision through import, display and expo
   const demo = loadDemo({ storage, session, hosted: true }), p = demo.param('VEgoStopping');
   const precision = '50.625000000000000000123';
   const future = '{"count":9007199254740993,"array":[false,1.234567890123456789012345,null]}';
-  await demo.importText(`{"VEgoStopping":${precision},"FutureUnknown":${future}}`);
+  await demo.importText(`{"CarrotWebMode":"0","VEgoStopping":${precision},"FutureUnknown":${future}}`);
   demo.selectStep(p, 5);
   demo.click({ edit: p.name });
   demo.run('closeChoice()');
@@ -686,7 +695,7 @@ test('Untouched numeric tokens retain precision through import, display and expo
   assert.equal(JSON.parse(edited).VEgoStopping, '56');
   assert.match(edited, /"count"\s*:\s*9007199254740993\b/);
   assert.match(edited, /\b1\.234567890123456789012345\b/);
-  assert.deepEqual(Object.keys(JSON.parse(edited)), ['VEgoStopping', 'FutureUnknown']);
+  assert.deepEqual(Object.keys(JSON.parse(edited)), ['CarrotWebMode', 'VEgoStopping', 'FutureUnknown']);
   demo.run('storePendingUpdate(DEMO_VERSION)');
   const reopened = loadDemo({ storage, session, hosted: true });
   reopened.run('restorePendingUpdate()');
@@ -695,8 +704,8 @@ test('Untouched numeric tokens retain precision through import, display and expo
 });
 
 // web/src/ui/components/commit_gesture.js defines the timing and 10px movement tolerance.
-test('Numeric pointer gestures commit on release or repeat at 900/160 ms without an extra click', () => {
-  const demo = loadDemo();
+test('Legacy web: Numeric pointer gestures commit on release or repeat at 900/160 ms without an extra click', () => {
+  const demo = loadLegacy();
   const target = demo.button({ step: 'StopDistanceCarrot', delta: '1' });
   const pointer = (type, options = {}) => demo.dispatch(type, target, { pointerId: 1, button: 0, clientX: 10, clientY: 10, ...options });
   const echo = () => demo.dispatch('click', target, { detail: 1 });
@@ -736,19 +745,19 @@ test('Numeric pointer gestures commit on release or repeat at 900/160 ms without
   assert.equal(value(), '605', 'keyboard activation remains available');
 });
 
-test('Multiplier preferences survive a reload per row and fail open when storage is blocked', async () => {
+test('Legacy web: Multiplier preferences survive a reload per row and fail open when storage is blocked', async () => {
   const storage = new Map();
-  const original = loadDemo({ storage }), p = original.param('StopDistanceCarrot');
+  const original = loadLegacy({ storage }), p = original.param('StopDistanceCarrot');
   const before = await original.exported();
   original.selectStep(p, 50);
   assert.deepEqual(await original.exported(), before);
   assert.equal(original.run('state.dirty.size'), 0);
-  const reopened = loadDemo({ storage });
+  const reopened = loadLegacy({ storage });
   assert.match(reopened.card(p), /data-mult="StopDistanceCarrot">x50/);
   assert.match(reopened.card(reopened.param('VEgoStopping')), /data-mult="VEgoStopping">x1/);
   reopened.press(p, 1);
   assert.equal(reopened.run('state.backup.StopDistanceCarrot'), '650');
-  const blocked = loadDemo({ storageBlocked: true });
+  const blocked = loadLegacy({ storageBlocked: true });
   blocked.selectStep(p, 5);
   blocked.press(p, 1);
   assert.equal(blocked.run('state.backup.StopDistanceCarrot'), '605');
@@ -759,6 +768,7 @@ test('Gap levels adapt to vehicle capability while imported and missing values s
   for (const [fixture, max] of [[{}, 3], [{ LongitudinalPersonalityMax: '3' }, 3],
     [{ LongitudinalPersonalityMax: '4' }, 4], [{ LongitudinalPersonalityMax: 4 }, 4],
     [{ LongitudinalPersonalityMax: 'invalid', CruiseGapLevels: 4, TFollowGap4: 175 }, 3]]) {
+    fixture.CarrotWebMode = '0';
     await demo.importJson(fixture);
     demo.click({ choice: p.name });
     const choices = [...demo.element('choiceBody').innerHTML.matchAll(/data-choice-value="([^"]+)"/g)].map(match => Number(match[1]));
@@ -795,7 +805,7 @@ test('Hyundai, Kia, Genesis, Toyota and Lexus hide the three brand-restricted se
 
 test('Cycling and opening a dialog preserve imported keys/types; only explicit edits change exports', async () => {
   const demo = loadDemo();
-  const backup = {
+  const backup = { CarrotWebMode: '0',
     StopDistanceCarrot: 600, CruiseEcoControl: '2', CarrotYouTubeLive: 'True',
     CarrotYouTubeQuality: { nested: [false, 6, null] }, CarrotYouTubeTimestamp: 12,
     FutureUnknown: ['untouched'], UntouchedBoolean: true, UntouchedNull: null,
@@ -1520,7 +1530,7 @@ test('A stale tab pagehide cannot replace another tab update handoff or draft', 
 
 test('Explicit gap correction writes raw 4 to 3 while view and cancel retain the raw value', async () => {
   const demo = loadDemo();
-  const fixture = { LongitudinalPersonalityMax: '3', CruiseGapLevels: 4, Unknown: null };
+  const fixture = { CarrotWebMode: '0', LongitudinalPersonalityMax: '3', CruiseGapLevels: 4, Unknown: null };
   await demo.importJson(fixture);
   demo.click({ choice: 'CruiseGapLevels' });
   demo.dispatch('click', demo.element('choiceCancel'), {}, 'choiceCancel');
@@ -1619,7 +1629,7 @@ test('Stored BOOL coercion and inferred BOOL controls follow the official restor
     assert.deepEqual([p.min, p.max], [0, 1]);
     for (const raw of ['yes', 'ON', 'true', '1', 'false', 'off', '0', 'unexpected', 2, -1, 0, true, false]) {
       const expected = typeof raw === 'string' ? ['true', '1', 'yes', 'on'].includes(raw.toLowerCase()) : Boolean(raw);
-      const fixture = { [name]: raw, Unknown: { original: true } };
+      const fixture = { CarrotWebMode: '0', [name]: raw, Unknown: { original: true } };
       await demo.importJson(fixture);
       assert.match(demo.control(p), new RegExp(`aria-checked="${expected}"`), name + ': ' + JSON.stringify(raw));
       assert.deepEqual(await demo.exported(), fixture, 'display keeps the original token/type');
@@ -1632,6 +1642,7 @@ test('Stored BOOL coercion and inferred BOOL controls follow the official restor
 test('Official ATC and vNAVI menus retain source stages, moved detail rows and absent backup keys', async () => {
   const demo=loadDemo();
   const before=`{
+  "CarrotWebMode": "0",
   "VehicleNaviAtcMode": 3.0,
   "VehicleNaviCurveSpeedFactor": "250",
   "FutureUnknown": {"precise":900719925474099312345,"values":[false,null," 01 "]}
@@ -1664,7 +1675,7 @@ test('Native INT binary controls do not present invalid boolean strings as a suc
   const demo = loadDemo(), p = demo.param('CanfdHDA2');
   // Native INT in pinned common/params_keys.h; official restore int(value) rejects "True"/"yes".
   for (const raw of ['True', 'yes', 'false', 'legacy', '0x1', '0b1', '']) {
-    const fixture = { CanfdHDA2: raw, Unknown: null };
+    const fixture = { CarrotWebMode: '0', CanfdHDA2: raw, Unknown: null };
     await demo.importJson(fixture);
     assert.doesNotMatch(demo.control(p), /aria-checked="true"/, raw + ': no misleading ON state');
     assert.match(demo.card(p), /유효|형식|복원|정수|지원하지/, 'invalid integer backup is visibly marked');
@@ -1673,7 +1684,7 @@ test('Native INT binary controls do not present invalid boolean strings as a suc
     assert.deepEqual(await demo.exported(), { ...fixture, CanfdHDA2: '1' });
   }
   for (const [raw, restored] of [[0.5, 0], [1.5, 2], [-0.5, 0]]) {
-    const fixture = { CanfdHDA2: raw, Unknown: null };
+    const fixture = { CarrotWebMode: '0', CanfdHDA2: raw, Unknown: null };
     await demo.importJson(fixture);
     assert.equal(demo.run('controlValue(BY_NAME.get("CanfdHDA2"))'), restored, 'native INT restore rounds ties to even');
     assert.deepEqual(await demo.exported(), fixture);
@@ -1763,10 +1774,10 @@ test('Draft metadata corruption is blocked and cleanup failures never destroy re
   assert.match(await removeFailure.exportedText(), /9007199254740993/);
 });
 
-test('All 193 native INT controls display the actual restored readback without normalizing untouched exports', async () => {
+test('All 206 native INT controls display the actual restored readback without normalizing untouched exports', async () => {
   const demo = loadDemo();
-  assert.equal(NATIVE_INT_KEYS.length, 193);
-  assert.equal(new Set(NATIVE_INT_KEYS).size, 193);
+  assert.equal(NATIVE_INT_KEYS.length, 206);
+  assert.equal(new Set(NATIVE_INT_KEYS).size, 206);
   assert.equal(INT_RESTORE_CASES.length, 43);
   for (const [raw, restored] of INT_RESTORE_CASES.filter(([, value]) => value !== null)) {
     const fixture = { ...Object.fromEntries(NATIVE_INT_KEYS.map(name => [name, raw])), FutureUnknown: ['001', null] };
@@ -1801,7 +1812,7 @@ test('All numeric production clicks step after native typed restore, including t
     assert.ok(NATIVE_INT_KEYS.includes(p.name), p.name + ': native INT source classification');
     for (const [raw, restored] of [['2.5', 2], ['3.5', 4], ['-2.5', -2], [true, 1], [false, 0], ['1e1', 10]]) {
       for (const sign of [-1, 1]) {
-        const fixture = { [p.name]: raw, FutureUnknown: { untouched: true } };
+        const fixture = { CarrotWebMode: '0', [p.name]: raw, FutureUnknown: { untouched: true } };
         await demo.importJson(fixture);
         const expected = normalizeSettingNumericValue(restored + sign, p, restored);
         demo.press(p, sign);
@@ -1813,9 +1824,9 @@ test('All numeric production clicks step after native typed restore, including t
   }
   const p = demo.param('AutoGasTokSpeed');
   for (const [raw, expected] of [['2.5', '3'], [true, '2']]) {
-    await demo.importJson({ [p.name]: raw });
+    await demo.importJson({ CarrotWebMode: '0', [p.name]: raw });
     demo.press(p, 1);
-    assert.deepEqual(await demo.exported(), { [p.name]: expected });
+    assert.deepEqual(await demo.exported(), { CarrotWebMode: '0', [p.name]: expected });
   }
   demo.direct(p, '2.5');
   assert.equal((await demo.exported())[p.name], '3', 'explicit UI numeric entry continues to use Math.round');
@@ -1825,7 +1836,7 @@ test('Vehicle gap capability uses restored native INT readback rather than the r
   const demo = loadDemo(), p = demo.param('CruiseGapLevels');
   for (const [raw, max] of [['4.0', 4], ['4e0', 4], ['4.5', 4], ['3.5', 4], ['+04', 4],
     ['٤.٥', 4], ['４.５', 4], [4.5, 4], [true, 3], [false, 3], ['4.6', 3], ['4x', 3], [null, 3], [{}, 3], ['2147483648', 3]]) {
-    const fixture = { LongitudinalPersonalityMax: raw, CruiseGapLevels: '4', FutureUnknown: null };
+    const fixture = { CarrotWebMode: '0', LongitudinalPersonalityMax: raw, CruiseGapLevels: '4', FutureUnknown: null };
     await demo.importJson(fixture);
     const capabilityHint = demo.card(p).match(/<div[^>]*data-capability[^>]*>([\s\S]*?)<\/div>/)?.[1];
     if (raw === '4x' || raw === null || typeof raw === 'object' || raw === '2147483648') {
@@ -1840,11 +1851,11 @@ test('Vehicle gap capability uses restored native INT readback rather than the r
     assert.deepEqual(await demo.exported(), fixture);
     demo.dispatch('click', demo.element('choiceCancel'), {}, 'choiceCancel');
   }
-  await demo.importJson({ FutureUnknown: true });
+  await demo.importJson({ CarrotWebMode: '0', FutureUnknown: true });
   demo.click({ choice: p.name });
   assert.deepEqual([...demo.element('choiceBody').innerHTML.matchAll(/data-choice-value="([^"]+)"/g)].map(match => Number(match[1])), [2, 3]);
   assert.doesNotMatch(demo.card(p), /data-capability/, 'absent capability retains the ordinary three-level default');
-  assert.deepEqual(await demo.exported(), { FutureUnknown: true });
+  assert.deepEqual(await demo.exported(), { CarrotWebMode: '0', FutureUnknown: true });
 });
 
 test('Language labels and choice selection trim and match case without normalizing imported JSON', async () => {
@@ -1869,7 +1880,7 @@ test('Language labels and choice selection trim and match case without normalizi
 test('A captured step release consumes a retargeted native click but permits the next tap and keyboard activation', async () => {
   for (const pointerType of ['mouse', 'touch']) {
     const demo = loadDemo(), p = demo.param('CenterToFrontRatio');
-    await demo.importJson({ [p.name]: '31', FutureUnknown: true });
+    await demo.importJson({ CarrotWebMode: '0', [p.name]: '31', FutureUnknown: true });
     const minus = demo.button({ step: p.name, delta: '-1' }), edit = demo.button({ edit: p.name });
     const pointer = { pointerId: 73, pointerType, button: 0, isPrimary: true, clientX: 120, clientY: 200 };
     demo.dispatch('pointerdown', minus, pointer);
@@ -1892,7 +1903,7 @@ test('A captured step release consumes a retargeted native click but permits the
 });
 
 test('Source Python Unicode 15 keeps all 68 decimal blocks valid without normalizing their raw JSON', async () => {
-  const demo = loadDemo(), p = demo.param('AutoGasTokSpeed'), gap = demo.param('CruiseGapLevels');
+  const demo = loadLegacy(), p = demo.param('AutoGasTokSpeed'), gap = demo.param('CruiseGapLevels');
   assert.equal(SOURCE_UNICODE15_ZEROES.length, 68);
   for (const zero of SOURCE_UNICODE15_ZEROES) {
     for (let digit = 0; digit <= 9; digit++) {
@@ -1900,7 +1911,7 @@ test('Source Python Unicode 15 keeps all 68 decimal blocks valid without normali
       assert.equal(demo.run(`parseBackupInteger(${JSON.stringify(raw)})`), digit, 'source decimal U+' + (zero + digit).toString(16));
     }
     const raw = String.fromCodePoint(zero + 4) + '.' + String.fromCodePoint(zero + 5);
-    const fixture = { AutoGasTokSpeed: raw, LongitudinalPersonalityMax: raw, CruiseGapLevels: '4', Unknown: true };
+    const fixture = { CarrotWebMode: '0', AutoGasTokSpeed: raw, LongitudinalPersonalityMax: raw, CruiseGapLevels: '4', Unknown: true };
     await demo.importJson(fixture);
     assert.equal(demo.run('controlValue(BY_NAME.get("AutoGasTokSpeed"))'), 4);
     assert.doesNotMatch(demo.card(gap), /data-capability/);
@@ -1914,7 +1925,7 @@ test('Source Python Unicode 15 keeps all 68 decimal blocks valid without normali
 });
 
 test('Future Unicode decimal blocks rejected by the source cannot enable a fourth gap or fabricate a step value', async () => {
-  const demo = loadDemo(), p = demo.param('AutoGasTokSpeed'), gap = demo.param('CruiseGapLevels');
+  const demo = loadLegacy(), p = demo.param('AutoGasTokSpeed'), gap = demo.param('CruiseGapLevels');
   assert.equal(POST_SOURCE_UNICODE_ZEROES.length, 8);
   for (const zero of POST_SOURCE_UNICODE_ZEROES) {
     for (let digit = 0; digit <= 9; digit++) {
@@ -1922,7 +1933,7 @@ test('Future Unicode decimal blocks rejected by the source cannot enable a fourt
       assert.equal(demo.run(`parseBackupInteger(${JSON.stringify(raw)})`), null, 'source rejects U+' + (zero + digit).toString(16));
     }
     const raw = String.fromCodePoint(zero + 4);
-    const fixture = { AutoGasTokSpeed: raw, LongitudinalPersonalityMax: raw, CruiseGapLevels: '4', Unknown: null };
+    const fixture = { CarrotWebMode: '0', AutoGasTokSpeed: raw, LongitudinalPersonalityMax: raw, CruiseGapLevels: '4', Unknown: null };
     await demo.importJson(fixture);
     const before = await demo.exportedText();
     assert.match(demo.card(p), /data-raw-hint/);
@@ -1971,15 +1982,15 @@ test('Metric and imperial editor formatting matches the official equations for a
   assert.equal(demo.run('settingValueLabel(BY_NAME.get("StopDistanceCarrot"),600)'), '19.685ft');
   assert.equal(demo.run('settingValueLabel(BY_NAME.get("AutoRoadSpeedLimitOffset"),-1)'), '-1');
   for (const [raw, metric] of [[false,false],['0',false],['False',false],[' yes ',true],[null,false],['1',true]]) {
-    await demo.importJson({IsMetric:raw});
+    await demo.importJson({CarrotWebMode:'0',IsMetric:raw});
     assert.equal(demo.run('getSettingUnits(BY_NAME.get("AutoGasTokSpeed")).unit'), metric?'km/h':'mph');
-    assert.deepEqual(await demo.exported(), {IsMetric:raw});
+    assert.deepEqual(await demo.exported(), {CarrotWebMode:'0',IsMetric:raw});
   }
 });
 
-test('Every numeric row and multiplier steps in imperial display units then commits native raw integers', async () => {
+test('Legacy web: Every numeric row and multiplier steps in imperial display units then commits native raw integers', async () => {
   const demo = loadDemo();
-  await demo.importJson({ IsMetric: false });
+  await demo.importJson({ CarrotWebMode: '0', IsMetric: false });
   for (const p of demo.numeric) {
     const u = sourceDisplayUnits(p, false);
     for (const factor of EXPECTED_STEPS) {
@@ -2028,29 +2039,29 @@ test('Converted no-op dialogs, missing-key previews and import/edit/reload/expor
   assert.equal((await reloaded.exported()).AutoNaviSpeedBumpSpeed,'100');
 });
 
-test('Official file backup covers 227 menu keys and 29 device keys without inventing device history', async () => {
+test('Official file backup covers 244 menu keys and 30 device keys without inventing device history', async () => {
   const demo = loadDemo({ startup: true });
   const keys = JSON.parse(demo.run('JSON.stringify([...FILE_KEYS].sort())'));
   const deviceKeys = JSON.parse(demo.run('JSON.stringify(DEVICE_PARAMS.map(p=>p.name))'));
   // get_all_param_values_for_backup() on the pinned native registry, sorted and joined with LF.
-  assert.equal(createHash('sha256').update(keys.join('\n')).digest('hex'), '14a87f903eb48bc59c11909c7f6f42b0f161ad5dd8d436a2dc8d521e94cf5a9f');
-  assert.equal(keys.length, 256);
-  assert.equal(deviceKeys.length, 29);
-  assert.equal(new Set(deviceKeys).size, 29);
+  assert.equal(createHash('sha256').update(keys.join('\n')).digest('hex'), '8d379b09835044f4e18a6a11e485786bb29081179afc8b4412bdfcd3746e92da');
+  assert.equal(keys.length, 274);
+  assert.equal(deviceKeys.length, 30);
+  assert.equal(new Set(deviceKeys).size, 30);
   const defaults = await demo.exported();
   assert.deepEqual(Object.keys(defaults).sort(), keys.filter(key => !deviceKeys.includes(key)));
   assert.equal(defaults.CarrotCruiseMode, '0');
   assert.deepEqual(demo.params.filter(p => !keys.includes(p.name)).map(p => p.name).sort(),
-    ['DriverMonitoringEnabled','MapboxStyle','ModelVSignalDecel','ShowPathEnd','ShowRouteInfo']);
-  for (const key of ['DriverMonitoringEnabled','ModelVSignalDecel']) assert.match(demo.card(demo.param(key)), /data-excluded/);
+    ['CarrotResearchMode','DriverMonitoringEnabled','MapboxStyle','ModelVSignalDecel','ShowPathEnd','ShowRouteInfo']);
+  for (const key of ['DriverMonitoringEnabled','ModelVSignalDecel','CarrotResearchMode']) assert.match(demo.card(demo.param(key)), /data-excluded/);
   assert.ok(demo.run('CAR_CATALOG.Genesis.includes("Genesis GV80 PE (with HDA II) 2027")'));
   demo.click({ tab: 'tools' });
   assert.match(demo.element('screen').innerHTML, /CD210 · Scarab · K-model Nav.*설정 백업에 포함되지 않습니다/);
   demo.click({ action: 'deviceInfo' });
-  assert.match(demo.element('screen').innerHTML, /29개 중 0개/);
+  assert.match(demo.element('screen').innerHTML, /30개 중 0개/);
   const fixture = Object.fromEntries(deviceKeys.map((key,i)=>[key, ' '+i+' ']));
   await demo.importJson(fixture);
-  assert.equal(demo.run('state.sourceRecognized'), 29);
+  assert.equal(demo.run('state.sourceRecognized'), 30);
   demo.click({ action: 'deviceInfo' });
   const groups = [...demo.element('screen').innerHTML.matchAll(/data-action="(deviceGroup:[^"]+)"/g)];
   const rows = [];
@@ -2139,7 +2150,7 @@ test('Official cruise mode 3 and LFA guidance preserve inactive and missing back
   const original = await demo.exportedText();
   const cruise = demo.param('CarrotCruiseMode');
   assert.deepEqual([cruise.min, cruise.default, cruise.max, cruise.unit], [0, 0, 3, 1]);
-  assert.deepEqual(cruise.related, ['LfaButtonMode', 'CarrotCruiseDecel', 'CarrotCruiseAtcDecel']);
+  assert.deepEqual(cruise.related, ['LfaButtonMode', 'ParallaxLaneAssist', 'CarrotCruiseDecel', 'CarrotCruiseAtcDecel']);
   assert.equal(demo.param('ParallaxHorn'), undefined);
   demo.click({ action: 'cat:DRIVING' });
   for (const [group, name, values] of [
@@ -2150,12 +2161,15 @@ test('Official cruise mode 3 and LFA guidance preserve inactive and missing back
     const body = demo.element('screen').innerHTML;
     const descr = demo.param(name).descr;
     assert.ok(body.includes(descr));
-    assert.match(descr, /당크 레디/);
-    assert.match(descr, /부팅 시 꺼짐/);
+    assert.match(descr, /일반 크루즈는 별도/);
+    assert.match(descr, /Carrot/);
     assert.deepEqual([...body.matchAll(new RegExp('data-set="' + name + '" data-value="(\\d+)"', 'g'))].map(m => Number(m[1])), values);
     demo.run('back()');
   }
-  assert.match(cruise.descr, /마이크.*USB.*Jetson/);
+  assert.match(cruise.descr, /부팅 시 꺼짐/);
+  assert.match(cruise.descr, /회색.*녹색/);
+  assert.match(cruise.descr, /Jetson.*마이크.*USB/);
+  assert.deepEqual(demo.param('LfaButtonMode').related, ['CarrotCruiseMode']);
   demo.click({ action: 'deviceInfo' });
   demo.click({ action: 'deviceGroup:Legacy' });
   const legacy = demo.element('screen').innerHTML;
@@ -2171,4 +2185,263 @@ test('Official cruise mode 3 and LFA guidance preserve inactive and missing back
   await demo.importJson({ Extra: false });
   demo.click({ set: 'CarrotCruiseMode', value: '3' });
   assert.deepEqual(await demo.exported(), { Extra: false, CarrotCruiseMode: '3' });
+});
+
+test('Legacy web: Official display, limiter and lane assist additions use their own controls and preserve unrelated data', async () => {
+  const session = new Map();
+  const demo = loadDemo({ startup: true, session });
+  const defaults = await demo.exported();
+  assert.deepEqual(['ModeLimiterSync', 'ParallaxLaneAssist', 'CarrotUiRenderer', 'CarrotWebMode'].map(k => defaults[k]), ['0', '1', '1', '1']);
+  assert.ok(!Object.hasOwn(defaults, 'CarrotResearchMode') && !Object.hasOwn(defaults, 'CarrotCruiseSteeringMode'));
+  await demo.importText('{"CarrotWebMode":"0","ParallaxLaneAssist":" True ","ModeLimiterSync":" 00 ","CarrotCruiseSteeringMode":" 02 ","Future":{"token":9007199254740993,"a":[false, null]}}');
+  const original = await demo.exportedText();
+  for (const [key, group, checked] of [['ModeLimiterSync', 'BUTTON_PRESET', false], ['ParallaxLaneAssist', 'CRUISE', true]]) {
+    demo.click({ action: 'cat:DRIVING' });
+    demo.click({ action: 'group:' + group });
+    const p = demo.param(key);
+    const row = demo.card(p);
+    assert.ok(demo.element('screen').innerHTML.includes(row));
+    assert.ok(row.includes(p.descr));
+    if (key === 'ParallaxLaneAssist') assert.match(row, /class="risk">주의/);
+    assert.ok(row.includes('aria-checked="' + checked + '"'));
+    demo.click({ set: key, value: checked ? '0' : '1' });
+  }
+  demo.click({ action: 'cat:DISPLAY' });
+  demo.click({ action: 'group:DISP_BRIGHT' });
+  for (const name of ['CarrotUiRenderer', 'CarrotWebMode']) {
+    const row = demo.card(demo.param(name));
+    assert.ok(demo.element('screen').innerHTML.includes(row));
+    assert.match(row, /1 모던/);
+    demo.click({ choice: name });
+    assert.match(demo.element('choiceBody').innerHTML, /0 레거시.*1 모던/s);
+    demo.click({ choiceValue: '0' });
+  }
+  const after = await demo.exportedText();
+  const delta = original.replace('" True "', '"0"').replace('" 00 "', '"1"').replace(/\n}\n$/, ',\n  "CarrotUiRenderer": "0"\n}\n');
+  assert.equal(after, delta);
+  assert.equal(await loadDemo({ startup: true, session }).exportedText(), after);
+  demo.click({ action: 'deviceInfo' });
+  demo.click({ action: 'deviceGroup:Other' });
+  assert.match(demo.element('screen').innerHTML, /data-device-key="CarrotCruiseSteeringMode"/);
+  assert.doesNotMatch(demo.element('screen').innerHTML, /data-device="CarrotCruiseSteeringMode"/);
+});
+
+test('Research consent is never taken from an import or set via a demo backup', async () => {
+  const session = new Map();
+  const demo = loadDemo({ session, startup: true });
+  const name = 'CarrotResearchMode';
+  const p = demo.param(name);
+  for (const fixture of ['{"Other":false}', '{"CarrotResearchMode":" True ","Other":{"n":9007199254740993}}']) {
+    await demo.importText(fixture);
+    const before = await demo.exportedText();
+    assert.equal(Object.hasOwn(JSON.parse(before), name), fixture.includes(name));
+    if (fixture.includes(name)) assert.match(before, /" True ".*9007199254740993/s);
+    assert.match(demo.card(p), /data-excluded>미리보기/);
+    assert.match(demo.card(p), /참고/);
+    assert.match(demo.control(p), /aria-checked="false"/);
+    demo.click({ set: name, value: '1' });
+    assert.match(demo.control(p), /aria-checked="true"/);
+    assert.equal(demo.run('state.dirty.size'), 0);
+    assert.equal(await demo.exportedText(), before);
+    const reopened = loadDemo({ session, startup: true });
+    assert.match(reopened.control(reopened.param(name)), /aria-checked="false"/);
+    assert.equal(await reopened.exportedText(), before);
+    demo.click({ default: name });
+    assert.match(demo.control(p), /aria-checked="false"/);
+    assert.equal(await demo.exportedText(), before);
+    demo.click({ set: name, value: '1' });
+  }
+});
+
+test('Legacy web: Tesla and Jetlink updates retain official controls, untouched unknown fields and exact values', async () => {
+  const demo = loadDemo({ startup: true });
+  const risk = { TeslaSpeedSync: '주의', TeslaDashSpeed: '참고' };
+  const tesla = ['TeslaSpeedSync', 'TeslaDashSpeed', 'TeslaWheelHoldAction', 'TeslaStalkHoldAction',
+    'TeslaWheelLeftTap', 'TeslaWheelRightTap', 'TeslaWheelLeftHold', 'TeslaWheelRightHold',
+    'TeslaStalkHalfTap', 'TeslaStalkFullTap', 'TeslaBlindspotAlert', 'TeslaBlindspotMuteStopped'];
+  const base = await demo.exported();
+  for (const name of [...tesla, 'JetlinkTransport']) {
+    const p = demo.param(name);
+    assert.equal(base[name], '0');
+    const jetlink = name === 'JetlinkTransport';
+    await demo.importText('{"CarrotWebMode":"0","Future": {"raw":9007199254740993}, "Unused":" 01 "}');
+    demo.click({ action: jetlink ? 'cat:VEHICLE' : 'cat:DRIVING' });
+    demo.click({ action: jetlink ? 'group:VEH_DEVICE' : 'group:TESLA' });
+    const row = demo.card(p);
+    assert.ok(demo.element('screen').innerHTML.includes(row));
+    assert.ok(row.includes(demo.run('esc(BY_NAME.get("' + name + '").descr)')));
+    if (risk[name]) assert.ok(row.includes(risk[name]));
+    if (p.control === 'toggle') {
+      assert.match(row, /aria-checked="false"/);
+      demo.click({ set: name, value: '1' });
+    } else {
+      assert.equal(p.control, 'select');
+      demo.click({ choice: name });
+      const body = demo.element('choiceBody').innerHTML;
+      assert.deepEqual([...body.matchAll(/data-choice-value="(\d+)"/g)].map(m => Number(m[1])), p.options.ko.map((_, i) => i));
+      for (const label of p.options.ko) assert.ok(body.includes(label));
+      demo.click({ choiceValue: String(p.max) });
+    }
+    assert.equal(await demo.exportedText(), '{\n  "CarrotWebMode": "0",\n  "Future": {"raw":9007199254740993},\n  "Unused": " 01 ",\n  "' + name + '": "' + p.max + '"\n}\n');
+  }
+});
+
+test('Modern is the default, switching changes only CarrotWebMode, not the on-road renderer', async () => {
+  const session = new Map();
+  const demo = loadDemo({ startup: true, session });
+  const mode = 'CarrotWebMode';
+  const buttons = () => demo.control(demo.param(mode));
+  assert.equal(demo.run('modernWeb()'), true);
+  assert.match(demo.element('screen').innerHTML, /화면 표시.*openGroup:DISPLAY:DISP_BRIGHT.*밝기·주행화면/s);
+  await demo.importText('{"CarrotUiRenderer":" 00 ","VEgoStopping":"50","Future":{"raw":9007199254740993, "a":[1.00,true]},"Obsolete":"True"}');
+  const start = await demo.exportedText();
+  assert.ok(!Object.hasOwn(JSON.parse(start), mode));
+  demo.click({ action: 'openGroup:DISPLAY:DISP_BRIGHT' });
+  assert.ok(demo.element('screen').innerHTML.includes(buttons()));
+  assert.match(buttons(), /0 레거시.*1 모던/s);
+  assert.equal(await demo.exportedText(), start);
+  demo.click({ set: mode, value: '0' });
+  const legacy = await demo.exportedText();
+  assert.equal(legacy, start.replace(/\n}\n$/, ',\n  "CarrotWebMode": "0"\n}\n'));
+  assert.match(buttons(), /data-choice="CarrotWebMode".*0 레거시/);
+  assert.equal(demo.element('modeName').textContent, '레거시');
+  const restored = loadDemo({ session, startup: true });
+  assert.match(restored.element('screen').innerHTML, /data-action="cat:DISPLAY"/);
+  restored.click({ action: 'cat:DISPLAY' });
+  restored.click({ action: 'group:DISP_BRIGHT' });
+  restored.click({ choice: mode });
+  assert.match(restored.element('choiceBody').innerHTML, /0 레거시.*1 모던/s);
+  restored.click({ choiceValue: '1' });
+  assert.equal(restored.element('modeName').textContent, '모던');
+  const modern = legacy.replace('"CarrotWebMode": "0"', '"CarrotWebMode": "1"');
+  assert.equal(await restored.exportedText(), modern);
+  assert.equal(await loadDemo({ session, startup:true }).exportedText(), modern);
+  await restored.importJson({ CarrotWebMode: 0, CarrotUiRenderer: 1 });
+  assert.equal(restored.run('modernWeb()'), false);
+  restored.click({ default: mode });
+  assert.deepEqual(await restored.exported(), { CarrotWebMode: '1', CarrotUiRenderer: 1 });
+  await restored.importJson({ CarrotWebMode: ' 01 ', CarrotUiRenderer: 0 });
+  assert.equal(restored.run('modernWeb()'), true);
+  assert.deepEqual(await restored.exported(), { CarrotWebMode: ' 01 ', CarrotUiRenderer: 0 });
+});
+
+// Independent expectations from the device ValueField, setting-controls and NumberField.
+function modernKind(p) {
+  if (p.name === 'SoundLanguageSetting') return 'select';
+  if (p.options) {
+    for (const labels of Object.values(p.options)) {
+      if (labels.length > 3 || labels.some(s => s.trim().length > 14) || labels.map(s => s.trim()).join('').length > 28) return 'select';
+    }
+    return 'segmented';
+  }
+  if (!p.display_unit && p.unit === 1 && [2, 3, 4].includes(p.max - p.min) && p.default >= p.min) return 'segmented';
+  return p.control === 'toggle' || (p.min === 0 && p.max === 1) ? 'toggle' : 'value';
+}
+
+test('Modern controls and step sizes agree with the official editor in both unit systems', async () => {
+  const demo = loadDemo();
+  for (const metric of [true, false]) {
+    await demo.importJson({ IsMetric: metric });
+    let numeric = 0;
+    for (const p of demo.params) {
+      const kind = modernKind(p);
+      assert.equal(demo.run('settingControlKind(BY_NAME.get('+JSON.stringify(p.name)+'))'), kind, p.name);
+      if (kind !== 'value') continue;
+      numeric++;
+      const min = Math.min(p.min, p.default);
+      const miles = p.display_unit === 'distanceM' && Math.max(Math.abs(p.min), Math.abs(p.max)) >= 1609.344;
+      const divisor = metric ? 1 : ({speedKph: 1.609344, distanceCm: 30.48, distanceM: miles ? 1609.344 : 0.3048})[p.display_unit] || 1;
+      const precision = divisor === 1.609344 ? 2 : divisor === 30.48 ? 4 : miles ? 5 : 3;
+      const display = x => divisor === 1 || p.unit_sentinels?.includes(x) ? x : Number((x / divisor).toFixed(precision));
+      const step = divisor === 1 ? p.unit : miles ? 0.01 : divisor < 1 ? display(1) : 1;
+      const steps = EXPECTED_STEPS.filter(x => x === 1 || step * x * 2 <= display(p.max) - display(min));
+      const read = () => Number(demo.run('state.backup.' + p.name));
+      for (const m of steps) {
+        const shown = demo.card(p).match(/data-mult="[^"]+">x(\d+)<\/button>/);
+        assert.equal(shown ? Number(shown[1]) : null, steps.length > 1 ? m : null, p.name);
+        for (const current of [min, Math.round((p.max+min)/2), p.max]) {
+          for (const sign of [-1, 1]) {
+            demo.setRaw(p.name, current);
+            demo.press(p, sign);
+            const next = Math.min(display(p.max), Math.max(display(min), display(current) + sign * m * step));
+            let raw = p.unit_sentinels?.includes(next) ? next : Math.round(next * divisor);
+            const floor = p.nonzero_min ?? (min === 0 ? p.min : 0);
+            if (raw > 0 && raw < floor) raw = current === floor ? 0 : floor;
+            assert.equal(read(), raw, p.name + ' x' + m + ' from ' + current + ' sign ' + sign);
+          }
+        }
+        if (steps.length > 1) demo.click({ mult: p.name });
+      }
+    }
+    assert.equal(numeric, 114);
+  }
+});
+
+test('Web mode changes preserve multipliers and use the correct press behavior, limits and direct input', async () => {
+  const demo = loadDemo();
+  const p = demo.param('VEgoStopping');
+  await demo.importJson({ VEgoStopping:'50' });
+  demo.selectStep(p, 5);
+  const plus = demo.button({ step: p.name, delta: '5' });
+  const event = { pointerId: 1, button: 0, clientX: 5, clientY: 5 };
+  demo.dispatch('pointerdown', plus, event);
+  demo.advance(1600);
+  assert.equal((await demo.exported()).VEgoStopping, '50');
+  demo.dispatch('pointerup', plus, event);
+  demo.dispatch('click', plus, { ...event, detail: 1 });
+  assert.equal((await demo.exported()).VEgoStopping, '75');
+  demo.click({ mult: p.name });
+  assert.match(demo.card(p), /data-mult="VEgoStopping">x1/);
+  demo.direct(p, '51');
+  assert.equal((await demo.exported()).VEgoStopping, '51');
+  demo.direct(p, '51.5');
+  assert.equal((await demo.exported()).VEgoStopping, '51');
+  assert.equal(demo.element('choiceOverlay').hidden, false);
+  demo.run('closeChoice()');
+  demo.selectStep(p, 5);
+  demo.click({ set: 'CarrotWebMode', value: '0' });
+  demo.press(p, 1);
+  assert.equal((await demo.exported()).VEgoStopping, '56');
+  demo.selectStep(p, 50);
+  demo.click({ choice: 'CarrotWebMode' });
+  demo.click({ choiceValue: '1' });
+  assert.match(demo.card(p), /data-mult="VEgoStopping">x1/);
+  demo.click({ set: 'CarrotWebMode', value: '0' });
+  assert.match(demo.card(p), /data-mult="VEgoStopping">x50/);
+});
+
+test('Modern and legacy pickers use distinct official document names and retain out-of-catalog car values', async () => {
+  const demo = loadDemo();
+  const name = 'Ford Escape Hybrid 2020-22';
+  const old = 'Ford F-150 Lightning 2022-23';
+  assert.equal(demo.run('Object.values(cars()).flat().length'), 341);
+  assert.equal(demo.run('cars().Ford.includes("'+old+'")'), false);
+  await demo.importJson({ CarSelected3: old, Keep: ' true ' });
+  demo.click({ action: 'car' });
+  assert.match(demo.element('modalSubtitle').textContent, /목록 밖/);
+  const search = demo.element('vehicleSearch');
+  search.value = 'Escape Hybrid 2020';
+  demo.dispatch('input', search);
+  const rows = demo.element('modalList').innerHTML;
+  assert.ok(rows.includes(name));
+  demo.click({ action: rows.match(/data-action="(vehicle:\d+)"/)[1] });
+  assert.equal(demo.element('confirmCarName').textContent, name);
+  assert.deepEqual(await demo.exported(), { CarSelected3: old, Keep: ' true ' });
+  demo.dispatch('click', demo.element('confirmYes'), {}, 'confirmYes');
+  demo.click({ set: 'CarrotWebMode', value: '0' });
+  assert.equal(demo.run('Object.values(cars()).flat().length'), 334);
+  assert.equal(demo.run('cars().Ford.includes("'+old+'")'), true);
+  assert.deepEqual(await demo.exported(), { CarSelected3: name, Keep: ' true ', CarrotWebMode: '0' });
+});
+
+test('Modern restore rejects invalid native integers and does not invent a device unit from a malformed flag', async () => {
+  const demo = loadDemo();
+  const fixture = { IsMetric:null, VEgoStopping:'50.5', CarrotWebMode:'1', Obsolete:' 01 ' };
+  await demo.importJson(fixture);
+  assert.equal(demo.run('getSettingUnits(BY_NAME.get("AutoGasTokSpeed")).unit'), 'km/h');
+  assert.match(demo.card(demo.param('VEgoStopping')), /data-raw-hint/);
+  demo.press(demo.param('VEgoStopping'), 1);
+  assert.deepEqual(await demo.exported(), fixture);
+  demo.direct(demo.param('VEgoStopping'), '51');
+  assert.deepEqual(await demo.exported(), { ...fixture, VEgoStopping:'51' });
 });

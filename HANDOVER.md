@@ -5,7 +5,7 @@
 - Repository: fullmetalsonic/webcarrot-offline-demo (public).
 - Pages source: main branch, repository root.
 - `index.html` and the Release asset `webcarrot-offline-demo.html` must be byte-identical.
-- Version 1.0.27 uses official ajouatom/openpilot carrot-wip commit `6bffc9aca797d888eb8d7c993c2f67d343601371` (232 settings and 334 vehicle document names).
+- Version 1.0.28 uses official ajouatom/openpilot carrot-wip commit `ac1dc247adc107c1efdb34546d49b1cae0bd0584` (250 settings, 341 Modern vehicle names and 334 Legacy names).
 - Source schema and vehicle catalog are embedded; no runtime device connection.
 - Published v1.0.0 on 2026-09-24. Pages built successfully and unauthenticated latest-Release API returned HTTP 200 with CORS allowed.
 - Published v1.0.1 on 2026-09-24. Pages built successfully; the latest stable Release API returned HTTP 200 with CORS allowed and `v1.0.1`.
@@ -280,3 +280,11 @@ Only the demo, public documentation and source license notices belong here. Neve
 - Official carrot-wip `6bffc9aca797d888eb8d7c993c2f67d343601371`, settings blob `bfe4a060a65bc7716998839b07108498f2566d42`. The 232 settings retain their menu order. `CarrotCruiseMode` now has choices 0 through 3 and links to `LfaButtonMode`. Both descriptions changed in Korean, English and Chinese. Vehicle visibility and the 334 vehicle names are unchanged.
 - The official backup helper returns 256 keys. The 227 menu defaults remain unchanged. The 29 other keys include the inactive `ParallaxHorn` preference, displayed read-only under Legacy. Keep it absent from imports that lack it. `ObdBleAddress` lacks a native default. Internal model choices now include K-model Nav and remain outside Params backups.
 - The sorted file key digest (SHA-256, LF separator) is `14a87f903eb48bc59c11909c7f6f42b0f161ad5dd8d436a2dc8d521e94cf5a9f`. All 63 upstream settings tests passed in an isolated test environment, including the capability and vehicle visibility checks.
+
+## v1.0.28 · Modern and Legacy (2026-12-28)
+
+- Official carrot-wip [ac1dc24](https://github.com/ajouatom/openpilot/commit/ac1dc247adc107c1efdb34546d49b1cae0bd0584), settings blob `57ef5d2c97a4970a7dfcd13432b6bdd3941e54c0`. The menu has 18 additions and five revised definitions. `CarrotWebMode` switches immediately in the demo and after reboot on the device. Missing means Modern. Keep it absent on import until explicitly edited. Keep `CarrotUiRenderer` independent.
+- Match Modern controls to the webapp and the 341 entries in its vehicle catalog. Keep the Python web's 334 vehicle names and legacy step, repeat and input behavior. Research consent stays device-local. The demo preview cannot set it in a backup.
+- Current source defines 274 file keys, including 244 menu defaults and 30 additional keys. `CarrotCruiseSteeringMode` is read-only. The sorted key SHA-256 with LF separators is `8d379b09835044f4e18a6a11e485786bb29081179afc8b4412bdfcd3746e92da`.
+- The bundled aarch64 manifest at this revision references older inputs for the compiled backup list (261 keys). Some prebuilt Modern packages use an older restore list and may skip 12 Tesla keys and `JetlinkTransport`. Check the values on the device after restoring. Recheck the manifest and backup list with the next upstream build.
+- Checked 250 definitions and menu order, 65 upstream schema tests and 142 demo tests. Two 274-key fixtures passed import, editing, upgrade from 1.0.27, export and Python restore with a test store. Four keys changed and 270 remained intact in each. No physical device restore or phone test.
