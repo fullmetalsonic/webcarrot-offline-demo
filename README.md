@@ -1,4 +1,4 @@
-# WebCarrot 오프라인 설정 데모 v1.0.28 | WebCarrot Offline Settings Demo v1.0.28
+# WebCarrot 오프라인 설정 데모 v1.1.0 | WebCarrot Offline Settings Demo v1.1.0
 
 [데모 바로 실행 · Open the demo](https://fullmetalsonic.github.io/webcarrot-offline-demo/) · [최신 HTML 다운로드 · Download the latest HTML](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases/latest/download/webcarrot-offline-demo.html) · [변경 기록 · Releases](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases)
 
@@ -15,15 +15,30 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 설정을 검색하거나 분류별로 찾아 값을 편집하세요. 숫자 가운데를 누르면 직접 입력할 수 있습니다. 백업에 `CarrotWebMode`가 없으면 모던으로 열고, 직접 변경할 때만 이 키를 추가합니다.
 
+## 다른 사람의 백업과 비교하기
+
+1. **도구 → JSON 백업 불러오기**로 내 파일을 엽니다. 이 버튼은 현재 작업을 교체합니다.
+2. **도구 → 백업 비교 · 선택 적용**에서 다른 파일이나 QR 이미지를 고르거나 JSON 또는 QR 텍스트를 붙여넣습니다. 비교만 하면 내 작업은 그대로입니다.
+3. **변경**에서 현재 값과 상대 값을 보고 원하는 항목을 체크합니다. 검색한 상태에서 전체 선택은 화면에 표시된 항목에만 적용됩니다. **동일**은 값이 같은 항목, **제외**는 미지원 키·차종 조건·형식과 범위 문제, **현재만**은 내 파일에만 있는 키입니다.
+4. **검토 → 적용** 후 **백업 JSON 내보내기**를 누릅니다. 선택한 값만 가져오고, 내 파일에 없던 항목은 직접 선택한 경우에만 추가합니다. 상대 파일의 미지원 키는 병합하지 않습니다. 상대 파일을 통째로 열려면 **비교 파일 전체 열기**에서 교체를 확인하세요.
+5. **수정 전후 비교**, **마지막 복원 이전 값**, **수정이력**에서 항목별로 되돌릴 수 있습니다. 적용 후 다시 편집한 항목은 마지막 복원 취소에서 보호됩니다.
+
+### 기기 없이 설정 살펴보기
+
+- **설정**에서 ☆로 즐겨찾기를 지정하고 **변경한 설정**에서 공식 기본값과 비교합니다. **프로필**에서 최대 40개를 저장하고 옵션을 별도로 편집한 뒤 일부만 적용할 수 있습니다. 프로필과 즐겨찾기는 같은 브라우저에 남습니다. 공용 기기에서는 개인 백업을 저장하지 마세요.
+- **설정 코드**는 현재 파일에 포함된 표시 가능 설정의 요약입니다. 기준 저장 후 같은 탭에서 비교하세요. 실제 기기와 차종·키가 다르면 코드도 달라집니다. 이력은 현재 작업의 최근 1,000건이며 다른 파일을 열면 새로 시작합니다. 기존 버전에서 편집한 이력은 소급 생성되지 않습니다.
+- **도구 → 값 보기 · JSON 복사**에서 백업 원문 값을 확인합니다. **QR 백업**은 PNG 저장 및 텍스트 복사를 지원합니다. CQR1~4를 읽고, 문자열 백업은 CQR4로, 자료형을 보존해야 할 때는 CQR1으로 만듭니다. QR 한 장을 넘는 파일은 JSON으로 전달하세요. 촬영과 클립보드는 브라우저 지원에 따라 다릅니다.
+- 이력·프로필·즐겨찾기·비교 기준은 기기로 내보내는 JSON에 추가하지 않습니다. [외부 라이브러리 고지](THIRD_PARTY_NOTICES.txt)는 단일 HTML에도 포함됩니다.
+
 휴대폰 브라우저의 뒤로가기는 차량 선택·값 선택창을 닫고, 설정 하위 그룹을 한 단계씩 거슬러 올라갑니다. 설정 첫 화면에서는 브라우저 기본 뒤로가기가 동작합니다.
 
 ## 디바이스와 백업 항목
 
 **설정 → 디바이스** 또는 **도구 → 디바이스 백업 항목 보기**에서 기기 언어, 오픈파일럿 활성화, 가속 페달 조작 시 해제, 미터법, 주행 성향, 차량을 편집합니다. 주행 성향은 누를 때마다 네 단계를 순환합니다. 언어 변경은 콤마용 설정이며 데모 화면은 한국어로 유지됩니다.
 
-- 공식 파일 백업 대상은 274개입니다. 당근파일럿 설정에 244개가 있고 디바이스에서 나머지 30개를 확인할 수 있습니다. 이 중 기기 상태와 주행 기록, 이전 버전 값 등 24개는 읽기 전용입니다.
-- 새 데모는 공식 파일 백업 대상인 메뉴 기본값 244개로 시작합니다. 기기 기록이나 차량 선택을 임의로 채우지 않습니다. 기존 파일을 가져오면 없는 키는 직접 편집할 때만 추가됩니다.
-- 내부 모델(CD210 · Scarab · K-model Nav) 선택은 [별도 파일](https://github.com/ajouatom/openpilot/blob/ac1dc247adc107c1efdb34546d49b1cae0bd0584/openpilot/common/big_model_catalog.py#L95-L108)에 저장됩니다. 외부 모델 선택도 일반 백업에 들어가지 않습니다. 콤마의 웹캐럿에서 **도구 → 모델 변경**을 사용하세요.
+- 공식 파일 백업 대상은 275개입니다. 당근파일럿 설정에 245개가 있고 디바이스에서 나머지 30개를 확인할 수 있습니다. 이 중 기기 상태와 주행 기록, 이전 버전 값 등 24개는 읽기 전용입니다.
+- 새 데모는 공식 파일 백업 대상인 메뉴 기본값 245개로 시작합니다. 기기 기록이나 차량 선택을 임의로 채우지 않습니다. 기존 파일을 가져오면 없는 키는 직접 편집할 때만 추가됩니다.
+- 내부 모델(CD210 · Scarab · K-model Nav) 선택은 [별도 파일](https://github.com/ajouatom/openpilot/blob/d85d3129b966eab828629616f843943b3578e054/openpilot/common/big_model_catalog.py#L95-L108)에 저장됩니다. 외부 모델 선택도 일반 백업에 들어가지 않습니다. 콤마의 웹캐럿에서 **도구 → 모델 변경**을 사용하세요.
 
 ## 차량 선택과 백업 보존
 
@@ -40,13 +55,14 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 - 레이 EV의 페달 제어 상태에 따라 표시되는 롱컨 튜닝 항목 3개는 콤마에서 실제 차량 능력을 확인해야 열립니다. 데모는 해당 정보가 없을 때의 원본 브랜드 필터를 적용합니다.
 - ONNX 차선·BSD의 세부값 6개는 원본 `detail_parent` 관계에 따라 **상세 설정**에서 열며, 일반 목록과 설정 개수에는 포함하지 않습니다.
 
-- 연구 모드는 미리보기 전용입니다. 공식 백업과 복원에서 제외되며, 가져온 파일의 `CarrotResearchMode`는 그대로 보존합니다.
-- 공식 모던 웹의 일부 기기 패키지는 최신 소스보다 복원 목록이 오래되어 Tesla 12개와 `JetlinkTransport`를 건너뛸 수 있습니다. 복원 후 기기 값을 확인하세요.
+- 공식에서 제거한 연구 모드는 메뉴에서 숨깁니다. 이전 파일의 `CarrotResearchMode`는 그대로 보존합니다.
+- 이 버전의 기준 커밋에 포함된 모던 웹의 백업 목록에는 이전에 빠졌던 Tesla 12개와 `JetlinkTransport`가 모두 들어 있습니다. 기기에 설치된 버전과 차종에 따라 복원 가능한 항목이 달라집니다.
 
 **복원 호환성:** 콤마의 일반 파일 복원은 지원하지 않는 키와 `DriverMonitoringEnabled`, `ModelVSignalDecel` 등 제외 항목을 건너뜁니다. `"True"`·`"False"`는 BOOL 키에 쓸 수 있지만 INT 키에서는 실패할 수 있습니다. 데모는 가져온 값을 자동으로 바꾸지 않습니다. 콤마는 일부 값이 실패해도 복원 응답을 반환할 수 있으며, 파일 복원은 설정 화면의 범위 보정과 다릅니다. 새 데모의 기본값 묶음은 실제 기기에서 받은 전체 백업과 다릅니다.
 
 ## 업데이트
 
+- **v1.1.0**은 공식 carrot-wip [d85d3129](https://github.com/ajouatom/openpilot/commit/d85d3129b966eab828629616f843943b3578e054)의 계기판 AUTO 녹색 표시와 모던 증감 단위를 반영했습니다. 설정 비교, 선택 적용, 이력, 프로필, 즐겨찾기, 설정 코드와 QR을 오프라인에서 지원합니다.
 - **v1.0.28**은 공식 carrot-wip [ac1dc24](https://github.com/ajouatom/openpilot/commit/ac1dc247adc107c1efdb34546d49b1cae0bd0584)의 설정 250개를 반영했습니다. 모던과 레거시를 선택할 수 있으며, 화면별로 숫자 조절과 차량 목록이 달라집니다.
 - **v1.0.27**은 공식 carrot-wip [6bffc9a](https://github.com/ajouatom/openpilot/commit/6bffc9aca797d888eb8d7c993c2f67d343601371)의 당근크루즈모드 3번 선택지와 LFA 버튼 설명을 반영합니다. 백업의 `ParallaxHorn`은 **디바이스 → 이전 버전 항목**에서 읽기 전용으로 표시합니다. 기존 파일에 없으면 추가하지 않습니다.
 - **v1.0.26**은 공식 carrot-wip [562c031](https://github.com/ajouatom/openpilot/commit/562c031a688d388746ce153f3e4f6cffdd7e1886)의 설정과 설명, 디바이스 백업 항목, Genesis GV80 PE (with HDA II) 2027을 반영합니다. 잘못된 형식의 숫자를 직접 입력창에서 그대로 적용해도 원래 값이 유지됩니다.
@@ -61,7 +77,7 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 - **v1.0.17**은 백업 처리 수리입니다. 새로고침 후 기본값이 내보내지는 문제, 읽기 완료 순서 역전, 이전 편집창의 값 덮어쓰기, 업데이트 보관본의 탭 간 덮어쓰기, 표시값과 저장값의 불일치를 수정했습니다. 원본 설정 212개와 차량 목록은 v1.0.16 기준을 유지합니다.
 - **v1.0.16**은 공식 carrot-wip [0df8361](https://github.com/ajouatom/openpilot/commit/0df83618f196357165a29218c9a588b0131c7d20) 기준입니다. 수동 턴 자동깜박이와 Tesla CAN 빨간불 정지·수동 차로변경 램프·모델 의도 램프·모델 경로 램프 설정을 추가했습니다. 새 항목은 모두 기본 꺼짐이며, 원본의 전체 설명·주의문과 메뉴 순서를 반영했습니다. 수동 차로변경 표시·항상 조향·Tesla 자동 방향지시등·현대 카메라 SCC 설명도 갱신했습니다.
 - **v1.0.15**는 공식 ajouatom/openpilot의 carrot-wip 커밋 [14c5398](https://github.com/ajouatom/openpilot/commit/14c5398fca00d298c2791ecf43f46b3e3fd6cc38)을 기준으로 합니다. `CommaPedalEnabled`를 추가하고 우회전 전 자동 차선변경을 0~500m 거리 설정으로 갱신했습니다. 그 설정에서 `1`은 최신 콤마에서 기존 켜짐 값인 250m로 해석됩니다.
-- 모던은 항목의 조절 단위에 배율을 곱하고 범위에 맞는 배율만 표시합니다. ±를 누르면 한 번 조절됩니다. 레거시는 **×1 → ×2 → ×5 → ×10 → ×50 → ×100**을 순환하며 ±를 0.9초 이상 누르면 약 0.16초마다 반복합니다. 예를 들어 `VEgoStopping`을 50에서 ×5로 한 번 올리면 모던은 75, 레거시는 55가 됩니다.
+- 모던은 표시 단위에 맞는 배율만 보여 주고 한 번씩 조절합니다. 레거시는 **×1 → ×2 → ×5 → ×10 → ×50 → ×100**을 순환하며 ±를 0.9초 이상 누르면 약 0.16초마다 반복합니다. 두 화면 모두 미터법에서 `VEgoStopping`을 50에서 ×5로 한 번 올리면 55가 됩니다.
 - v1.0.25 기준 차량 문서 이름은 333개였습니다. v1.0.10에서 기존 데모 차량 목록에 누락됐던 Tesla Model 3·Model Y의 HW3/HW4 문서 이름 4개를 복구해 공식 목록 333개와 맞췄습니다. 이번 업스트림에 새로 추가된 차종은 아닙니다.
 - v1.0.7의 검색창 유지 방식은 보존해 한글 조합 중 입력창을 다시 만들지 않습니다.
 - v1.0.6에서는 운전자 감시 메뉴의 `DisableDM`을 `DriverMonitoringMode`와 `CarrotVisionEnabled`로 교체했습니다. 기존 백업의 `DisableDM` 값은 내보낼 때 보존합니다.
@@ -102,15 +118,26 @@ The demo interface is currently in Korean; this README explains it in English as
 
 Browse or search to edit settings. Tap a numeric value for direct entry. A backup without `CarrotWebMode` opens in Modern and keeps that key absent until you edit it.
 
+### Compare two backups offline
+
+1. Open your own file with **도구 → JSON 백업 불러오기**. This replaces the working document.
+2. Use **백업 비교 · 선택 적용** for a second JSON file, QR image or pasted text. Inspect changes, equivalent values, excluded entries and keys present only in your file. Selecting all during a search selects visible changes only.
+3. Review the checked items and apply. Only selected tokens change. Unknown keys in the working document stay intact. Unknown keys in the comparison file are excluded from merging. Opening the entire comparison file requires confirmation.
+4. Export JSON or use **수정 전후 비교**, **마지막 복원 이전 값** and **수정이력** to review or undo edits. Later edits are protected when undoing a restore. History covers up to 1,000 edits in the current document, starting with this version.
+
+Use the star for favorites, **변경한 설정** for differences from menu defaults, **설정 코드** for a tab-local reference and **프로필** for up to 40 editable profiles. Codes cover visible settings present in the file and may differ from a device. Profiles and favorites persist in this browser. Avoid shared devices. No workspace metadata is added to exported JSON.
+
+**값 보기 · JSON 복사** shows the backup. **QR 백업** saves PNG or copies text. The demo reads CQR1–4, writes CQR4 for string values and uses CQR1 to preserve other JSON types. Use JSON if the file exceeds one QR code. Camera and clipboard support depend on the browser. [Third-party notices](THIRD_PARTY_NOTICES.txt) are embedded in the offline HTML.
+
 On a phone, browser Back closes vehicle and value dialogs first, then walks back through settings groups one level at a time. At the top-level Settings screen, normal browser Back is allowed.
 
 ### Device settings in the backup
 
 Open **설정 → 디바이스** (Settings → Device) or **도구 → 디바이스 백업 항목 보기** (Tools → View device backup items). Edit the device language, openpilot enable switch, accelerator disengagement, metric units, driving personality or vehicle. Tap the personality to cycle through the four choices. Device language changes the value for the Comma device. The demo stays in Korean.
 
-- The official file backup covers 274 keys. The CarrotPilot menu covers 244 and Device shows the remaining 30. Of these, 24 entries for device state, history, legacy values and other parameters without an official editor are read-only.
-- A new demo starts with the 244 eligible menu defaults. It leaves vehicle choices and device records unset. Importing a file adds no missing keys until you edit them.
-- The [internal model choice](https://github.com/ajouatom/openpilot/blob/ac1dc247adc107c1efdb34546d49b1cae0bd0584/openpilot/common/big_model_catalog.py#L95-L108) (CD210, Scarab or K-model Nav) and external model choice live in separate files. Use **도구 → 모델 변경** (Tools → Change model) on the device.
+- The official file backup covers 275 keys. The CarrotPilot menu covers 245 and Device shows the remaining 30. Of these, 24 entries for device state, history, legacy values and other parameters without an official editor are read-only.
+- A new demo starts with the 245 eligible menu defaults. It leaves vehicle choices and device records unset. Importing a file adds no missing keys until you edit them.
+- The [internal model choice](https://github.com/ajouatom/openpilot/blob/d85d3129b966eab828629616f843943b3578e054/openpilot/common/big_model_catalog.py#L95-L108) (CD210, Scarab or K-model Nav) and external model choice live in separate files. Use **도구 → 모델 변경** (Tools → Change model) on the device.
 
 ### Vehicle selection and backup preservation
 
@@ -128,12 +155,13 @@ Recognized Hyundai/Kia/Genesis and Toyota/Lexus models follow the official visib
 
 The device shows three longitudinal tuning settings on the Ray EV after confirming active pedal control from live vehicle data. The demo applies upstream's brand filter for cases without that capability data.
 
-Research mode is preview-only and excluded from official backup and restore. A supplied `CarrotResearchMode` value stays intact. Some prebuilt Modern packages use an older restore list and may skip 12 Tesla keys and `JetlinkTransport`. Check the values on the device after restoring.
+The retired research setting is hidden. Imported `CarrotResearchMode` values are preserved. The current upstream Modern package includes the 12 Tesla keys and `JetlinkTransport` missing from the earlier build. Installed versions and vehicle eligibility may differ.
 
 **Restore compatibility:** The device skips unsupported and excluded keys such as `DriverMonitoringEnabled` and `ModelVSignalDecel`. The strings `"True"` and `"False"` work for BOOL keys, but can fail for INT keys. The demo preserves imported values. Restore can return a response even when some entries fail, and it does not apply the settings screen's range correction. A new demo's default export is different from a full device backup.
 
 ### Updates
 
+- **v1.1.0** follows official carrot-wip [d85d3129](https://github.com/ajouatom/openpilot/commit/d85d3129b966eab828629616f843943b3578e054) for cluster AUTO color and Modern increments. Adds offline comparison, selective restore, history, profiles, favorites, setting codes and QR.
 - **v1.0.28** follows the 250 settings in official carrot-wip [ac1dc24](https://github.com/ajouatom/openpilot/commit/ac1dc247adc107c1efdb34546d49b1cae0bd0584). Switch between Modern and Legacy to use their respective controls and vehicle lists.
 - **v1.0.27** follows official carrot-wip [6bffc9a](https://github.com/ajouatom/openpilot/commit/6bffc9aca797d888eb8d7c993c2f67d343601371). It adds option 3 to Carrot Cruise Mode and updates the LFA button description. The inactive `ParallaxHorn` preference is read-only under Device → Legacy. Backups without it stay unchanged.
 - **v1.0.26** follows official carrot-wip [562c031](https://github.com/ajouatom/openpilot/commit/562c031a688d388746ce153f3e4f6cffdd7e1886) for settings, descriptions, device backup items and Genesis GV80 PE (with HDA II) 2027. Applying an unchanged invalid numeric entry preserves its original value.
@@ -148,7 +176,7 @@ Research mode is preview-only and excluded from official backup and restore. A s
 - **v1.0.17** repairs backup lifecycle problems: default exports after reload, reversed import completion, stale editor writes, cross-tab update handoff overwrites and displayed/stored value mismatches. The 212-setting schema and vehicle catalog remain pinned to v1.0.16.
 - **v1.0.16** follows official carrot-wip [0df8361](https://github.com/ajouatom/openpilot/commit/0df83618f196357165a29218c9a588b0131c7d20). It adds Manual Turn Indicator and Tesla CAN Red Light Stop, Manual Lane Lamps, Model Desire Lamps and Model Path Lamps. All five default to OFF. Full upstream descriptions, cautions and menu order are included, with revised descriptions for Manual Lane Change Indicator, Always Lateral, Tesla Automatic Turn Signals and Hyundai Camera SCC.
 - **v1.0.15** follows official ajouatom/openpilot carrot-wip commit [14c5398](https://github.com/ajouatom/openpilot/commit/14c5398fca00d298c2791ecf43f46b3e3fd6cc38). It adds `CommaPedalEnabled` and updates the pre-turn lane-change setting to a 0–500m distance. Current device code interprets the stored value `1` as the legacy enabled value of 250m.
-- Modern multiplies the base step by a range-dependent factor and adjusts once per press. Legacy cycles through **×1 → ×2 → ×5 → ×10 → ×50 → ×100** and repeats about every 0.16 seconds after a 0.9-second hold. Starting at 50, one ×5 increment of `VEgoStopping` gives 75 in Modern and 55 in Legacy.
+- Modern offers multipliers within the displayed range and adjusts once per press. Legacy cycles through **×1 → ×2 → ×5 → ×10 → ×50 → ×100** and repeats every 0.16 seconds after a 0.9-second hold. In metric mode, one ×5 increment of `VEgoStopping` from 50 gives 55 in both.
 - The v1.0.25 catalog contained 333 vehicle document names. In v1.0.10, four previously omitted Tesla Model 3/Model Y HW3/HW4 document names were restored, matching the 333-name official catalog. These are corrections to the existing demo, not newly added upstream vehicles.
 - The v1.0.7 search behavior is preserved: the input stays mounted during Korean text composition.
 - v1.0.6 replaced `DisableDM` in the driver monitoring menu with `DriverMonitoringMode` and `CarrotVisionEnabled`. Imported `DisableDM` values remain in exported backups.

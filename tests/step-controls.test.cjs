@@ -7,9 +7,9 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 // Frozen oracles from openpilot/selfdrive/carrot at this official commit.
-const OFFICIAL_SHA = 'ac1dc247adc107c1efdb34546d49b1cae0bd0584';
+const OFFICIAL_SHA = 'd85d3129b966eab828629616f843943b3578e054';
 const OFFICIAL_PARAM_COUNT = 250;
-const DEFAULT_FILE_KEY_COUNT = 244; // menu ∩ get_all_param_values_for_backup()
+const DEFAULT_FILE_KEY_COUNT = 245; // menu ∩ get_all_param_values_for_backup()
 // web/js/pages/setting.js:781 and web/src/ui/components/numeric_stepper/numeric_stepper.js:18.
 // Official config.py UNIT_CYCLE; this is the actual increment, not p.unit times it.
 const EXPECTED_STEPS = [1, 2, 5, 10, 50, 100];
@@ -193,7 +193,7 @@ function loadDemo({ storage = new Map(), storageBlocked = false, storageFailure 
     go(delta) { while (delta++ < 0 && historyEntries.length > 1) historyEntries.pop(); dispatch('popstate', null, { state: this.state }, 'window'); },
   };
   const context = vm.createContext({
-    document, Blob, URL: TestURL, Date: TestDate, localStorage, sessionStorage, AbortController, crypto: require('node:crypto').webcrypto,
+    document, Blob, TextEncoder, TextDecoder, CompressionStream, DecompressionStream, atob, btoa, URL: TestURL, Date: TestDate, localStorage, sessionStorage, AbortController, crypto: require('node:crypto').webcrypto,
     fetch: async () => ({ ok: true, json: async () => ({ tag_name: 'v1.0.0', assets: [] }) }),
     setTimeout: schedule, clearTimeout: id => timers.delete(id),
     confirm(message) { confirmations.push(message); return confirmAnswer; },
@@ -275,8 +275,8 @@ test('Embedded settings schema and menu match the frozen official source', () =>
   const demo = loadDemo();
   assert.equal(demo.run('SOURCE_SHA'), OFFICIAL_SHA);
   const schemaDigest = createHash('sha256').update(demo.run('JSON.stringify(SCHEMA)')).digest('hex');
-  // Frozen independently from carrot_settings.json Git blob 57ef5d2c97a4970a7dfcd13432b6bdd3941e54c0.
-  assert.equal(schemaDigest, '600375a418085c6e69a6d5098b590c83d6047fb9051a0d64eaa65c5e5d469940');
+  // Frozen independently from carrot_settings.json Git blob d16fb83d820c5466a7ce3f7e79afb018948905c5.
+  assert.equal(schemaDigest, '4a1eac9dc1c06e5dd331ce87b8577378ac233b4080f30b9aed29dbb8b65fe0e1');
   const alwaysLateralDescriptions = {
     descr: "크루즈가 꺼져 있어도 자동 조향을 허용함.\n이 설정을 꺼도 작동 중인 크루즈의 조향은 유지됨.\nTesla는 정차 중에도 조향할 수 있음.",
     edescr: "Allow steering with cruise off. Disabling keeps steering during active cruise.\nTesla may steer at a standstill.",
@@ -2039,21 +2039,21 @@ test('Converted no-op dialogs, missing-key previews and import/edit/reload/expor
   assert.equal((await reloaded.exported()).AutoNaviSpeedBumpSpeed,'100');
 });
 
-test('Official file backup covers 244 menu keys and 30 device keys without inventing device history', async () => {
+test('Official file backup covers 245 menu keys and 30 device keys without inventing device history', async () => {
   const demo = loadDemo({ startup: true });
   const keys = JSON.parse(demo.run('JSON.stringify([...FILE_KEYS].sort())'));
   const deviceKeys = JSON.parse(demo.run('JSON.stringify(DEVICE_PARAMS.map(p=>p.name))'));
   // get_all_param_values_for_backup() on the pinned native registry, sorted and joined with LF.
-  assert.equal(createHash('sha256').update(keys.join('\n')).digest('hex'), '8d379b09835044f4e18a6a11e485786bb29081179afc8b4412bdfcd3746e92da');
-  assert.equal(keys.length, 274);
+  assert.equal(createHash('sha256').update(keys.join('\n')).digest('hex'), '64f2764ab793348e31cf8d48c0f33eea386991600f1ed27f3979d91c0b3e82d8');
+  assert.equal(keys.length, 275);
   assert.equal(deviceKeys.length, 30);
   assert.equal(new Set(deviceKeys).size, 30);
   const defaults = await demo.exported();
   assert.deepEqual(Object.keys(defaults).sort(), keys.filter(key => !deviceKeys.includes(key)));
   assert.equal(defaults.CarrotCruiseMode, '0');
   assert.deepEqual(demo.params.filter(p => !keys.includes(p.name)).map(p => p.name).sort(),
-    ['CarrotResearchMode','DriverMonitoringEnabled','MapboxStyle','ModelVSignalDecel','ShowPathEnd','ShowRouteInfo']);
-  for (const key of ['DriverMonitoringEnabled','ModelVSignalDecel','CarrotResearchMode']) assert.match(demo.card(demo.param(key)), /data-excluded/);
+    ['DriverMonitoringEnabled','MapboxStyle','ModelVSignalDecel','ShowPathEnd','ShowRouteInfo']);
+  for (const key of ['DriverMonitoringEnabled','ModelVSignalDecel']) assert.match(demo.card(demo.param(key)), /data-excluded/);
   assert.ok(demo.run('CAR_CATALOG.Genesis.includes("Genesis GV80 PE (with HDA II) 2027")'));
   demo.click({ tab: 'tools' });
   assert.match(demo.element('screen').innerHTML, /CD210 · Scarab · K-model Nav.*설정 백업에 포함되지 않습니다/);
@@ -2236,20 +2236,13 @@ test('Research consent is never taken from an import or set via a demo backup', 
     const before = await demo.exportedText();
     assert.equal(Object.hasOwn(JSON.parse(before), name), fixture.includes(name));
     if (fixture.includes(name)) assert.match(before, /" True ".*9007199254740993/s);
-    assert.match(demo.card(p), /data-excluded>미리보기/);
-    assert.match(demo.card(p), /참고/);
-    assert.match(demo.control(p), /aria-checked="false"/);
-    demo.click({ set: name, value: '1' });
-    assert.match(demo.control(p), /aria-checked="true"/);
+    assert.equal(p, undefined);
+    assert.ok(!demo.run('BY_NAME.has("CarrotResearchMode")'));
     assert.equal(demo.run('state.dirty.size'), 0);
     assert.equal(await demo.exportedText(), before);
     const reopened = loadDemo({ session, startup: true });
-    assert.match(reopened.control(reopened.param(name)), /aria-checked="false"/);
     assert.equal(await reopened.exportedText(), before);
-    demo.click({ default: name });
-    assert.match(demo.control(p), /aria-checked="false"/);
-    assert.equal(await demo.exportedText(), before);
-    demo.click({ set: name, value: '1' });
+    assert.equal(reopened.param('NaviLimitDisplay').default,0);
   }
 });
 
@@ -2353,7 +2346,7 @@ test('Modern controls and step sizes agree with the official editor in both unit
       const divisor = metric ? 1 : ({speedKph: 1.609344, distanceCm: 30.48, distanceM: miles ? 1609.344 : 0.3048})[p.display_unit] || 1;
       const precision = divisor === 1.609344 ? 2 : divisor === 30.48 ? 4 : miles ? 5 : 3;
       const display = x => divisor === 1 || p.unit_sentinels?.includes(x) ? x : Number((x / divisor).toFixed(precision));
-      const step = divisor === 1 ? p.unit : miles ? 0.01 : divisor < 1 ? display(1) : 1;
+      const step = !metric && miles ? 0.01 : divisor < 1 ? display(1) : 1;
       const steps = EXPECTED_STEPS.filter(x => x === 1 || step * x * 2 <= display(p.max) - display(min));
       const read = () => Number(demo.run('state.backup.' + p.name));
       for (const m of steps) {
@@ -2389,9 +2382,9 @@ test('Web mode changes preserve multipliers and use the correct press behavior, 
   assert.equal((await demo.exported()).VEgoStopping, '50');
   demo.dispatch('pointerup', plus, event);
   demo.dispatch('click', plus, { ...event, detail: 1 });
-  assert.equal((await demo.exported()).VEgoStopping, '75');
+  assert.equal((await demo.exported()).VEgoStopping, '55');
   demo.click({ mult: p.name });
-  assert.match(demo.card(p), /data-mult="VEgoStopping">x1/);
+  assert.match(demo.card(p), /data-mult="VEgoStopping">x10/);
   demo.direct(p, '51');
   assert.equal((await demo.exported()).VEgoStopping, '51');
   demo.direct(p, '51.5');
@@ -2444,4 +2437,88 @@ test('Modern restore rejects invalid native integers and does not invent a devic
   assert.deepEqual(await demo.exported(), fixture);
   demo.direct(demo.param('VEgoStopping'), '51');
   assert.deepEqual(await demo.exported(), { ...fixture, VEgoStopping:'51' });
+});
+
+test('Offline compare is read-only until selected, preserves JSON tokens, then restores missing and edited values after reload', async()=>{
+ const session=new Map(),d=loadDemo({session,startup:true});
+ await d.importText('{"VEgoStopping":" 50 ","CarrotResearchMode":" True ","IsMetric":false,"X":{"a":9007199254740993, "b":1.00},"__proto__":"original"}');
+ const original=await d.exportedText();
+ d.run('review=compareDocument('+JSON.stringify('{"VEgoStopping":"55","NaviLimitDisplay":"1","CarrotResearchMode":"0","IsMetric":"False","X":23,"constructor":1,"__proto__":{},"SteerRatioRate":99999999}')+',"other")');
+ assert.equal(d.run("review.rows.filter(x=>x.status==='change').length"),2);
+ assert.equal(d.run("review.rows.filter(x=>x.status==='same').length"),1);
+ assert.equal(await d.exportedText(),original);
+ assert.throws(()=>d.run("review.selected.add('X');applyReview(review)"));
+ assert.equal(await d.exportedText(),original);
+ d.run("review.selected=new Set(['VEgoStopping','NaviLimitDisplay']);applyReview(review)");
+ const edited=await d.exportedText();
+ assert.equal(edited,original.replace('" 50 "',' "55"'.trim()).replace(/\n}\n$/,',\n  "NaviLimitDisplay": "1"\n}\n'));
+ assert.throws(()=>d.run("applyReview(review)"));
+ const r=loadDemo({session,startup:true});
+ assert.equal(await r.exportedText(),edited);
+ r.run("review=undoReview(lastRestore,'undo'); review.selected=new Set(['VEgoStopping','NaviLimitDisplay']);applyReview(review)");
+ assert.equal(await r.exportedText(),original);
+});
+test('Only selected differences change. Stale rows and duplicates cannot replace edits',async()=>{
+ for(const mode of ['0','1']){
+  const d=loadDemo();
+  await d.importJson({CarrotWebMode:mode,VEgoStopping:'50',NaviLimitDisplay:'0',Old:false});
+  assert.throws(()=>d.run('compareDocument(\'{"VEgoStopping":1,"VEgoStopping":2}\',"file")'));
+  d.run("review=compareDocument(JSON.stringify({VEgoStopping:'60',NaviLimitDisplay:'1',Old:23}),'A');review.selected.add('VEgoStopping');applyReview(review)");
+  assert.deepEqual(await d.exported(),{CarrotWebMode:mode,VEgoStopping:'60',NaviLimitDisplay:'0',Old:false});
+  d.direct(d.param('VEgoStopping'),'61');
+  assert.equal(d.run("undoReview(lastRestore,'undo').rows[0].status"),'skip');
+  assert.equal(d.run("journal.length"),2);
+  const before=await d.exportedText();
+  await d.importJson({Other:12});
+  assert.equal(d.run("journal.length"),0);
+  assert.equal(d.run("lastRestore"),null);
+  assert.notEqual(await d.exportedText(),before);
+ }
+});
+test('QR round trip covers official string defaults, typed tokens, checksums and unknown names',async()=>{
+ const d=loadDemo();
+ const text=await d.exportedText();
+ const qr=await d.run('encodeQR(backupJSON())');
+ assert.match(qr,/^CQR4:/);
+ assert.deepEqual(JSON.parse(await d.run('decodeQR('+JSON.stringify(qr)+')')),JSON.parse(text));
+ await assert.rejects(d.run('decodeQR('+JSON.stringify(qr.slice(0,-2)+'ZX')+')'));
+ await d.importText('{"Future":{"precise":9007199254740993,"x":1.00},"NaviLimitDisplay":true,"x":" 00 "}');
+ const typed=await d.run('encodeQR(backupJSON())');
+ assert.match(typed,/^CQR1\./);
+ assert.equal(await d.run('decodeQR('+JSON.stringify(typed)+')'),(await d.exportedText()).trim());
+});
+test('Profile, favorites and baseline never leak into JSON and respect competing writes',async()=>{
+ const storage=new Map(),d=loadDemo({storage}),other=loadDemo({storage});
+ const before=await d.exportedText();
+ d.run("updateLibrary(a=>{a.profiles.push({name:'A',json:profileJSON()});a.favorites.push('NaviLimitDisplay')})");
+ assert.throws(()=>other.run("updateLibrary(a=>a.profiles.push({name:'B',json:'{}'}))"));
+ assert.equal(d.run("library.profiles.length"),1);
+ assert.match(d.run("auditCode()"),/^[a-f0-9]{8}$/);
+ assert.equal(await d.exportedText(),before);
+ assert.equal(loadDemo({storage}).run("library.favorites[0]"),'NaviLimitDisplay');
+});
+
+test('Original tokens remain available for an explicit rollback after two edits and a reload',async()=>{
+ const session=new Map(),d=loadDemo({session,startup:true});
+ await d.importText('{"VEgoStopping":" 050 ","Unknown":{"x":1.00}}');
+ const initial=await d.exportedText();
+ d.direct(d.param('VEgoStopping'),'61');d.direct(d.param('VEgoStopping'),'64');
+ const reloaded=loadDemo({session,startup:true});
+ assert.equal(reloaded.run("originals.get('VEgoStopping')"),'" 050 "');
+ reloaded.run("review=undoReview(Array.from(originals,([key,after])=>({key,after,before:tokenOf(key)})),'original');review.selected.add('VEgoStopping');applyReview(review)");
+ assert.equal(await reloaded.exportedText(),initial);
+ assert.equal(reloaded.run("originals.size"),0);
+});
+test('All 65 numeric controls with a larger catalog interval use the official metric step of one',async()=>{
+ const d=loadDemo();
+ const fields=d.params.filter(p=>p.unit>1&&modernKind(p)==='value');
+ assert.equal(fields.length,65);
+ for(const p of fields)assert.equal(d.run("getSettingUnits(BY_NAME.get("+JSON.stringify(p.name)+")).step"),1,p.name);
+});
+test('An all-string CQR4 backup keeps unknown named fields and ambiguous-looking values',async()=>{
+ const d=loadDemo();
+ await d.importText('{"CarrotResearchMode":"  True ","OldKey":"00001","__proto__":"text","VEgoStopping":"50"}');
+ const qr=await d.run("encodeQR(backupJSON())");
+ assert.match(qr,/^CQR4:/);
+ assert.deepEqual(JSON.parse(await d.run('decodeQR('+JSON.stringify(qr)+')')),await d.exported());
 });

@@ -5,7 +5,7 @@
 - Repository: fullmetalsonic/webcarrot-offline-demo (public).
 - Pages source: main branch, repository root.
 - `index.html` and the Release asset `webcarrot-offline-demo.html` must be byte-identical.
-- Version 1.0.28 uses official ajouatom/openpilot carrot-wip commit `ac1dc247adc107c1efdb34546d49b1cae0bd0584` (250 settings, 341 Modern vehicle names and 334 Legacy names).
+- Version 1.1.0 uses official ajouatom/openpilot carrot-wip commit `d85d3129b966eab828629616f843943b3578e054` (250 settings, 341 Modern vehicle names and 334 Legacy names).
 - Source schema and vehicle catalog are embedded; no runtime device connection.
 - Published v1.0.0 on 2026-09-24. Pages built successfully and unauthenticated latest-Release API returned HTTP 200 with CORS allowed.
 - Published v1.0.1 on 2026-09-24. Pages built successfully; the latest stable Release API returned HTTP 200 with CORS allowed and `v1.0.1`.
@@ -288,3 +288,11 @@ Only the demo, public documentation and source license notices belong here. Neve
 - Current source defines 274 file keys, including 244 menu defaults and 30 additional keys. `CarrotCruiseSteeringMode` is read-only. The sorted key SHA-256 with LF separators is `8d379b09835044f4e18a6a11e485786bb29081179afc8b4412bdfcd3746e92da`.
 - The bundled aarch64 manifest at this revision references older inputs for the compiled backup list (261 keys). Some prebuilt Modern packages use an older restore list and may skip 12 Tesla keys and `JetlinkTransport`. Check the values on the device after restoring. Recheck the manifest and backup list with the next upstream build.
 - Checked 250 definitions and menu order, 65 upstream schema tests and 142 demo tests. Two 274-key fixtures passed import, editing, upgrade from 1.0.27, export and Python restore with a test store. Four keys changed and 270 remained intact in each. No physical device restore or phone test.
+
+## v1.1.0 · Offline comparison and selective restore
+
+- Official source [d85d3129](https://github.com/ajouatom/openpilot/commit/d85d3129b966eab828629616f843943b3578e054), settings blob `d16fb83d820c5466a7ce3f7e79afb018948905c5`. Adds NaviLimitDisplay and retires CarrotResearchMode while preserving historical backup tokens. The Modern editor now uses the displayed step in ValueField. The raw option interval no longer multiplies the button increment for 65 numeric controls.
+- 275 file keys, 245 menu defaults, 30 other keys. Sorted LF key SHA-256 `64f2764ab793348e31cf8d48c0f33eea386991600f1ed27f3979d91c0b3e82d8`. The pinned ARM64 manifest matches both schema inputs. The verified binary contains all 275 names, including the previously missing 13.
+- Keep file replacement separate from comparison. Scope staged edits to dataset and revision. Preserve untouched raw value tokens and absent keys, including during undo and version handoff. Profile data and stars stay in local storage. The reference and working draft stay in session storage.
+- Inline vendor scripts come from upstream web/js/vendor and Google Brotli v1.1.0 with a 1 MiB decoder output limit. See THIRD_PARTY_NOTICES.txt. Keep all scripts offline. Use the first inline application script for the Node test harness.
+- Passed 149 demo tests, 66 upstream schema tests and 10 update cases. Two 275-key upgrade fixtures preserved edits from v1.0.28. The upstream Python restore and re-export matched both demo JSON and QR in a test store. Tested QR image round trip, CQR2–4 fixtures and both layouts at 320, 390, 820, 1280 CSS pixels. Physical phone and Comma restore remain unverified.
