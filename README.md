@@ -1,4 +1,4 @@
-# WebCarrot 오프라인 설정 데모 v1.1.1 | WebCarrot Offline Settings Demo v1.1.1
+# WebCarrot 오프라인 설정 데모 v1.1.2 | WebCarrot Offline Settings Demo v1.1.2
 
 [데모 바로 실행 · Open the demo](https://fullmetalsonic.github.io/webcarrot-offline-demo/) · [최신 HTML 다운로드 · Download the latest HTML](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases/latest/download/webcarrot-offline-demo.html) · [변경 기록 · Releases](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases)
 
@@ -68,6 +68,7 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 ## 업데이트
 
+- **v1.1.2**에서는 모던과 레거시의 긴 제목과 관련 설정 버튼이 내용에 맞춰 늘어납니다. 수정이력, 백업 오류, 새 데모 내보내기 안내가 현재 화면 언어를 따릅니다. 가져온 파일 이름과 백업 안의 언어 설정은 유지됩니다.
 - **v1.1.1**은 한국어와 영어 화면 전환을 추가하고 모던 복원 대상, 중첩 JSON, 중복 키, 숫자 형식, 검색 선택 해제와 편집 이력 보호를 수정했습니다.
 - **v1.1.0**은 공식 carrot-wip [d85d3129](https://github.com/ajouatom/openpilot/commit/d85d3129b966eab828629616f843943b3578e054)의 계기판 AUTO 녹색 표시와 모던 증감 단위를 반영했습니다. 설정 비교, 선택 적용, 이력, 프로필, 즐겨찾기, 설정 코드와 QR을 오프라인에서 지원합니다.
 - **v1.0.28**은 공식 carrot-wip [ac1dc24](https://github.com/ajouatom/openpilot/commit/ac1dc247adc107c1efdb34546d49b1cae0bd0584)의 설정 250개를 반영했습니다. 모던과 레거시를 선택할 수 있으며, 화면별로 숫자 조절과 차량 목록이 달라집니다.
@@ -172,6 +173,7 @@ The retired research setting is hidden. Imported `CarrotResearchMode` values are
 
 ### Updates
 
+- **v1.1.2** lets long titles and related settings wrap. Edit history, backup errors and new demo exports follow the display language. Imported names and device language values stay unchanged.
 - **v1.1.1** adds Korean and English display controls and fixes Modern selection rules, nested backups, duplicate keys, numeric tokens, filtered selection, baseline compatibility and undo protection.
 - **v1.1.0** follows official carrot-wip [d85d3129](https://github.com/ajouatom/openpilot/commit/d85d3129b966eab828629616f843943b3578e054) for cluster AUTO color and Modern increments. Adds offline comparison, selective restore, history, profiles, favorites, setting codes and QR.
 - **v1.0.28** follows the 250 settings in official carrot-wip [ac1dc24](https://github.com/ajouatom/openpilot/commit/ac1dc247adc107c1efdb34546d49b1cae0bd0584). Switch between Modern and Legacy to use their respective controls and vehicle lists.

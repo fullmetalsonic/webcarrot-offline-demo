@@ -5,7 +5,7 @@
 - Repository: fullmetalsonic/webcarrot-offline-demo (public).
 - Pages source: main branch, repository root.
 - `index.html` and the Release asset `webcarrot-offline-demo.html` must be byte-identical.
-- Version 1.1.1 uses official ajouatom/openpilot carrot-wip commit `d85d3129b966eab828629616f843943b3578e054` (250 settings, 341 Modern vehicle names and 334 Legacy names).
+- Version 1.1.2 uses official ajouatom/openpilot carrot-wip commit `d85d3129b966eab828629616f843943b3578e054` (250 settings, 341 Modern vehicle names and 334 Legacy names).
 - Source schema and vehicle catalog are embedded; no runtime device connection.
 - Published v1.0.0 on 2026-09-24. Pages built successfully and unauthenticated latest-Release API returned HTTP 200 with CORS allowed.
 - Published v1.0.1 on 2026-09-24. Pages built successfully; the latest stable Release API returned HTTP 200 with CORS allowed and `v1.0.1`.
@@ -305,3 +305,9 @@ Only the demo, public documentation and source license notices belong here. Neve
 - Tools stores the browser locale separately from LanguageSetting and SoundLanguageSetting. Use the upstream English schema for menu, option, title and description text. The default remains Korean.
 - Regression fixtures distinguish 3-level and 4-level gap capability. Device restore eligibility and physical phone behavior still require a device.
 - Checked 158 demo tests, 10 update cases and 570 restore / reload / undo runs. Compared 156,741 unselected raw values independently. Both 275-key JSON and QR fixtures passed official Rust decoding and normalization, and Python restore and re-export with a memory store.
+
+## v1.1.2 · Display language and narrow screens
+
+- Official carrot-wip d85d3129 remains unchanged. Use the active locale for edit sources (including older draft labels), timestamps, backup warnings and generated names. Imported file names and raw JSON remain independent of the display language.
+- Let the existing header and related buttons grow only when needed. Keep Modern counts and chevrons on one line. The search heading and tooltip share the same renderer.
+- Verified 159 tests, 10 update responses and 570 selective edit, reload and undo runs with 156,741 untouched values. Checked 250 cards per mode, 71 menu views and 80 detail views at nine CSS widths with both scrollbar settings in Chromium. No physical phone or device test.

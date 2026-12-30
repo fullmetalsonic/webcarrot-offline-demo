@@ -2644,3 +2644,43 @@ test('Gap levels outside the current capability are protected in Modern selectiv
   assert.deepEqual(await d.exported(),{CruiseGapLevels:'4',LongitudinalPersonalityMax:max});
  }
 });
+
+test('Both modes localize old and new history, failed imports and generated names without changing backup data',async()=>{
+ for(const mode of ['0','1']){
+  const session=new Map(),storage=new Map(),d=loadDemo({startup:true,session,storage});
+  Object.assign(d.element('workspace'),{showModal(){this.open=true;},close(){this.open=false;}});
+  d.run("state.backup.CarrotWebMode='"+mode+"'");
+  d.run("setParam('LatMpcMotionCost',3);journal[0].source='직접 편집';setParam('LatMpcMotionCost',7,null,'defaults')");
+  const raw=await d.exportedText();
+  for(const [text,label] of [['[]','JSON object'],['{','JSON syntax'],['{"a":0,"a":1}','Duplicate key']]){
+   await d.importText(text,'problem.json');
+   assert.match(d.element('backupStatus').innerHTML,/불러오기 실패/);
+   d.click({locale:'en'});
+   assert.match(d.element('backupStatus').innerHTML,new RegExp(label));
+   assert.doesNotMatch(d.element('backupStatus').innerHTML,/[가-힣]/);
+   d.run('historyPanel()');
+   const history=d.element('workBody').innerHTML;
+   assert.match(history,/Manual edit/);
+   assert.match(history,/Default/);
+   assert.doesNotMatch(history,/[가-힣]/);
+   d.run('closeWork(true)');
+   assert.equal(await d.exportedText(),raw);
+   assert.match(d.downloads.at(-1).name,/_New_demo_/);
+   assert.doesNotMatch(d.element('toast').textContent,/[가-힣]/);
+   d.click({locale:'ko'});
+   assert.match(d.element('backupStatus').innerHTML,/불러오기 실패/);
+  }
+  const reloaded=loadDemo({startup:true,session,storage});
+  reloaded.click({locale:'en'});
+  assert.equal(await reloaded.exportedText(),raw);
+  assert.equal(reloaded.run("editSourceLabel('기본값')"),'Default');
+  assert.equal(reloaded.run("editSourceLabel('restore')"),'Restore');
+  const input='{"CarrotWebMode":"'+mode+'","LanguageSetting":"ko","Other":{"원본":9007199254740993}}';
+  await reloaded.importText(input,'원본 설정.json');
+  const before=await reloaded.exportedText();
+  reloaded.click({locale:'ko'});reloaded.click({locale:'en'});
+  assert.equal(await reloaded.exportedText(),before);
+  assert.match(before,/9007199254740993/);
+  assert.match(reloaded.downloads.at(-1).name,/원본_설정/);
+ }
+});

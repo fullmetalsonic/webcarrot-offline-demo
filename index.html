@@ -18,7 +18,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 <title>WebCarrot 오프라인 설정 데모</title>
 <style>
 :root{color-scheme:dark;font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;--bg:#090c10;--surface:#11161d;--card:#11161d;--line:#454a54;--soft:#313741;--ink:#f4f4f6;--muted:#a5a6ad;--orange:#ffb06d;--orangeDim:#493a32;--r:28px}
-*{box-sizing:border-box}html{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font-size:16px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}button{touch-action:manipulation}.app{max-width:760px;margin:auto;min-height:100dvh}.topbar{height:76px;display:flex;align-items:center;gap:14px;padding:15px 16px 9px}.back{border:0;background:transparent;color:var(--ink);width:30px;height:42px;display:grid;place-items:center;padding:0}.back svg{width:28px;height:28px}.back[hidden]{display:none}.page-title{font-size:28px;line-height:1.1;font-weight:800;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.screen{padding:0 16px 152px}.view[hidden],.tool-panel[hidden],.fab-actions[hidden],.modal[hidden],.confirm-panel[hidden]{display:none!important}.subnote{color:var(--muted);font-size:13px;line-height:1.45;margin:3px 1px 15px}.tabbar{display:flex;padding:3px;background:var(--surface);border:1px solid var(--soft);border-radius:14px;margin:3px 0 14px}.tabbar button{flex:1;border:0;background:transparent;color:var(--muted);min-height:41px;border-radius:11px;font-weight:800}.tabbar button.active{background:var(--orangeDim);color:var(--orange)}.searchbox{border:1px solid var(--line);border-radius:9px;background:#171b21;padding:9px 12px;margin:4px 0 13px}.searchline{display:flex;align-items:center;gap:9px}.searchline svg{width:20px;height:20px;flex:none;color:var(--ink)}.searchline input{border:0;outline:0;background:transparent;color:var(--ink);width:100%;height:33px;min-width:0}.searchline input::placeholder{color:var(--muted)}.clear{border:0;border-radius:50%;background:#222833;color:var(--ink);font-size:23px;width:35px;height:35px;line-height:1}.searchcount{display:block;font-size:12px;color:var(--orange);margin:3px 0 0}.list{display:grid;gap:9px}.list-button{width:100%;min-height:58px;text-align:left;padding:13px 17px;border:1px solid var(--line);border-radius:11px;background:#171b21;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px}.list-button strong{font-size:16px;line-height:1.3}.list-button small{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.4}.chevron{font-size:26px;color:var(--muted);font-weight:300}.section-title{font-size:16px;font-weight:900;color:var(--orange);margin:17px 2px 10px}.group-card{background:var(--card);border:1px solid var(--soft);border-radius:var(--r);overflow:hidden;margin:0 0 16px}.setting{padding:18px 16px 20px;min-width:0}.setting+.setting{border-top:1px solid #3b4049}.setting-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}.setting-copy{min-width:0}.setting-title{font-size:16px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}.setting-key{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#b5b5be;font-size:13px;letter-spacing:.01em;margin-top:2px;overflow-wrap:anywhere}.setting-meta{font-size:14px;color:#d5d5d9;margin-top:15px}.setting-descr{font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;color:#e5e5e7}.setting-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:12px}.offline-popular{margin-right:auto;font-size:11px;color:#777a82;line-height:1.2}.small-btn{border:1px solid #555b66;border-radius:11px;background:#29313e;color:var(--ink);padding:0 11px;height:32px;min-width:52px;font-size:13px;font-weight:800}.small-btn:active{background:#3b4452}.control{justify-self:end}.switch{display:block;position:relative;width:51px;height:32px;border:1px solid #5a6068;border-radius:30px;background:#222831;padding:0;transition:background .15s}.switch::after{content:'';position:absolute;width:23px;height:23px;left:4px;top:3px;border-radius:50%;background:#eff1ff;transition:left .15s}.switch.on{background:#d79661;border-color:#d79661}.switch.on::after{left:23px;background:#4a2618}.segments,.stepper{display:inline-flex;align-items:stretch;min-height:33px;border:1px solid #555b66;border-radius:11px;overflow:hidden;background:#222831}.segments button,.stepper button{border:0;border-right:1px solid #444a54;background:transparent;color:var(--ink);min-width:38px;min-height:32px;font-size:13px;font-weight:900;padding:0 10px}.segments button:last-child,.stepper button:last-child{border-right:0}.segments button.active{background:var(--orangeDim);color:var(--orange)}.segments{max-width:216px}.stepper button{font-size:19px}.stepper .value{min-width:66px;max-width:110px;padding:0 8px;text-align:center;display:grid;place-items:center;border-right:1px solid #444a54;background:#2d3542;font-size:13px;font-weight:900;color:var(--ink);cursor:text}.select-value{border:1px solid #555b66;background:#222831;color:var(--ink);height:33px;border-radius:11px;max-width:154px;padding:0 7px;font-size:13px;font-weight:800}.hint{color:#9b9ca4;font-size:12px;line-height:1.45;margin:9px 1px}.empty{color:var(--muted);text-align:center;padding:42px 10px}.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:74px;background:#171b21;border-top:1px solid #51535d;display:flex;justify-content:center;z-index:12}.bottom-nav-inner{display:flex;width:min(100%,760px)}.bottom-nav button{flex:1;border:0;background:transparent;color:#c3c6d2;font-weight:800;font-size:15px}.bottom-nav button.active{background:#352c2b;color:var(--orange)}.fab{position:fixed;right:max(16px,calc((100vw - 760px)/2 + 16px));bottom:96px;width:60px;height:60px;border-radius:50%;border:0;background:#ffa85f;color:#1a1a1a;box-shadow:0 6px 24px #0008;display:grid;place-items:center;z-index:14}.fab svg{width:25px;height:25px;stroke:currentColor;stroke-width:2;stroke-linecap:round}.fab-actions{position:fixed;right:max(16px,calc((100vw - 760px)/2 + 16px));bottom:165px;z-index:14;display:grid;gap:8px}.fab-actions button{border:1px solid var(--line);background:#252b34;color:var(--ink);border-radius:11px;padding:10px 14px;text-align:right;box-shadow:0 8px 20px #0007}.tool-panel{background:var(--card);border:1px solid var(--soft);border-radius:var(--r);padding:17px;margin:10px 0}.tool-panel h2{font-size:20px;margin:0 0 6px}.tool-panel p{font-size:13px;color:var(--muted);line-height:1.5}.tool-panel button{display:block;width:100%;margin:9px 0;border:1px solid var(--line);border-radius:11px;background:#29313e;color:var(--ink);padding:12px;font-weight:800}.toast{position:fixed;pointer-events:none;width:max-content;z-index:30;left:50%;bottom:85px;transform:translateX(-50%);max-width:min(94vw,610px);padding:10px 13px;border:1px solid #6a574b;border-radius:11px;background:#2a2420;color:#f4ede7;font-size:12px;box-shadow:0 10px 25px #0009}.toast[hidden]{display:none}.modal{position:fixed;inset:0;z-index:20;background:#000a;backdrop-filter:blur(5px);display:grid;place-items:center;padding:12px}.modal-sheet{width:min(100%,520px);max-height:min(76dvh,670px);background:#171b21;border:1px solid #555b66;border-radius:17px;box-shadow:0 20px 55px #000b;display:flex;flex-direction:column;overflow:hidden}.modal-header{display:flex;align-items:start;justify-content:space-between;gap:12px;padding:15px 15px 10px}.modal-header strong{font-size:14px}.modal-header span{display:block;margin-top:7px;color:#d3d3d9;font-size:13px}.modal-cancel{background:#252c36;border:1px solid #505864;color:var(--ink);border-radius:9px;min-width:64px;height:42px;font-weight:800}.modal-list{overflow:auto;padding:0 14px 14px;display:grid;gap:11px}.modal-list .list-button{min-height:43px;padding:10px 16px}.modal-list .list-button strong{font-size:15px}.count-badge{border:1px solid #856049;background:#3b302d;color:#ffd0a6;border-radius:50%;min-width:26px;height:26px;display:grid;place-items:center;font-size:11px;font-weight:900}.confirm-panel{position:absolute;inset:0;background:#171b21;display:flex;flex-direction:column;justify-content:center;padding:20px;text-align:center}.confirm-panel h2{margin:0 0 10px;font-size:1.17em}.confirm-panel p{color:var(--muted)}.confirm-buttons{display:flex;gap:9px;margin-top:15px}.confirm-buttons button{flex:1;border:1px solid var(--line);border-radius:9px;background:#29313e;color:var(--ink);padding:10px;font-weight:800}.confirm-buttons button:last-child{background:var(--orange);color:#211913}.modal-sheet{position:relative}@media(min-width:700px){.screen{padding-left:22px;padding-right:22px}.setting{padding:22px 24px}.page-title{font-size:30px}}@media(max-width:365px){.setting-top{gap:5px}.setting-title{font-size:14px}.setting-key{font-size:11px}.setting{padding-left:12px;padding-right:12px}.segments button{min-width:31px;padding:0 7px}.stepper .value{min-width:55px}.screen{padding-left:10px;padding-right:10px}}
+*{box-sizing:border-box}html{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font-size:16px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}button{touch-action:manipulation}.app{max-width:760px;margin:auto;min-height:100dvh}.topbar{min-height:76px;display:flex;align-items:center;gap:14px;padding:15px 16px 9px}.back{flex:none;border:0;background:transparent;color:var(--ink);width:30px;height:42px;display:grid;place-items:center;padding:0}.back svg{width:28px;height:28px}.back[hidden]{display:none}.page-title{font-size:28px;line-height:1.22;font-weight:800;margin:0;min-width:0;overflow-wrap:anywhere;word-break:keep-all}.screen{padding:0 16px 152px}.view[hidden],.tool-panel[hidden],.fab-actions[hidden],.modal[hidden],.confirm-panel[hidden]{display:none!important}.subnote{color:var(--muted);font-size:13px;line-height:1.45;margin:3px 1px 15px}.tabbar{display:flex;padding:3px;background:var(--surface);border:1px solid var(--soft);border-radius:14px;margin:3px 0 14px}.tabbar button{flex:1;border:0;background:transparent;color:var(--muted);min-height:41px;border-radius:11px;font-weight:800}.tabbar button.active{background:var(--orangeDim);color:var(--orange)}.searchbox{border:1px solid var(--line);border-radius:9px;background:#171b21;padding:9px 12px;margin:4px 0 13px}.searchline{display:flex;align-items:center;gap:9px}.searchline svg{width:20px;height:20px;flex:none;color:var(--ink)}.searchline input{border:0;outline:0;background:transparent;color:var(--ink);width:100%;height:33px;min-width:0}.searchline input::placeholder{color:var(--muted)}.clear{border:0;border-radius:50%;background:#222833;color:var(--ink);font-size:23px;width:35px;height:35px;line-height:1}.searchcount{display:block;font-size:12px;color:var(--orange);margin:3px 0 0}.list{display:grid;gap:9px}.list-button{width:100%;min-height:58px;text-align:left;padding:13px 17px;border:1px solid var(--line);border-radius:11px;background:#171b21;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px}.list-button strong{font-size:16px;line-height:1.3}.list-button small{display:block;color:var(--muted);font-size:12px;margin-top:4px;line-height:1.4}.chevron{font-size:26px;color:var(--muted);font-weight:300}.section-title{font-size:16px;font-weight:900;color:var(--orange);margin:17px 2px 10px}.group-card{background:var(--card);border:1px solid var(--soft);border-radius:var(--r);overflow:hidden;margin:0 0 16px}.setting{padding:18px 16px 20px;min-width:0}.setting+.setting{border-top:1px solid #3b4049}.setting-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}.setting-copy{min-width:0}.setting-title{font-size:16px;font-weight:800;line-height:1.4;overflow-wrap:anywhere}.setting-key{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#b5b5be;font-size:13px;letter-spacing:.01em;margin-top:2px;overflow-wrap:anywhere}.setting-meta{font-size:14px;color:#d5d5d9;margin-top:15px}.setting-descr{font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0;color:#e5e5e7}.setting-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:12px}.offline-popular{margin-right:auto;font-size:11px;color:#777a82;line-height:1.2}.small-btn{border:1px solid #555b66;border-radius:11px;background:#29313e;color:var(--ink);padding:0 11px;height:32px;min-width:52px;font-size:13px;font-weight:800}.small-btn:active{background:#3b4452}.control{justify-self:end}.switch{display:block;position:relative;width:51px;height:32px;border:1px solid #5a6068;border-radius:30px;background:#222831;padding:0;transition:background .15s}.switch::after{content:'';position:absolute;width:23px;height:23px;left:4px;top:3px;border-radius:50%;background:#eff1ff;transition:left .15s}.switch.on{background:#d79661;border-color:#d79661}.switch.on::after{left:23px;background:#4a2618}.segments,.stepper{display:inline-flex;align-items:stretch;min-height:33px;border:1px solid #555b66;border-radius:11px;overflow:hidden;background:#222831}.segments button,.stepper button{border:0;border-right:1px solid #444a54;background:transparent;color:var(--ink);min-width:38px;min-height:32px;font-size:13px;font-weight:900;padding:0 10px}.segments button:last-child,.stepper button:last-child{border-right:0}.segments button.active{background:var(--orangeDim);color:var(--orange)}.segments{max-width:216px}.stepper button{font-size:19px}.stepper .value{min-width:66px;max-width:110px;padding:0 8px;text-align:center;display:grid;place-items:center;border-right:1px solid #444a54;background:#2d3542;font-size:13px;font-weight:900;color:var(--ink);cursor:text}.select-value{border:1px solid #555b66;background:#222831;color:var(--ink);height:33px;border-radius:11px;max-width:154px;padding:0 7px;font-size:13px;font-weight:800}.hint{color:#9b9ca4;font-size:12px;line-height:1.45;margin:9px 1px}.empty{color:var(--muted);text-align:center;padding:42px 10px}.bottom-nav{position:fixed;bottom:0;left:0;right:0;height:74px;background:#171b21;border-top:1px solid #51535d;display:flex;justify-content:center;z-index:12}.bottom-nav-inner{display:flex;width:min(100%,760px)}.bottom-nav button{flex:1;border:0;background:transparent;color:#c3c6d2;font-weight:800;font-size:15px}.bottom-nav button.active{background:#352c2b;color:var(--orange)}.fab{position:fixed;right:max(16px,calc((100vw - 760px)/2 + 16px));bottom:96px;width:60px;height:60px;border-radius:50%;border:0;background:#ffa85f;color:#1a1a1a;box-shadow:0 6px 24px #0008;display:grid;place-items:center;z-index:14}.fab svg{width:25px;height:25px;stroke:currentColor;stroke-width:2;stroke-linecap:round}.fab-actions{position:fixed;right:max(16px,calc((100vw - 760px)/2 + 16px));bottom:165px;z-index:14;display:grid;gap:8px}.fab-actions button{border:1px solid var(--line);background:#252b34;color:var(--ink);border-radius:11px;padding:10px 14px;text-align:right;box-shadow:0 8px 20px #0007}.tool-panel{background:var(--card);border:1px solid var(--soft);border-radius:var(--r);padding:17px;margin:10px 0}.tool-panel h2{font-size:20px;margin:0 0 6px}.tool-panel p{font-size:13px;color:var(--muted);line-height:1.5}.tool-panel button{display:block;width:100%;margin:9px 0;border:1px solid var(--line);border-radius:11px;background:#29313e;color:var(--ink);padding:12px;font-weight:800}.toast{position:fixed;pointer-events:none;width:max-content;z-index:30;left:50%;bottom:85px;transform:translateX(-50%);max-width:min(94vw,610px);padding:10px 13px;border:1px solid #6a574b;border-radius:11px;background:#2a2420;color:#f4ede7;font-size:12px;box-shadow:0 10px 25px #0009}.toast[hidden]{display:none}.modal{position:fixed;inset:0;z-index:20;background:#000a;backdrop-filter:blur(5px);display:grid;place-items:center;padding:12px}.modal-sheet{width:min(100%,520px);max-height:min(76dvh,670px);background:#171b21;border:1px solid #555b66;border-radius:17px;box-shadow:0 20px 55px #000b;display:flex;flex-direction:column;overflow:hidden}.modal-header{display:flex;align-items:start;justify-content:space-between;gap:12px;padding:15px 15px 10px}.modal-header strong{font-size:14px}.modal-header span{display:block;margin-top:7px;color:#d3d3d9;font-size:13px}.modal-cancel{background:#252c36;border:1px solid #505864;color:var(--ink);border-radius:9px;min-width:64px;height:42px;font-weight:800}.modal-list{overflow:auto;padding:0 14px 14px;display:grid;gap:11px}.modal-list .list-button{min-height:43px;padding:10px 16px}.modal-list .list-button strong{font-size:15px}.count-badge{border:1px solid #856049;background:#3b302d;color:#ffd0a6;border-radius:50%;min-width:26px;height:26px;display:grid;place-items:center;font-size:11px;font-weight:900}.confirm-panel{position:absolute;inset:0;background:#171b21;display:flex;flex-direction:column;justify-content:center;padding:20px;text-align:center}.confirm-panel h2{margin:0 0 10px;font-size:1.17em}.confirm-panel p{color:var(--muted)}.confirm-buttons{display:flex;gap:9px;margin-top:15px}.confirm-buttons button{flex:1;border:1px solid var(--line);border-radius:9px;background:#29313e;color:var(--ink);padding:10px;font-weight:800}.confirm-buttons button:last-child{background:var(--orange);color:#211913}.modal-sheet{position:relative}@media(min-width:700px){.screen{padding-left:22px;padding-right:22px}.setting{padding:22px 24px}.page-title{font-size:30px}}@media(max-width:365px){.setting-top{gap:5px}.setting-title{font-size:14px}.setting-key{font-size:11px}.setting{padding-left:12px;padding-right:12px}.segments button{min-width:31px;padding:0 7px}.stepper .value{min-width:55px}.screen{padding-left:10px;padding-right:10px}}
 .setting-descr:empty{display:none}.risk{display:inline-flex;vertical-align:middle;border:1px solid #8b704d;background:#463a2b;color:#ffca83;border-radius:10px;padding:3px 9px;font-size:11px;font-weight:800;margin-left:5px}.risk.medium{border-color:#626a7b;background:#333944;color:#bdcbef}.setting-extra{margin-top:10px;border-top:1px solid #3b4049;padding-top:9px;color:#d6d6db;font-size:12px;line-height:1.55}.setting-extra summary{color:var(--orange);font-weight:800;cursor:pointer}.setting-extra p{margin:9px 0}.choice-overlay{position:fixed;inset:0;z-index:25;background:#000b;display:grid;place-items:center;padding:16px}.choice-overlay[hidden]{display:none}.choice-sheet{background:#1b222c;border:1px solid #59606b;border-radius:18px;width:min(100%,420px);max-height:82dvh;display:flex;flex-direction:column;padding:17px;box-shadow:0 16px 44px #000b}.choice-sheet h2{font-size:18px;margin:0 0 6px}.choice-sheet p{font-size:12px;color:var(--muted);margin:0 0 13px}.choice-list{overflow:auto;display:grid;gap:6px}.choice-list button{background:#29313e;color:var(--ink);border:1px solid #535b67;border-radius:9px;text-align:left;min-height:42px;padding:8px 12px}.choice-list button.active{color:var(--orange);background:var(--orangeDim)}.choice-sheet input{width:100%;height:42px;border:1px solid #59606b;border-radius:9px;background:#252c36;color:var(--ink);text-align:center}.choice-buttons{display:flex;gap:8px;margin-top:15px}.choice-buttons button{flex:1;border:1px solid #59606b;border-radius:9px;background:#29313e;color:var(--ink);min-height:40px}.choice-buttons button:last-child{background:var(--orange);color:#211913}
 .update-body{padding:0 15px 17px;color:var(--ink);font-size:14px;line-height:1.5}.update-body p{margin:4px 0 13px;color:var(--muted)}.update-body button{display:block;width:100%;margin-top:9px;border:1px solid var(--line);border-radius:11px;background:#29313e;color:var(--ink);padding:12px;font-weight:800}.update-body button.primary{background:var(--orange);color:#25180f;border-color:var(--orange)}.update-body button:disabled{opacity:.5;cursor:default}.tool-panel a{color:var(--orange)}
 .setting{container-type:inline-size}.setting-top--choices{grid-template-columns:minmax(0,1fr)}.setting-top--choices .control{width:100%;min-width:0;justify-self:stretch}.setting-top--choices .segments{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));width:100%;max-width:100%}.setting-top--choices .segments button{min-width:0;min-height:42px;padding:8px 10px;white-space:normal;overflow-wrap:anywhere;line-height:1.4}@container(max-width:600px){.setting-top{grid-template-columns:minmax(0,1fr)}.control{justify-self:start}}@media(max-width:639px){.setting-top{grid-template-columns:minmax(0,1fr)}.control{justify-self:start}}
@@ -32,23 +32,24 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 .device-row .hint{margin-bottom:0}
 .device-row .device-raw{font-family:ui-monospace,monospace;color:var(--ink)}
 
-#modeName{margin-left:auto;font-size:12px;font-weight:700;color:var(--orange);padding:5px 10px;border:1px solid var(--line);border-radius:20px;white-space:nowrap}
+#modeName{flex:none;margin-left:auto;font-size:12px;font-weight:700;color:var(--orange);padding:5px 10px;border:1px solid var(--line);border-radius:20px;white-space:nowrap}
 body.modern{--bg:#080707;--surface:#100f0e;--card:#100f0e;--line:#42413f;--soft:#282726;--ink:#f7f5f3;--muted:#9a9895;--orange:#ffa77c;--orangeDim:#271408;--r:12px}
 .modern .app{max-width:1064px}
-.modern .topbar{height:64px;gap:10px}
+.modern .topbar{min-height:64px;gap:10px}
 .modern .page-title{font-size:23px;line-height:1.22}
 .modern .list{border:1px solid var(--soft);border-radius:12px;overflow:hidden;gap:0;background:var(--surface)}
 .modern .list-button{min-height:47px;background:var(--surface);border:none;padding:10px 15px;border-radius:0}
 .modern .list-button+.list-button{border-top:1px solid var(--soft)}
 .modern .list-button strong,.modern .setting-title{font-size:15px;font-weight:650;overflow-wrap:anywhere;white-space:normal;line-height:1.4}
 .modern .section-title{font-size:14px;letter-spacing:.01em;color:#cccac8;font-weight:650;margin:20px 4px 9px}
-.modern .count-badge{font-size:13px;color:var(--muted);background:none;border:0;padding:0}
+.modern .count-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:13px;color:var(--muted);background:none;border:0;padding:0}
 .modern .count-badge::after{content:" ›";color:var(--muted);font-size:18px;margin-left:7px}
 .modern .setting{padding:12px 16px}
 .modern .setting-descr{margin-top:6px;color:#cccac8;font-size:13px;line-height:1.55}
 .modern .setting-key,.modern .setting-meta,.modern .hint{font-size:12px;color:var(--muted)}
 .modern .setting-actions{gap:8px;margin-top:10px}
 .modern .control{display:flex;align-items:center;gap:6px;max-width:100%;min-width:0}
+.modern .related .small-btn{height:auto;min-height:32px;max-width:100%;line-height:1.4}
 .modern .related{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
 .modern .small-btn,.modern .segments,.modern .stepper,.modern .stepper .value,.modern .select-value,.modern .choice-list button,.modern .tabbar button,.modern .clear{background:#1b1a19;border-color:var(--line);border-radius:8px}
 .modern .small-btn{min-width:39px;padding:6px 9px;white-space:normal;overflow-wrap:anywhere}
@@ -134,7 +135,7 @@ html[lang=en] .setting-title{overflow-wrap:anywhere}
 <div id="updateOverlay" class="modal" role="dialog" aria-modal="true" aria-labelledby="updateTitle" hidden><div class="modal-sheet"><div class="modal-header"><div><strong id="updateTitle" data-en="Demo update">데모 업데이트</strong><span id="updateSubtitle"></span></div><button class="modal-cancel" type="button" data-action="closeUpdate" data-en="Close">닫기</button></div><div id="updateBody" class="update-body"></div></div></div>
 </div>
 <script>
-const DEMO_VERSION = '1.1.1';
+const DEMO_VERSION = '1.1.2';
 const UPDATE_REPO = 'fullmetalsonic/webcarrot-offline-demo';
 const UPDATE_PAGES_URL = 'https://fullmetalsonic.github.io/webcarrot-offline-demo/';
 const UPDATE_ASSET = 'webcarrot-offline-demo.html';
@@ -147,6 +148,13 @@ const LOCALE_KEY='webcarrot-offline-demo:locale';
 let english=false;
 try{english=localStorage.getItem(LOCALE_KEY)==='en';}catch{}
 function ui(ko,en){return english?en:ko;}
+function displaySource(record=state){return record.imported?record.sourceName:ui('새 데모','New demo');}
+function displayTime(ts){return new Date(ts).toLocaleString(english?'en-US':'ko-KR');}
+function backupError(ko,en){
+ const describe=()=>ui(ko,en);
+ return Object.assign(new Error(describe()),{describe});
+}
+function describeError(error){return error.describe?.()??error.message;}
 function titleOf(p){return english&&p?.etitle||p?.title;}
 function menuLabel(item){return english&&item?.en||item?.ko;}
 const PARAMS = SCHEMA.params;
@@ -427,6 +435,10 @@ function flatten(group){const result=[];function walk(node,parents){const names=
 function groupCount(group){return flatten(group).reduce((n,x)=>n+x.names.filter(key=>BY_NAME.has(key)).length,0);}
 function navigate(stage,category=null,group=null){$('toast').hidden=true;state.stage=stage;state.category=category;state.group=group;state.tab='settings';state.fab=false;render();recordNav();window.scrollTo(0,0);}
 function back(){if(navigationHistoryReady){history.back();return;}if(state.choice){state.choice=null;$('choiceOverlay').hidden=true;return;}if(state.modal==='confirm'){state.modal='models';renderModal();return;}if(state.modal==='models'){state.modal='makers';renderModal();return;}if(state.modal){state.modal=null;renderModal();return;}if(state.tab!=='settings'){state.tab='settings';render();return;}if(state.stage==='deviceGroup')navigate('device');else if(state.stage==='device')navigate('categories');else if(state.stage==='detail')navigate('items',state.category,state.group);else if(state.stage==='items')navigate('groups',state.category);else if(state.stage==='groups')navigate('categories');else if(state.stage==='search')navigate(state.lastStage||'categories',state.category,state.group);else history.back();}
+function renderPageTitle(){
+ const el=$('pageTitle');
+ el.title=el.textContent=titleForStage();
+}
 function titleForStage(){if(state.tab==='tools')return ui("도구","Tools");if(state.tab==='drive')return ui("주행","Drive");if(state.tab==='logs')return ui("로그","Logs");if(state.tab==='terminal')return ui("터미널","Terminal");if(state.stage==='device')return ui("디바이스","Device");if(state.stage==='deviceGroup')return DEVICE_GROUPS.find(g=>g.id===state.category)?.title||ui("디바이스","Device");if(state.stage==='search')return ui("검색 결과","Search results");if(state.stage==='groups')return menuLabel(SCHEMA.menu.find(x=>x.id===state.category))||ui("설정","Settings");if(state.stage==='detail')return titleOf(BY_NAME.get(state.detailName))||ui("상세 설정","Details");if(state.stage==='items')return menuLabel(SCHEMA.menu.find(x=>x.id===state.category)?.groups?.find(x=>x.id===state.group))||ui("설정","Settings");return ui("설정","Settings");}
 function listRow(title,note,action,badge=''){return `<button class="list-button" type="button" data-action="${attr(action)}"><span><strong>${esc(title)}</strong>${note?`<small>${esc(note)}</small>`:''}</span>${badge?`<span class="count-badge">${esc(badge)}</span>`:'<span class="chevron" aria-hidden="true">›</span>'}</button>`;}
 function resultCount(n){return ui('전체 '+n+'개 중 '+n+'개',n===1?'1 result':n+' results');}
@@ -625,17 +637,17 @@ function renderUpdateDialog(record=true){if(!updateState.assetUrl)return;const h
 function closeUpdateDialog(){if(navigationHistoryReady){history.back();return;}$('updateOverlay').hidden=true;document.body.style.overflow=state.modal?'hidden':'';}
 function storePendingUpdate(target){
  if(!backupReady()||!stableVersion(target))throw new Error(ui("백업을 준비하지 못했습니다.","Could not prepare the backup."));
- if(!persistDraft())throw new Error(state.storageWarning);
+ if(!persistDraft())throw new Error(state.storageWarning());
  try{sessionStorage.setItem(UPDATE_BACKUP_KEY,JSON.stringify({...draftRecord(),target}));}
- catch(error){state.storageWarning=ui("업데이트용 탭 보관에 실패했습니다. JSON 백업을 내보내세요.","Could not save the update draft. Export JSON first.");renderBackupStatus();throw error;}
+ catch(error){state.storageWarning=()=>ui("업데이트용 탭 보관에 실패했습니다. JSON 백업을 내보내세요.","Could not save the update draft. Export JSON first.");renderBackupStatus();throw error;}
 }
 function applyHostedUpdate(){if(!updateState.assetUrl||!isHostedDemo()||!backupReady())return;try{storePendingUpdate(updateState.latest);}catch{toast(ui("브라우저에 설정을 보관하지 못했습니다. JSON 백업을 먼저 내보내세요.","Could not save your settings in this browser. Export JSON first."),true);return;}const next=new URL(UPDATE_PAGES_URL);next.searchParams.set('version',updateState.latest);location.assign(next.href);}
-function readLegacyUpdate(raw){const saved=JSON.parse(raw);if(!stableVersion(saved?.target))throw new Error(ui("업데이트 버전 정보가 올바르지 않습니다.","Invalid update version."));const json=rawBackupValues(raw).get('backup');return {target:saved.target,json,backup:backupDocument(json).backup};}
+function readLegacyUpdate(raw){const saved=JSON.parse(raw);if(!stableVersion(saved?.target))throw backupError("업데이트 버전 정보가 올바르지 않습니다.","Invalid update version.");const json=rawBackupValues(raw).get('backup');return {target:saved.target,json,backup:backupDocument(json).backup};}
 function consumeUpdateTarget(target){const url=new URL(location.href||UPDATE_PAGES_URL);if(compareVersions(url.searchParams.get('version'),target)===0){url.searchParams.delete('version');history.replaceState(history.state,'',url.href);}}
 function saveUpdateRecovery(recovery){
- state.updateRecovery=recovery;state.updateRecoveryInvalid=false;blockDraftRecovery(ui("구버전 업데이트 백업과 이전 탭 보관값 중 사용할 설정을 선택하세요.","Choose the old update backup or the draft in this tab."));
+ state.updateRecovery=recovery;state.updateRecoveryInvalid=false;blockDraftRecovery(()=>ui("구버전 업데이트 백업과 이전 탭 보관값 중 사용할 설정을 선택하세요.","Choose the old update backup or the draft in this tab."));
  try{sessionStorage.setItem(UPDATE_BACKUP_KEY,JSON.stringify(recovery));consumeUpdateTarget(recovery.target);}
- catch{state.storageWarning=ui("업데이트 선택 보관에 실패했습니다. 원본 보관값과 업데이트 주소를 유지했습니다. 저장 공간을 확인하거나 JSON을 직접 불러오세요.","Could not save your choice. The old backup and update URL were kept. Check available storage or import JSON.");}
+ catch{state.storageWarning=()=>ui("업데이트 선택 보관에 실패했습니다. 원본 보관값과 업데이트 주소를 유지했습니다. 저장 공간을 확인하거나 JSON을 직접 불러오세요.","Could not save your choice. The old backup and update URL were kept. Check available storage or import JSON.");}
  return true;
 }
 function restoreLegacyUpdateChoice(){
@@ -647,7 +659,7 @@ function restoreLegacyUpdateChoice(){
   if(pending?.format===2&&pending.kind==='legacy-choice'){
    state.updateRecoveryInvalid=true;
    const committedRaw=sessionStorage.getItem(DRAFT_STORAGE_KEY);let committed;try{committed=readDraft(committedRaw);}catch{}
-   if(typeof pending.id!=='string'||!pending.id||typeof pending.legacyRaw!=='string'||!(pending.draftRaw===null||typeof pending.draftRaw==='string')||compareVersions(readLegacyUpdate(pending.legacyRaw).target,pending.target)!==0||pending.previousLegacyRaws!==undefined&&(!Array.isArray(pending.previousLegacyRaws)||pending.previousLegacyRaws.some(raw=>typeof raw!=='string')))throw new Error(ui("업데이트 선택 보관본을 확인할 수 없습니다.","Could not verify the saved choice. Import JSON or start a new demo."));
+   if(typeof pending.id!=='string'||!pending.id||typeof pending.legacyRaw!=='string'||!(pending.draftRaw===null||typeof pending.draftRaw==='string')||compareVersions(readLegacyUpdate(pending.legacyRaw).target,pending.target)!==0||pending.previousLegacyRaws!==undefined&&(!Array.isArray(pending.previousLegacyRaws)||pending.previousLegacyRaws.some(raw=>typeof raw!=='string')))throw backupError("업데이트 선택 보관본을 확인할 수 없습니다.","Could not verify the saved choice. Import JSON or start a new demo.");
    for(const raw of pending.previousLegacyRaws||[])readLegacyUpdate(raw);
    if(stableVersion(target)){
     const latestRaw=localStorage.getItem(UPDATE_BACKUP_KEY);
@@ -659,11 +671,11 @@ function restoreLegacyUpdateChoice(){
    }
    if(committed?.resolvedUpdate===pending.id){
     installDraft(committed);state.updateRecoveryInvalid=false;
-    try{sessionStorage.setItem(UPDATE_BACKUP_KEY,JSON.stringify({format:1,cleared:true}));}catch{state.storageWarning=ui("선택한 설정은 복원했지만 이전 업데이트 선택 보관본을 정리하지 못했습니다.","Your settings were restored. The previous choice could not be cleared.");}
+    try{sessionStorage.setItem(UPDATE_BACKUP_KEY,JSON.stringify({format:1,cleared:true}));}catch{state.storageWarning=()=>ui("선택한 설정은 복원했지만 이전 업데이트 선택 보관본을 정리하지 못했습니다.","Your settings were restored. The previous choice could not be cleared.");}
     consumeUpdateTarget(pending.target);return true;
    }
    if(committed&&committedRaw!==pending.draftRaw)return saveUpdateRecovery({...pending,draftRaw:committedRaw});
-   state.updateRecovery=pending;state.updateRecoveryInvalid=false;blockDraftRecovery(ui("구버전 업데이트 백업과 이전 탭 보관값 중 사용할 설정을 선택하세요.","Choose the old update backup or the draft in this tab."));consumeUpdateTarget(pending.target);return true;
+   state.updateRecovery=pending;state.updateRecoveryInvalid=false;blockDraftRecovery(()=>ui("구버전 업데이트 백업과 이전 탭 보관값 중 사용할 설정을 선택하세요.","Choose the old update backup or the draft in this tab."));consumeUpdateTarget(pending.target);return true;
   }
   if(!stableVersion(target))return false;
   const legacyRaw=localStorage.getItem(UPDATE_BACKUP_KEY);
@@ -675,12 +687,12 @@ function restoreLegacyUpdateChoice(){
   if(draftRaw===null&&pendingRaw===null){const restored=restorePendingUpdate();if(restored&&state.draftSaved)consumeUpdateTarget(target);return restored;}
   // Legacy handoffs have no tab identity: preserve both candidates before asking, never guess which is newer.
   return saveUpdateRecovery({format:2,kind:'legacy-choice',id:newDatasetId(),target,legacyRaw,draftRaw});
- }catch(error){blockDraftRecovery(`${ui("구버전 업데이트 보관본을 확인하지 못했습니다:","Could not verify the older update backup.")} ${error.message} ${ui("JSON을 불러오거나 새 데모를 시작하세요.","Import JSON or start a new demo.")}`);return true;}
+ }catch(error){blockDraftRecovery(()=>`${ui("구버전 업데이트 보관본을 확인하지 못했습니다:","Could not verify the older update backup.")} ${describeError(error)} ${ui("JSON을 불러오거나 새 데모를 시작하세요.","Import JSON or start a new demo.")}`);return true;}
 }
 function renderUpdateRecovery(){
  const recovery=state.updateRecovery;if(!recovery)return '';
  const legacy=readLegacyUpdate(recovery.legacyRaw);let tab=null;try{if(recovery.draftRaw!==null)tab=readDraft(recovery.draftRaw);}catch{}
- const tabLabel=tab?`${ui("이전 탭 보관값 유지 ·","Keep tab draft ·")} ${esc(tab.sourceName)} · ${Object.keys(tab.backup).length}${ui("개","")}`:recovery.draftRaw===null?ui("새 데모로 시작","Start a new demo"):ui("이전 탭 보관본 손상 · JSON으로 확인 필요","Damaged tab draft · Check JSON");
+ const tabLabel=tab?`${ui("이전 탭 보관값 유지 ·","Keep tab draft ·")} ${esc(displaySource(tab))} · ${Object.keys(tab.backup).length}${ui("개","")}`:recovery.draftRaw===null?ui("새 데모로 시작","Start a new demo"):ui("이전 탭 보관본 손상 · JSON으로 확인 필요","Damaged tab draft · Check JSON");
  const previous=(recovery.previousLegacyRaws||[]).map((raw,index)=>`<button type="button" data-action="previousLegacyUpdate:${index}">${ui("이전에 미선택한 업데이트 백업","Previously unselected update backup")} ${index+1} · ${Object.keys(readLegacyUpdate(raw).backup).length}${ui("개 항목"," items")}</button>`).join('');
  return `<section class="tool-panel" aria-label="${ui("업데이트 백업 선택","Choose update backup")}"><h2>${ui("업데이트할 백업을 선택하세요","Choose the backup to use")}</h2><p>${ui("구버전의 공용 보관함과 이 탭에 남은 보관본이 충돌했습니다. 어느 탭에서 만든 값인지 알 수 없어 자동으로 덮어쓰지 않았습니다. 구버전에서 방금 수정하고 업데이트했다면 첫 번째 백업을 선택하세요.","The old shared backup differs from this tab’s draft. Neither was overwritten. If you just edited the old version and updated, choose the first backup.")}</p><button type="button" data-action="useLegacyUpdate">${ui("구버전 업데이트 백업 사용 ·","Use the older update backup ·")} ${Object.keys(legacy.backup).length}${ui("개 항목"," items")}</button><button type="button" data-action="keepTabBackup" ${recovery.draftRaw!==null&&!tab?'disabled':''}>${tabLabel}</button>${previous}<p>${ui("선택 전에는 설정 편집과 일반 내보내기가 차단됩니다. JSON 백업을 직접 불러와 계속할 수도 있습니다.","Choose a backup before editing or exporting.")}</p></section>`;
 }
@@ -694,29 +706,29 @@ function resolveLegacyUpdateChoice(useLegacy,previousIndex=null){
   else installBackup(defaultBackup(),'{}',{sourceName:ui("새 데모","New demo"),imported:false,sourceRecognized:null});
   if(!persistDraft()){state.recoveryBlocked=true;renderBackupStatus();return false;}
   consumeUpdateTarget(recovery.target);
-  if(useLegacy){try{if(localStorage.getItem(UPDATE_BACKUP_KEY)===selectedRaw)localStorage.removeItem(UPDATE_BACKUP_KEY);}catch{state.storageWarning=ui("선택한 설정은 이 탭에 보관했지만 공용 업데이트 보관본을 정리하지 못했습니다.","Saved in this tab. Could not clear the shared update backup.");}}
+  if(useLegacy){try{if(localStorage.getItem(UPDATE_BACKUP_KEY)===selectedRaw)localStorage.removeItem(UPDATE_BACKUP_KEY);}catch{state.storageWarning=()=>ui("선택한 설정은 이 탭에 보관했지만 공용 업데이트 보관본을 정리하지 못했습니다.","Saved in this tab. Could not clear the shared update backup.");}}
   render();recordNav(true);toast(ui("선택한 백업으로 업데이트를 완료했습니다.","Update completed with the selected backup."));return true;
- }catch(error){blockDraftRecovery(`${ui("백업 선택을 완료하지 못했습니다:","Could not choose backup:")} ${error.message} ${ui("JSON을 불러오거나 다시 선택하세요.","Import JSON or select again.")}`);renderBackupStatus();return false;}
+ }catch(error){blockDraftRecovery(()=>`${ui("백업 선택을 완료하지 못했습니다:","Could not choose backup:")} ${describeError(error)} ${ui("JSON을 불러오거나 다시 선택하세요.","Import JSON or select again.")}`);renderBackupStatus();return false;}
 }
 function restorePendingUpdate(){
  if(!isHostedDemo())return false;
  let raw,legacy=false;
  try{raw=sessionStorage.getItem(UPDATE_BACKUP_KEY);if(raw===null){raw=localStorage.getItem(UPDATE_BACKUP_KEY);legacy=raw!==null;}}
- catch{blockDraftRecovery(ui("이전 업데이트 보관본을 읽을 수 없습니다. JSON을 불러오거나 새 데모를 명시적으로 시작하세요.","Could not read the previous update draft. Import JSON or start a new demo."));return true;}
+ catch{blockDraftRecovery(()=>ui("이전 업데이트 보관본을 읽을 수 없습니다. JSON을 불러오거나 새 데모를 명시적으로 시작하세요.","Could not read the previous update draft. Import JSON or start a new demo."));return true;}
  if(raw===null)return false;
  try{
   const saved=JSON.parse(raw);
   if(!legacy&&saved?.format===1&&saved.cleared===true)return false;
-  if(!stableVersion(saved?.target))throw new Error(ui("업데이트 버전 정보가 올바르지 않습니다.","Invalid update version."));
+  if(!stableVersion(saved?.target))throw backupError("업데이트 버전 정보가 올바르지 않습니다.","Invalid update version.");
   if(legacy){
    const savedLegacy=readLegacyUpdate(raw);
    installBackup(savedLegacy.backup,savedLegacy.json,{sourceName:ui("이전 업데이트 백업","Previous update backup"),imported:true});
   }else installDraft(readDraft(raw));
   const stored=persistDraft();
   // Remove only the unchanged legacy record after this tab has its own complete copy.
-  if(stored){try{if(legacy&&localStorage.getItem(UPDATE_BACKUP_KEY)===raw)localStorage.removeItem(UPDATE_BACKUP_KEY);if(!legacy&&compareVersions(DEMO_VERSION,saved.target)>=0)sessionStorage.removeItem(UPDATE_BACKUP_KEY);}catch{state.storageWarning=ui("설정은 이 탭에 보관했지만 이전 업데이트 보관본을 정리하지 못했습니다.","Saved in this tab. Could not remove the old update draft.");}}
+  if(stored){try{if(legacy&&localStorage.getItem(UPDATE_BACKUP_KEY)===raw)localStorage.removeItem(UPDATE_BACKUP_KEY);if(!legacy&&compareVersions(DEMO_VERSION,saved.target)>=0)sessionStorage.removeItem(UPDATE_BACKUP_KEY);}catch{state.storageWarning=()=>ui("설정은 이 탭에 보관했지만 이전 업데이트 보관본을 정리하지 못했습니다.","Saved in this tab. Could not remove the old update draft.");}}
   return true;
- }catch(error){blockDraftRecovery(`${ui("업데이트 보관본이 손상되어 복원하지 않았습니다:","The update draft is damaged. Import JSON or start a new demo.")} ${error.message} ${ui("JSON을 불러오거나 새 데모를 시작하세요.","Import JSON or start a new demo.")}`);return true;}
+ }catch(error){blockDraftRecovery(()=>`${ui("업데이트 보관본이 손상되어 복원하지 않았습니다:","The update draft is damaged. Import JSON or start a new demo.")} ${describeError(error)} ${ui("JSON을 불러오거나 새 데모를 시작하세요.","Import JSON or start a new demo.")}`);return true;}
 }
 function localeControls(){
  return `<section class="tool-panel locale"><h2>${ui('화면 언어','Display language')}</h2>
@@ -727,11 +739,11 @@ function localeControls(){
 function renderTools(){const newest=updateState.latest?esc(updateState.latest):ui("확인 전","Not checked");const updateButton=updateState.assetUrl?`<button type="button" data-action="updateDemo">${ui("업데이트하기","Update")}</button>`:'';const releaseLink=updateState.releaseUrl?`<a href="${attr(updateState.releaseUrl)}" target="_blank" rel="noopener noreferrer">${ui("GitHub 최신 버전 보기","View latest GitHub release")}</a>`:'';return `${localeControls()}<section class="tool-panel"><h2>${ui("파라미터 백업","Parameter backup")}</h2><p>${ui("설정값을 데모에서 편집한 뒤 JSON 파일로 내보낼 수 있습니다. 가져온 파일의 목록 밖 항목과 값 형식은 그대로 보존합니다.","Edit settings and export JSON. Unrecognized keys and unedited values keep their original format.")}</p><button type="button" data-action="import">${ui("JSON 백업 불러오기","Import JSON backup")}</button><button type="button" data-action="export">${ui("백업 JSON 내보내기","Export backup JSON")}</button>${toolButton("compare",ui("백업 비교 · 선택 적용","Compare and apply selected settings"))}<button type="button" data-action="deviceInfo">${ui("디바이스 백업 항목 보기","View device backup fields")}</button><button type="button" data-action="new">${ui("새 데모 시작","Start new demo")}</button><p>${ui("기준: ajouatom/openpilot carrot-wip","Source: ajouatom/openpilot carrot-wip")} ${SOURCE_SHA.slice(0,8)} ${ui("· 설정","· Settings:")} ${PARAMS.length}${ui("개","")}<br>${ui("공식 파일 백업","Official backup:")} ${FILE_KEYS.size}${ui("개 중 현재"," keys,")} ${presentCount(FILE_KEYS)}${ui("개 포함"," present")}<br>${ui("차량 선택 등 기기 항목은 모던 선택 복원에서 제외됩니다. 콤마에서 직접 설정하세요.","Modern selective restore skips device fields such as vehicle selection. Set them on the device.")}</p></section>${extras()}<section class="tool-panel"><h2>${ui("주행 모델","Driving model")}</h2><p>${ui("내부 모델(CD210 · Scarab · K-model Nav)과 외부 모델은 설정 백업에 포함되지 않습니다. 콤마의 웹캐럿에서 도구 → 모델 변경을 열어 선택하세요. 내부 모델은 콤마 재부팅 후 적용됩니다.","Internal models (CD210, Scarab and K-model Nav) and external models are stored separately. Select a model in WebCarrot under Tools → Change model. Reboot to apply an internal model.")}</p></section><section class="tool-panel" aria-label="${ui("데모 업데이트","Demo update")}"><h2>${ui("데모 업데이트","Demo update")}</h2><p>${ui("현재 버전","Installed")} ${esc(DEMO_VERSION)} ${ui("· 최신 버전","· Latest")} ${newest}<br>${ui("원본 carrot-wip","Upstream carrot-wip")} ${esc(SOURCE_SHA.slice(0,8))}<br>${esc(updateState.status)}</p><button type="button" data-action="checkUpdate" ${updateState.checking?'disabled':''}>${updateState.checking?ui("확인 중…","Checking…"):ui("업데이트 확인","Check for updates")}</button>${updateButton}${releaseLink?`<p>${releaseLink}</p>`:''}<p>${ui("새 버전은 데모 화면과 설정 메뉴 전체가 함께 갱신됩니다. 인터넷 연결이 없어도 현재 데모는 계속 사용할 수 있습니다.","Updates include the demo and settings menu. You can keep using this version offline.")}</p></section>`;}
 function render(){document.body.classList.toggle('modern',modernWeb());
  $('modeName').textContent=modernWeb()?ui("모던","Modern"):ui("레거시","Legacy");
- const title=titleForStage();$('pageTitle').textContent=title;$('pageTitle').title=title;$('backBtn').hidden=state.tab==='settings'&&state.stage==='categories';$('screen').innerHTML=state.tab==='settings'?renderSettings():state.tab==='tools'?renderTools():`<div class="empty">${ui("오프라인 데모에서는 설정과 백업 도구를 사용할 수 있습니다.","Settings and backup tools are available offline.")}</div>`;for(const btn of document.querySelectorAll('.bottom-nav button'))btn.classList.toggle('active',btn.dataset.tab===state.tab);$('fab').hidden=state.tab!=='settings';$('fabActions').hidden=!state.fab||state.tab!=='settings';$('fab').setAttribute('aria-expanded',String(state.fab));renderModal();renderBackupStatus();}
+ renderPageTitle();$('backBtn').hidden=state.tab==='settings'&&state.stage==='categories';$('screen').innerHTML=state.tab==='settings'?renderSettings():state.tab==='tools'?renderTools():`<div class="empty">${ui("오프라인 데모에서는 설정과 백업 도구를 사용할 수 있습니다.","Settings and backup tools are available offline.")}</div>`;for(const btn of document.querySelectorAll('.bottom-nav button'))btn.classList.toggle('active',btn.dataset.tab===state.tab);$('fab').hidden=state.tab!=='settings';$('fabActions').hidden=!state.fab||state.tab!=='settings';$('fab').setAttribute('aria-expanded',String(state.fab));renderModal();renderBackupStatus();}
 function openSearch(){if(state.stage!=='search')state.lastStage=state.stage;state.stage='search';state.search='';state.fab=false;render();recordNav();$('searchInput')?.focus();window.scrollTo(0,0);}
 function updateSearch(text){
  if(modernWeb())$('screen').querySelector('.modern-columns')?.classList.add('searching');
- const entering=state.stage!=='search';if(entering)state.lastStage=state.stage;state.search=text;state.stage='search';state.fab=false;const content=$('searchContent');if(!content){render();recordNav(!entering);return;}const found=foundParams();content.innerHTML=renderSearchResults(found);const box=$('screen').querySelector('.searchbox');let count=$('searchCount');if(!count){box.insertAdjacentHTML('beforeend','<span id="searchCount" class="searchcount"></span>');count=$('searchCount');}count.textContent=`${resultCount(found.length)}`;box.querySelector('.clear').hidden=!text;$('pageTitle').textContent=titleForStage();$('backBtn').hidden=false;$('fabActions').hidden=true;$('fab').setAttribute('aria-expanded','false');recordNav(!entering);}
+ const entering=state.stage!=='search';if(entering)state.lastStage=state.stage;state.search=text;state.stage='search';state.fab=false;const content=$('searchContent');if(!content){render();recordNav(!entering);return;}const found=foundParams();content.innerHTML=renderSearchResults(found);const box=$('screen').querySelector('.searchbox');let count=$('searchCount');if(!count){box.insertAdjacentHTML('beforeend','<span id="searchCount" class="searchcount"></span>');count=$('searchCount');}count.textContent=`${resultCount(found.length)}`;box.querySelector('.clear').hidden=!text;renderPageTitle();$('backBtn').hidden=false;$('fabActions').hidden=true;$('fab').setAttribute('aria-expanded','false');recordNav(!entering);}
 function sameSettingValue(p,value){
  if(!own(state.backup,p.name)||invalidStoredNumber(p))return false;
  const raw=state.backup[p.name];
@@ -741,7 +753,7 @@ function sameSettingValue(p,value){
  return current!==null&&current===value;
 }
 function sameControlValue(p,value){if(invalidStoredNumber(p))return false;const current=displayValue(controlValue(p));return p.name==='SoundLanguageSetting'?current===value:current.trim()!==''&&Number(current)===value;}
-function setParam(name,value,stepButton=null,source=ui("직접 편집","Manual edit")){
+function setParam(name,value,stepButton=null,source='manual'){
  if(!backupReady())return false;
  const p=effectiveParam(BY_NAME.get(name));
  if(!visibleParam(p))return false;
@@ -775,7 +787,7 @@ function resetSetting(name){
  if(!visibleParam(p))return;
  if(sameSettingValue(p,p.default)){toast(ui("이미 기본값입니다.","Already at the default."));return;}
  const label=settingValueLabel(p,p.default);
- if(confirm(`${titleOf(p)} ${ui("설정을 기본값("," — restore default (")}${label}${ui(")으로 되돌릴까요?",")?")}`))setParam(name,p.default,null,ui("기본값","Default"));
+ if(confirm(`${titleOf(p)} ${ui("설정을 기본값("," — restore default (")}${label}${ui(")으로 되돌릴까요?",")?")}`))setParam(name,p.default,null,'defaults');
 }
 function chooseCar(name){if(!backupReady())return;state.pendingCar=name;state.modal='confirm';renderModal();recordNav();}
 function dismissCarPicker(){const depth=state.modal==='confirm'?3:state.modal==='models'?2:state.modal==='makers'?1:0;if(depth&&navigationHistoryReady){history.go(-depth);return;}state.modal=null;state.pendingCar=null;render();}
@@ -860,7 +872,7 @@ function rawBackupValues(json){
    if(token[0]==='"'&&key===undefined)key=JSON.parse(token);
    else if(token===':')start=match.index+1;
    else if((token===','||token==='}')&&key!==undefined){
-    if(values.has(key))throw Error(ui("같은 키가 두 번 있습니다. 중복을 정리한 뒤 다시 불러오세요.","Duplicate key. Remove the duplicate and try again."));
+    if(values.has(key))throw backupError("같은 키가 두 번 있습니다. 중복을 정리한 뒤 다시 불러오세요.","Duplicate key. Remove the duplicate and try again.");
     values.set(key,json.slice(start,match.index).trim());
     key=undefined;
    }
@@ -870,7 +882,7 @@ function rawBackupValues(json){
  }
  return values;
 }
-function saveBackupValue(name,value,source=ui("직접 편집","Manual edit")){
+function saveBackupValue(name,value,source='manual'){
  if(!backupReady())return false;
  recordEdits([{key:name,before:tokenOf(name),after:JSON.stringify(value)}],source);
  state.backup[name]=value;
@@ -898,7 +910,7 @@ function backupDocument(json){
  const inner=outer.get('values'),tokens=snapshot(inner);
  for(const key of outer.keys()){
   if(tokens.has(key)||FILE_KEYS.has(key)||BY_NAME.has(key)||key==='CarName')
-   throw Error(ui("설정과 백업 정보가 섞여 있습니다. 설정을 values 안에 모은 뒤 다시 불러오세요.","Mixed backup structure. Move settings inside values and try again."));
+   throw backupError("설정과 백업 정보가 섞여 있습니다. 설정을 values 안에 모은 뒤 다시 불러오세요.","Mixed backup structure. Move settings inside values and try again.");
  }
  return {backup:backup.values,tokens,envelope:outer};
 }
@@ -907,7 +919,7 @@ function recognizedKeys(backup){return Object.keys(backup).filter(key=>BY_NAME.h
 function hasWrappedParams(backup){return Object.entries(backup).some(([key,value])=>value&&typeof value==='object'&&!Array.isArray(value)&&(['params','parameters','backup'].includes(key.toLowerCase())||recognizedKeys(value)>0));}
 function parseBackup(json){
  const parsed=JSON.parse(json);
- if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw new Error(ui("최상위가 파라미터 이름과 값으로 이루어진 JSON 객체여야 합니다.","The backup must be a JSON object with setting names and values."));
+ if(!parsed||typeof parsed!=='object'||Array.isArray(parsed))throw backupError("최상위가 파라미터 이름과 값으로 이루어진 JSON 객체여야 합니다.","The backup must be a JSON object with setting names and values.");
  return parsed;
 }
 function backupReady(){
@@ -919,13 +931,17 @@ function renderBackupStatus(){
  const rows=[];
  if(state.updateRecovery)rows.push(renderUpdateRecovery());
  if(state.recoveryBlocked)rows.push(`<p class="warning">${ui("복원 대기: 표시되는 기본값은 미리보기입니다. 편집과 내보내기를 차단했습니다.","Recovery pending. Defaults are a preview. Editing and export are paused.")}</p>`);
- else rows.push(`<p>${ui("현재:","Current:")} ${esc(state.imported?state.sourceName:ui('새 데모','New demo'))} · ${Object.keys(state.backup||{}).length}${ui("개 항목 · 수정"," items · Edited:")} ${state.dirty.size}${ui("개","")}</p>`);
+ else rows.push(`<p>${ui("현재:","Current:")} ${esc(displaySource())} · ${Object.keys(state.backup||{}).length}${ui("개 항목 · 수정"," items · Edited:")} ${state.dirty.size}${ui("개","")}</p>`);
  if(state.loadingFile)rows.push(`<p class="warning">${esc(state.loadingFile)} ${ui("불러오는 중… 마지막으로 선택한 파일만 적용합니다. 현재 백업은 완료 전까지 유지합니다."," loading… Only the last file you selected will be loaded. Your current backup stays in place until then.")}</p>`);
- if(state.importError)rows.push(`<p class="warning">${esc(state.importError)}</p>`);
+ if(state.importError){
+  const {file,error}=state.importError;
+  const reason=describeError(error),current=displaySource();
+  rows.push(`<p class="warning">${esc(ui(`${file} 불러오기 실패: ${reason} · 새 파일은 적용하지 않았으며 기존 ${current} 백업을 유지합니다.`,`${file} failed to load: ${reason} Kept the current backup: ${current}`))}</p>`);
+ }
  if(state.imported&&state.sourceRecognized===0&&!recognizedKeys(state.backup))rows.push(`<p class="warning">${ui("가져온 파일에서 현재 메뉴가 인식한 파라미터 0개입니다. 메뉴 밖 키도 그대로 보존합니다. 메뉴에 없는 키라는 이유만으로 기기 복원 불가를 뜻하지는 않습니다. 없는 설정 항목은 기본값 미리보기입니다.","No menu settings found. Unknown keys are kept and may still work on the device. Missing settings show default previews.")}</p>`);
  if(state.envelope)rows.push(`<p>${ui("values 안의 설정을 편집합니다. 외부 정보는 JSON에 보존됩니다.","Editing the settings inside values. JSON export keeps the outer metadata.")}</p>`);
  if(state.imported&&hasWrappedParams(state.backup))rows.push(`<p class="warning">${ui("중첩 백업 구조 확인 필요: 이름과 값으로 된 평면 JSON의 항목만 편집합니다. 중첩 객체를 자동으로 풀어 파라미터로 불러오지 않으며 원본 구조를 그대로 보존합니다.","Check the nested structure. Only top-level settings are editable here. Unknown nested objects are kept intact.")}</p>`);
- if(state.storageWarning)rows.push(`<p class="warning">${esc(state.storageWarning)}</p>`);
+ if(state.storageWarning)rows.push(`<p class="warning">${esc(state.storageWarning())}</p>`);
  else if(!state.recoveryBlocked)rows.push(`<p>${ui("이 탭의 임시 보관 · 새로고침 후 복원 · 탭을 닫기 전 JSON을 내려받으세요.","Saved in this tab across reloads. Export JSON before closing it.")}</p>`);
  $('backupStatus').innerHTML=rows.join('');
  $('screen').setAttribute('aria-busy',String(Boolean(state.loadingFile)));
@@ -948,20 +964,20 @@ function installBackup(backup,json,{sourceName,imported,sourceRecognized=recogni
 function draftRecord(){const resolvedUpdate=state.updateRecovery?.id||state.resolvedUpdate;return {format:1,id:state.datasetId,revision:state.revision,sourceName:state.sourceName,imported:state.imported,sourceRecognized:state.sourceRecognized,dirty:[...state.dirty],...(originals.size?{initialTokens:[...originals]}:{}),...(journal.length?{workLog:journal}:{}),...(lastRestore?{restoreLog:lastRestore}:{}),json:backupJSON(),...(resolvedUpdate?{resolvedUpdate}:{})};}
 function readDraft(raw){
  const saved=JSON.parse(raw);
- if(!saved||saved.format!==1||typeof saved.id!=='string'||!saved.id||!Number.isSafeInteger(saved.revision)||saved.revision<0||typeof saved.sourceName!=='string'||typeof saved.imported!=='boolean'||!(saved.sourceRecognized===null||Number.isSafeInteger(saved.sourceRecognized)&&saved.sourceRecognized>=0)||!Array.isArray(saved.dirty)||saved.dirty.some(key=>typeof key!=='string')||typeof saved.json!=='string')throw new Error(ui("임시 보관 형식을 확인할 수 없습니다.","Invalid draft format."));
+ if(!saved||saved.format!==1||typeof saved.id!=='string'||!saved.id||!Number.isSafeInteger(saved.revision)||saved.revision<0||typeof saved.sourceName!=='string'||typeof saved.imported!=='boolean'||!(saved.sourceRecognized===null||Number.isSafeInteger(saved.sourceRecognized)&&saved.sourceRecognized>=0)||!Array.isArray(saved.dirty)||saved.dirty.some(key=>typeof key!=='string')||typeof saved.json!=='string')throw backupError("임시 보관 형식을 확인할 수 없습니다.","Invalid draft format.");
  const doc=backupDocument(saved.json),{backup}=doc;
- if(saved.resolvedUpdate!==undefined&&(typeof saved.resolvedUpdate!=='string'||!saved.resolvedUpdate))throw new Error(ui("업데이트 선택 기록이 올바르지 않습니다.","Invalid update choice."));
- if(saved.dirty.some(key=>!own(backup,key)))throw new Error(ui("수정 항목이 보관 데이터와 일치하지 않습니다.","Edits do not match the stored data."));
+ if(saved.resolvedUpdate!==undefined&&(typeof saved.resolvedUpdate!=='string'||!saved.resolvedUpdate))throw backupError("업데이트 선택 기록이 올바르지 않습니다.","Invalid update choice.");
+ if(saved.dirty.some(key=>!own(backup,key)))throw backupError("수정 항목이 보관 데이터와 일치하지 않습니다.","Edits do not match the stored data.");
  const validEdit=e=>e&&typeof e.key==='string'&&[e.before,e.after].every(t=>t===null||typeof t==='string'&&JSON.parse(t)!==undefined);
- if(saved.initialTokens!==undefined&&(!Array.isArray(saved.initialTokens)||!saved.initialTokens.every(pair=>Array.isArray(pair)&&pair.length===2&&validEdit({key:pair[0],before:pair[1],after:null}))))throw Error(ui("잘못된 원본 기록","Invalid original values"));
- if(saved.workLog!==undefined&&(!Array.isArray(saved.workLog)||!saved.workLog.every(validEdit))||saved.restoreLog!=null&&(!Array.isArray(saved.restoreLog)||!saved.restoreLog.every(validEdit)))throw Error(ui("잘못된 편집 기록","Invalid edit history"));
+ if(saved.initialTokens!==undefined&&(!Array.isArray(saved.initialTokens)||!saved.initialTokens.every(pair=>Array.isArray(pair)&&pair.length===2&&validEdit({key:pair[0],before:pair[1],after:null}))))throw backupError("잘못된 원본 기록","Invalid original values");
+ if(saved.workLog!==undefined&&(!Array.isArray(saved.workLog)||!saved.workLog.every(validEdit))||saved.restoreLog!=null&&(!Array.isArray(saved.restoreLog)||!saved.restoreLog.every(validEdit)))throw backupError("잘못된 편집 기록","Invalid edit history");
  return {...saved,backup,doc};
 }
 function installDraft(saved){installBackup(saved.backup,saved.json,saved);state.resolvedUpdate=saved.resolvedUpdate||null;state.draftSaved=true;}
 function persistDraft(){
  if(state.recoveryBlocked)return false;
  try{if(state.updateRecoveryInvalid){sessionStorage.setItem(UPDATE_BACKUP_KEY,JSON.stringify({format:1,cleared:true}));state.updateRecoveryInvalid=false;}sessionStorage.setItem(DRAFT_STORAGE_KEY,JSON.stringify(draftRecord()));if(state.updateRecovery){state.resolvedUpdate=state.updateRecovery.id;sessionStorage.setItem(UPDATE_BACKUP_KEY,JSON.stringify({format:1,cleared:true}));state.updateRecovery=null;}consumeUpdateTarget(new URL(location.href||UPDATE_PAGES_URL).searchParams.get('version'));state.draftSaved=true;state.storageWarning='';}
- catch{state.draftSaved=false;state.storageWarning=ui("이 탭에 임시 저장하지 못했습니다. 현재 메모리에서 편집은 가능하지만 새로고침·탭 닫기 전에 JSON을 내보내세요.","Could not save the draft. Export JSON before reloading or closing this tab.");}
+ catch{state.draftSaved=false;state.storageWarning=()=>ui("이 탭에 임시 저장하지 못했습니다. 현재 메모리에서 편집은 가능하지만 새로고침·탭 닫기 전에 JSON을 내보내세요.","Could not save the draft. Export JSON before reloading or closing this tab.");}
  renderBackupStatus();
  return state.draftSaved;
 }
@@ -970,8 +986,8 @@ function initializeBackup(){
  if(restoreLegacyUpdateChoice())return;
  let raw;const target=new URL(location.href||UPDATE_PAGES_URL).searchParams.get('version');
  try{raw=sessionStorage.getItem(DRAFT_STORAGE_KEY);}
- catch{blockDraftRecovery(ui("이 탭의 임시 보관을 읽을 수 없습니다. 이전 값 대신 기본 백업을 만들지 않았습니다. JSON을 불러오거나 새 데모를 시작하세요.","Could not read the draft. Import JSON or start a new demo."));return;}
- if(raw!==null){try{installDraft(readDraft(raw));consumeUpdateTarget(target);}catch(error){blockDraftRecovery(`${ui("임시 보관이 손상되어 복원하지 않았습니다:","Could not restore the damaged draft:")} ${error.message} ${ui("JSON을 불러오거나 새 데모를 시작하세요.","Import JSON or start a new demo.")}`);}return;}
+ catch{blockDraftRecovery(()=>ui("이 탭의 임시 보관을 읽을 수 없습니다. 이전 값 대신 기본 백업을 만들지 않았습니다. JSON을 불러오거나 새 데모를 시작하세요.","Could not read the draft. Import JSON or start a new demo."));return;}
+ if(raw!==null){try{installDraft(readDraft(raw));consumeUpdateTarget(target);}catch(error){blockDraftRecovery(()=>`${ui("임시 보관이 손상되어 복원하지 않았습니다:","Could not restore the damaged draft:")} ${describeError(error)} ${ui("JSON을 불러오거나 새 데모를 시작하세요.","Import JSON or start a new demo.")}`);}return;}
  if(restorePendingUpdate()){if(state.draftSaved)consumeUpdateTarget(target);return;}
  state.backup=defaultBackup();
  consumeUpdateTarget(target);
@@ -984,7 +1000,10 @@ async function importBackup(file){
   const json=await file.text();
   if(request!==importGeneration)return false;
   let doc;
-  try{doc=backupDocument(json);}catch(error){throw new Error(error instanceof SyntaxError?ui("JSON 문법을 확인하세요.","Check the JSON syntax."):error.message);}
+  try{doc=backupDocument(json);}catch(error){
+   if(error instanceof SyntaxError)throw backupError("JSON 문법을 확인하세요.","Check the JSON syntax.");
+   throw error;
+  }
   resetBackupEditors();
   const parsed=doc.backup;
   installBackup(parsed,json,{sourceName:state.loadingFile,imported:true,doc});
@@ -994,7 +1013,7 @@ async function importBackup(file){
   return true;
  }catch(error){
   if(request!==importGeneration)return false;
-  state.importError=`${state.loadingFile} ${ui("불러오기 실패:","failed to load:")} ${error.message} ${ui("· 새 파일은 적용하지 않았으며 기존","· Kept the current backup:")} ${state.sourceName} ${ui("백업을 유지합니다.",".")}`;
+  state.importError={file:state.loadingFile,error};
   throw error;
  }finally{if(request===importGeneration){state.loadingFile=null;renderBackupStatus();}}
 }
@@ -1002,12 +1021,12 @@ let lastExportTime=-1,exportSequence=0;
 function exportBackup(){
  if(!backupReady())return false;
  const now=Date.now();exportSequence=now===lastExportTime?exportSequence+1:0;lastExportTime=now;
- const source=state.sourceName.replace(/\.json$/i,'').replace(/[^\p{L}\p{N}_-]+/gu,'_').slice(0,80)||'backup';
+ const source=displaySource().replace(/\.json$/i,'').replace(/[^\p{L}\p{N}_-]+/gu,'_').slice(0,80)||'backup';
  const timestamp=new Date(now).toISOString().replace(/[:.]/g,'-');
  const url=URL.createObjectURL(new Blob([backupJSON()+'\n'],{type:'application/json;charset=utf-8'}));
  const link=document.createElement('a');link.href=url;link.download=`params_backup_webcarrot_official_v${DEMO_VERSION}_${SOURCE_SHA.slice(0,8)}_${source}_${timestamp}${exportSequence?`-${exportSequence}`:''}.json`;
  document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
- toast(`${ui("백업 JSON 다운로드 요청 ·","JSON download requested ·")} ${state.sourceName} · ${Object.keys(state.backup).length}${ui("개 항목 · 수정"," items · Edited:")} ${state.dirty.size}${ui("개","")}`);
+ toast(`${ui("백업 JSON 다운로드 요청 ·","JSON download requested ·")} ${displaySource()} · ${Object.keys(state.backup).length}${ui("개 항목 · 수정"," items · Edited:")} ${state.dirty.size}${ui("개","")}`);
  return true;
 }
 function newDemo(){
@@ -1017,7 +1036,7 @@ function newDemo(){
  installBackup(defaultBackup(),'{}',{sourceName:ui("새 데모","New demo"),imported:false,sourceRecognized:null});
  state.tab='settings';state.storageWarning='';state.draftSaved=true;state.updateRecovery=null;state.updateRecoveryInvalid=false;
  try{sessionStorage.setItem(UPDATE_BACKUP_KEY,JSON.stringify({format:1,cleared:true}));sessionStorage.removeItem(DRAFT_STORAGE_KEY);consumeUpdateTarget(new URL(location.href||UPDATE_PAGES_URL).searchParams.get('version'));}
- catch{state.draftSaved=false;state.storageWarning=ui("이전 보관본을 지우지 못했습니다. 새 데모는 메모리에서만 시작했습니다. 새로고침 전 JSON을 내보내세요.","Could not clear the previous draft. The new demo was not started.");}
+ catch{state.draftSaved=false;state.storageWarning=()=>ui("이전 보관본을 지우지 못했습니다. 새 데모는 메모리에서만 시작했습니다. 새로고침 전 JSON을 내보내세요.","Could not clear the previous draft. The new demo was not started.");}
  render();recordNav(true);toast(ui("새 데모를 시작했습니다.","New demo started."));return true;
 }
 function handleAction(action){if(action.startsWith('openGroup:')){
@@ -1338,7 +1357,7 @@ function applyReview(r){
  const edits=r.rows.filter(e=>e.status==='change'&&r.selected.has(e.key));
  if(!edits.length||edits.length!==r.selected.size)throw Error(ui("변경할 항목을 선택하세요.","Select settings to change."));
  if(r.kind!=='undo'&&edits.some(e=>excluded(e.key,e.after,r.kind)))throw Error(ui("적용할 수 없는 값이 있습니다.","Some selected values cannot be applied."));
- if(!setTokens(edits,r.kind==='undo'?ui("되돌리기","Undo"):r.kind==='profile'?ui("프로필","Profile"):r.kind==='defaults'?ui("기본값","Default"):ui("복원","Restore"),r.kind!=='undo'))return false;
+ if(!setTokens(edits,['undo','profile','defaults'].includes(r.kind)?r.kind:'restore',r.kind!=='undo'))return false;
  if(r.restorePrevious&&lastRestore){lastRestore=lastRestore.filter(e=>!r.selected.has(e.key));persistDraft();}
  return true;
 }
@@ -1424,7 +1443,7 @@ function showReview(r,confirming=false){
  if(!confirming&&!changes.length&&r.filter==='change')r.filter=skipped?'skip':same?'same':'absent';
  const tabs=[['change',ui("변경","Changes"),changes.length],['same',ui("동일","Same"),same],['skip',ui("제외","Excluded"),skipped]];
  if(absent)tabs.push(['absent',ui("현재만","Current only"),absent]);
- const summary=`<p>${esc(state.imported?state.sourceName:ui('새 데모','New demo'))} → ${esc(r.label)}</p>`+
+ const summary=`<p>${esc(displaySource())} → ${esc(r.label)}</p>`+
   (!confirming&&r.kind==='file'?`<details><summary>${ui("비교 파일 전체 열기","Open entire comparison file")}</summary><p>${ui("현재 편집본 대신 비교 원본 전체를 엽니다. 미지원 키도 포함됩니다.","Replace your current edits with the complete file, including unsupported keys.")}</p>`+toolButton('openOther',ui("이 파일로 교체","Replace with this file"))+'</details>':'')+
   (!confirming&&changes.length===0?`<p>${ui("적용할 변경 사항이 없습니다.","No changes to apply.")}</p>`:'');
  const items=r.rows.map((e,i)=>{
@@ -1460,8 +1479,17 @@ async function readOther(file){
  r.json=json;
  showReview(r);
 }
+// Older drafts stored a translated label instead of the operation.
+const editSources={
+ manual:['직접 편집','Manual edit'],defaults:['기본값','Default'],undo:['되돌리기','Undo'],
+ profile:['프로필','Profile'],restore:['복원','Restore']
+};
+function editSourceLabel(source){
+ const labels=Object.hasOwn(editSources,source)?editSources[source]:Object.values(editSources).find(pair=>pair.includes(source));
+ return labels?ui(...labels):source;
+}
 function historyPanel(){
- panel(ui("수정이력","Edit history"),lookup()+(journal.map((e,i)=>`<section class="wc-entry" data-row><small>${esc(new Date(e.ts).toLocaleString())} · ${esc(e.source)}</small>
+ panel(ui("수정이력","Edit history"),lookup()+(journal.map((e,i)=>`<section class="wc-entry" data-row><small>${esc(displayTime(e.ts))} · ${esc(editSourceLabel(e.source))}</small>
  ${pair({key:e.key,before:e.before,after:e.after},ui("변경 후","After")).replace(`<small>${ui("현재","Current")}</small>`,`<small>${ui("변경 전","Before")}</small>`)}
  ${toolButton('revert:'+i,ui("되돌리기","Undo"),e.superseded||tokenOf(e.key)!==e.after?'disabled':'')}</section>`).join('')||`<p>${ui("이 작업에서 변경한 설정이 없습니다.","No edits in this session.")}</p>`));
 }
@@ -1573,7 +1601,7 @@ async function work(action,button){
  case 'overwrite':if(confirm(p.name+` ${ui("프로필을 현재 설정으로 덮어쓸까요?","Overwrite this profile with the current settings?")}`))saveProfile(i,p.name,profileJSON());break;
  case 'delete':if(confirm(p.name+` ${ui("프로필을 삭제할까요?","Delete this profile?")}`)){updateLibrary(lib=>lib.profiles.splice(i,1));showProfiles();}break;
  case 'audit':
-  panel(ui("설정 코드","Settings code"),`<small>${ui("현재 설정 · 데모에 포함된 값","Current settings · Values in this demo")}</small><h2>${auditCode()}</h2><p>${baseline?`${ui("기준","Baseline")} `+esc(baseline.code)+' · '+esc(new Date(baseline.ts).toLocaleString()):ui("이 탭에 저장된 기준이 없습니다.","No baseline saved in this tab.")}</p><p>${ui("기기에만 있는 값이나 실제 차량 식별 결과에 따라 코드가 다를 수 있습니다.","The code may differ on the device due to vehicle detection or device-only values.")}</p>`,
+  panel(ui("설정 코드","Settings code"),`<small>${ui("현재 설정 · 데모에 포함된 값","Current settings · Values in this demo")}</small><h2>${auditCode()}</h2><p>${baseline?`${ui("기준","Baseline")} `+esc(baseline.code)+' · '+esc(displayTime(baseline.ts)):ui("이 탭에 저장된 기준이 없습니다.","No baseline saved in this tab.")}</p><p>${ui("기기에만 있는 값이나 실제 차량 식별 결과에 따라 코드가 다를 수 있습니다.","The code may differ on the device due to vehicle detection or device-only values.")}</p>`,
   toolButton('setBase',ui("기준으로 저장","Save as baseline"))+(baseline?toolButton('base',ui("기준과 비교","Compare with baseline")):'')+toolButton('history',ui("최근 변경","Recent changes")));break;
  case 'setBase':
   if(!baseline||confirm(ui("이 탭의 기존 비교 기준을 교체할까요?","Replace the baseline saved in this tab?"))){
