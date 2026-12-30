@@ -5,7 +5,7 @@
 - Repository: fullmetalsonic/webcarrot-offline-demo (public).
 - Pages source: main branch, repository root.
 - `index.html` and the Release asset `webcarrot-offline-demo.html` must be byte-identical.
-- Version 1.1.0 uses official ajouatom/openpilot carrot-wip commit `d85d3129b966eab828629616f843943b3578e054` (250 settings, 341 Modern vehicle names and 334 Legacy names).
+- Version 1.1.1 uses official ajouatom/openpilot carrot-wip commit `d85d3129b966eab828629616f843943b3578e054` (250 settings, 341 Modern vehicle names and 334 Legacy names).
 - Source schema and vehicle catalog are embedded; no runtime device connection.
 - Published v1.0.0 on 2026-09-24. Pages built successfully and unauthenticated latest-Release API returned HTTP 200 with CORS allowed.
 - Published v1.0.1 on 2026-09-24. Pages built successfully; the latest stable Release API returned HTTP 200 with CORS allowed and `v1.0.1`.
@@ -296,3 +296,12 @@ Only the demo, public documentation and source license notices belong here. Neve
 - Keep file replacement separate from comparison. Scope staged edits to dataset and revision. Preserve untouched raw value tokens and absent keys, including during undo and version handoff. Profile data and stars stay in local storage. The reference and working draft stay in session storage.
 - Inline vendor scripts come from upstream web/js/vendor and Google Brotli v1.1.0 with a 1 MiB decoder output limit. See THIRD_PARTY_NOTICES.txt. Keep all scripts offline. Use the first inline application script for the Node test harness.
 - Passed 149 demo tests, 66 upstream schema tests and 10 update cases. Two 275-key upgrade fixtures preserved edits from v1.0.28. The upstream Python restore and re-export matched both demo JSON and QR in a test store. Tested QR image round trip, CQR2–4 fixtures and both layouts at 320, 390, 820, 1280 CSS pixels. Physical phone and Comma restore remain unverified.
+
+## v1.1.1 · Backup fidelity and English UI
+
+- Same official carrot-wip d85d3129. Eligibility for Modern selective restore follows settings/backup/restore.rs. File keys and editable settings are different sets. Reject missing or invalid current values and exclude native-only fields from Modern selection. Keep explicit edits and Legacy additions.
+- Import, update recovery and comparison validate the values envelope before replacing state. Preserve unedited tokens and outer metadata in JSON. Reject duplicates, conflicting structures and invalid Modern integer tokens. The existing draft stays active on import failure.
+- Clear all covers hidden rows. Baselines require matching offline context. Later edits invalidate the affected restore entries even when the value returns to the previous text.
+- Tools stores the browser locale separately from LanguageSetting and SoundLanguageSetting. Use the upstream English schema for menu, option, title and description text. The default remains Korean.
+- Regression fixtures distinguish 3-level and 4-level gap capability. Device restore eligibility and physical phone behavior still require a device.
+- Checked 158 demo tests, 10 update cases and 570 restore / reload / undo runs. Compared 156,741 unselected raw values independently. Both 275-key JSON and QR fixtures passed official Rust decoding and normalization, and Python restore and re-export with a memory store.

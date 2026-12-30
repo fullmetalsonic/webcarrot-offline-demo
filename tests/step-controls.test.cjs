@@ -1590,13 +1590,13 @@ test('New demo and canceled file selection preserve deliberate lifecycle boundar
 
 test('JSON edge tokens survive actual import events and malformed replacements leave committed data intact', async () => {
   const demo = loadDemo();
-  const raw = String.raw`{"__proto__":{"kept":true},"constructor":"own","duplicate":1,"duplicate":9007199254740993,"negativeZero":-0,"huge":1e400,"exponent":1.234567890123456789e-300,"escaped":"  \uD55C\uAE00 quotes\" and slash\\ and comma, colon: brace}  ","StopDistanceCarrot":"700"}`;
+  const raw = String.raw`{"__proto__":{"kept":true},"constructor":"own","first":1,"duplicate":9007199254740993,"negativeZero":-0,"huge":1e400,"exponent":1.234567890123456789e-300,"escaped":"  \uD55C\uAE00 quotes\" and slash\\ and comma, colon: brace}  ","StopDistanceCarrot":"700"}`;
   await demo.importText(raw);
   const before = await demo.exportedText();
   for (const token of ['9007199254740993', '-0', '1e400', '1.234567890123456789e-300']) assert.ok(before.includes(token), token);
   assert.equal(Object.hasOwn(JSON.parse(before), '__proto__'), true);
   assert.equal(JSON.parse(before).constructor, 'own');
-  for (const malformed of ['null', '[]', 'true', '17', '"text"', '{"bad":NaN}', '{"bad":1,}', '{"bad":"unterminated}']) {
+  for (const malformed of ['{"duplicate":1,"duplicate":9007199254740993}', 'null', '[]', 'true', '17', '"text"', '{"bad":NaN}', '{"bad":1,}', '{"bad":"unterminated}']) {
     await demo.importText(malformed, 'invalid.json');
     assert.match(demo.element('toast').textContent, /실패|불러오지/);
     assert.equal(await demo.exportedText(), before, malformed);
@@ -2439,9 +2439,9 @@ test('Modern restore rejects invalid native integers and does not invent a devic
   assert.deepEqual(await demo.exported(), { ...fixture, VEgoStopping:'51' });
 });
 
-test('Offline compare is read-only until selected, preserves JSON tokens, then restores missing and edited values after reload', async()=>{
+test('Legacy offline compare is read-only until selected, preserves JSON tokens, then restores missing and edited values after reload', async()=>{
  const session=new Map(),d=loadDemo({session,startup:true});
- await d.importText('{"VEgoStopping":" 50 ","CarrotResearchMode":" True ","IsMetric":false,"X":{"a":9007199254740993, "b":1.00},"__proto__":"original"}');
+ await d.importText('{"CarrotWebMode":"0","VEgoStopping":" 50 ","CarrotResearchMode":" True ","IsMetric":false,"X":{"a":9007199254740993, "b":1.00},"__proto__":"original"}');
  const original=await d.exportedText();
  d.run('review=compareDocument('+JSON.stringify('{"VEgoStopping":"55","NaviLimitDisplay":"1","CarrotResearchMode":"0","IsMetric":"False","X":23,"constructor":1,"__proto__":{},"SteerRatioRate":99999999}')+',"other")');
  assert.equal(d.run("review.rows.filter(x=>x.status==='change').length"),2);
@@ -2521,4 +2521,126 @@ test('An all-string CQR4 backup keeps unknown named fields and ambiguous-looking
  const qr=await d.run("encodeQR(backupJSON())");
  assert.match(qr,/^CQR4:/);
  assert.deepEqual(JSON.parse(await d.run('decodeQR('+JSON.stringify(qr)+')')),await d.exported());
+});
+
+test('Modern file review requires existing valid menu values. All 30 native fields stay unchanged',async()=>{
+ const d=loadDemo();
+ const current={VEgoStopping:'50',IsMetric:true,RouteCount:12,CarSelected3:'MOCK',StopDistanceCarrot:'bad',Other:'keep'};
+ await d.importJson(current);
+ const other={...Object.fromEntries(d.run('[...DEVICE_BY_NAME.keys()]').map(k=>[k,'2'])),VEgoStopping:'55',NaviLimitDisplay:'1',StopDistanceCarrot:'720',Other:'drop'};
+ d.run('review=compareDocument('+JSON.stringify(JSON.stringify(other))+',"input")');
+ assert.equal(d.run("review.rows.filter(e=>e.reason.includes('모던 선택 복원')).length"),30);
+ assert.equal(d.run("review.rows.filter(e=>e.status==='change').map(e=>e.key).join()"),'VEgoStopping');
+ assert.throws(()=>d.run("review.selected=new Set(['VEgoStopping','RouteCount']);applyReview(review)"));
+ assert.deepEqual(await d.exported(),current);
+ d.run("review.selected=new Set(['VEgoStopping']);applyReview(review)");
+ assert.deepEqual(await d.exported(),{...current,VEgoStopping:'55'});
+ d.run("setParam('NaviLimitDisplay',1);setParam('StopDistanceCarrot',720)");
+ assert.deepEqual(await d.exported(),{...current,VEgoStopping:'55',NaviLimitDisplay:'1',StopDistanceCarrot:'720'});
+});
+test('Wrapped values and metadata keep original tokens across editing, selective restore, reload and undo',async()=>{
+ const session=new Map(),d=loadDemo({startup:true,session});
+ const raw='{"type":"params_backup","version":1,"metadata":{"number":9007199254740993003},"values":{"X":[true, null, 0.1000],"VEgoStopping":" 50 ","NaviLimitDisplay":"0"}}';
+ await d.importText(raw);
+ const initial=await d.exportedText();
+ assert.equal(d.run('state.backup.VEgoStopping'),' 50 ');
+ assert.ok(initial.includes('9007199254740993003')&&initial.includes('[true, null, 0.1000]'));
+ d.run("review=compareDocument(JSON.stringify({VEgoStopping:'55',X:42,NaviLimitDisplay:'1'}),'other');review.selected.add('VEgoStopping');applyReview(review)");
+ const after=await d.exportedText();
+ assert.equal(after,initial.replace('" 50 "','"55"'));
+ const r=loadDemo({startup:true,session});
+ assert.equal(await r.exportedText(),after);
+ r.run("review=undoReview(lastRestore,'undo',true);review.selected.add('VEgoStopping');applyReview(review)");
+ assert.equal(await r.exportedText(),initial);
+ r.direct(r.param('VEgoStopping'),'60');
+ assert.equal(await r.exportedText(),initial.replace('" 50 "','"60"'));
+ for(const data of ['{"values":{"VEgoStopping":"40"},"VEgoStopping":"90"}','{"values":{"old":1,"old":2}}','{"values":[]}','{"Unknown":1,"\\u0055nknown":2}']){
+  await r.importText(data);
+  assert.ok(r.run("!!state.importError"));
+  assert.equal(await r.exportedText(),initial.replace('" 50 "','"60"'));
+ }
+});
+test('Modern numeric tokens follow serde integer parsing, direct entry can repair the same number',async()=>{
+ const d=loadDemo();
+ await d.importText('{"VEgoStopping":"50","NaviLimitDisplay":"0"}');
+ for(const raw of ['55.0','55e0','5.5e1','-0','"55.0"']){
+  assert.equal(d.run('compareDocument('+JSON.stringify('{"VEgoStopping":'+raw+'}')+',"other").rows[0].status'),'skip',raw);
+ }
+ await d.importText('{"VEgoStopping":55.0,"NaviLimitDisplay":1e0}');
+ assert.equal(d.run("compareDocument('{\"VEgoStopping\":60}', 'b').rows[0].status"),'skip');
+ d.click({edit:'VEgoStopping'});
+ const input=d.element('choiceNumber');
+ input.value='55';d.dispatch('input',input);d.dispatch('click',d.element('choiceApply'),{},'choiceApply');
+ assert.equal((await d.exported()).VEgoStopping,'55');
+ assert.match(await d.exportedText(), /"NaviLimitDisplay": 1e0/);
+});
+test('Later edits that return to the same value remain protected on reload',async()=>{
+ const session=new Map(),d=loadDemo({startup:true,session});
+ await d.importJson({VEgoStopping:'50'});
+ d.run("review=compareDocument('{\"VEgoStopping\":55}', 'B');review.selected.add('VEgoStopping');applyReview(review)");
+ d.direct(d.param('VEgoStopping'),'60');d.direct(d.param('VEgoStopping'),'55');
+ const r=loadDemo({startup:true,session});
+ assert.equal(r.run("undoReview(lastRestore,'undo').rows[0].status"),'skip');
+ assert.equal(r.run('journal[2].superseded'),true);
+ assert.equal((await r.exported()).VEgoStopping,'55');
+});
+test('Baseline requires compatible vehicle, units, visible keys and gap capability',async()=>{
+ const d=loadDemo(),a={VEgoStopping:'50',IsMetric:'1',CarSelected3:'MOCK',LongitudinalPersonalityMax:'3'};
+ await d.importJson(a);
+ d.run('baseline={json:settingsJSON(),scope:auditScope()}');
+ for(const diff of [{IsMetric:'0'},{CarSelected3:'Hyundai Staria 2023'},{NaviLimitDisplay:'1'},{LongitudinalPersonalityMax:4}]){
+  await d.importJson({...a,...diff});
+  assert.throws(()=>d.run("compareDocument(baseline.json,'base','baseline')"),/설정 구성/);
+ }
+ await d.importJson({...a,VEgoStopping:'55',Other:'9'});
+ assert.equal(d.run("compareDocument(baseline.json,'base','baseline').rows.filter(e=>e.status==='change').length"),1);
+});
+test('Clear all resets hidden selections while select matches respects the search',async()=>{
+ const d=loadDemo();
+ d.run("review={selected:new Set(['A','B']),rows:[{key:'A'},{key:'B'}]};$('workFooter').querySelector=()=>({});$('workBody').querySelectorAll=()=>[0,1].map(i=>({dataset:{pick:i},closest:()=>({hidden:i===1})}))");
+ await d.run("work('none')");assert.equal(d.run('review.selected.size'),0);
+ await d.run("work('all')");assert.equal(d.run("[...review.selected].join()"),'A');
+});
+test('UI locale follows Tools independently of imported language fields in both modes',async()=>{
+ for(const mode of ['0','1']){
+ const storage=new Map(),d=loadDemo({storage});
+ await d.importJson({CarrotWebMode:mode,LanguageSetting:'en',SoundLanguageSetting:'ko',Unknown:'설정'});
+ const raw=await d.exportedText();
+ assert.equal(d.run('english'),false);
+ d.click({locale:'en'});
+ assert.equal(d.run('english'),true);
+ assert.match(d.run('renderTools()'),/Import JSON backup/);
+ assert.match(d.run('renderSettings()'),/CarrotPilot/);
+ assert.equal(d.run("PARAMS.filter(p=>titleOf(p)===p.etitle&&p.edescr&&settingCard(p).includes(esc(p.edescr))).length"),250);
+ assert.equal(d.run("DEVICE_BY_NAME.get('LanguageSetting').title"),'Device language');
+ assert.equal(d.run("SCHEMA.menu.every(x=>menuLabel(x)===x.en)"),true);
+ assert.equal(d.run("PARAMS.filter(p=>p.options).every(p=>p.options.en.every((label,i)=>optionLabel(p,p.min+i)===label))"),true);
+ assert.equal((await d.exportedText()),raw);
+ assert.equal(loadDemo({storage}).run("english"),true);
+ d.click({locale:'ko'});assert.equal(await d.exportedText(),raw);
+ assert.match(d.run('renderTools()'),/백업 비교/);
+ }
+});
+
+test('Legacy QR pairs keep numeric tokens and reject duplicate named keys',async()=>{
+ const d=loadDemo();
+ const make=s=>{
+  const z=require('node:zlib').deflateSync(Buffer.from(s));
+  return 'CQR2.'+z.toString('base64url')+'.'+createHash('sha256').update(z).digest('hex').slice(0,12);
+ };
+ const decode=s=>d.run('decodeQR('+JSON.stringify(make(s))+')');
+ for(const s of ['[2,[],{"X":9007199254740993,"VEgoStopping":55.0}]','{"v":2,"d":[],"n":{"X":9007199254740993,"VEgoStopping":55.0}}']){
+  const text=await decode(s);
+  assert.match(text,/9007199254740993/);assert.match(text,/55\.0/);
+  assert.equal(d.run('compareDocument('+JSON.stringify(text)+',"QR").rows.find(e=>e.key==="VEgoStopping").status'),'skip');
+ }
+ await assert.rejects(decode('[2,[],{"X":"1","X":"2"}]'));
+});
+test('Gap levels outside the current capability are protected in Modern selective restore',async()=>{
+ const d=loadDemo();
+ for(const [max,expected] of [['3','skip'],['4','change']]){
+  await d.importJson({CruiseGapLevels:'4',LongitudinalPersonalityMax:max});
+  assert.equal(d.run("compareDocument('{\"CruiseGapLevels\":\"2\"}','other').rows[0].status"),expected);
+  assert.deepEqual(await d.exported(),{CruiseGapLevels:'4',LongitudinalPersonalityMax:max});
+ }
 });

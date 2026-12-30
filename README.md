@@ -1,4 +1,4 @@
-# WebCarrot 오프라인 설정 데모 v1.1.0 | WebCarrot Offline Settings Demo v1.1.0
+# WebCarrot 오프라인 설정 데모 v1.1.1 | WebCarrot Offline Settings Demo v1.1.1
 
 [데모 바로 실행 · Open the demo](https://fullmetalsonic.github.io/webcarrot-offline-demo/) · [최신 HTML 다운로드 · Download the latest HTML](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases/latest/download/webcarrot-offline-demo.html) · [변경 기록 · Releases](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases)
 
@@ -7,6 +7,8 @@
 WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터 값을 편집해 백업 JSON으로 주고받는 비공식 데모입니다. 원본 제작자의 공식 웹캐럿이 아니며, 기기와 통신하거나 차량 설정을 직접 적용하지 않습니다.
 
 ## 빠른 시작
+
+**도구 → 화면 언어 → English**를 누르면 영어 화면으로 바뀝니다. 기본 언어는 한국어이며 이 브라우저에만 선택을 저장합니다. 백업의 기기 언어와 음성 언어는 바뀌지 않습니다.
 
 1. 위의 **데모 바로 실행**을 누릅니다. 오프라인에서 사용하려면 **최신 HTML 다운로드**로 단일 HTML 파일을 저장해 엽니다.
 2. **도구 → JSON 백업 불러오기**에서 기존 콤마 파라미터 백업을 선택합니다. 백업이 없으면 데모가 제공하는 원본 기본값으로 시작할 수 있습니다.
@@ -19,9 +21,13 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 1. **도구 → JSON 백업 불러오기**로 내 파일을 엽니다. 이 버튼은 현재 작업을 교체합니다.
 2. **도구 → 백업 비교 · 선택 적용**에서 다른 파일이나 QR 이미지를 고르거나 JSON 또는 QR 텍스트를 붙여넣습니다. 비교만 하면 내 작업은 그대로입니다.
-3. **변경**에서 현재 값과 상대 값을 보고 원하는 항목을 체크합니다. 검색한 상태에서 전체 선택은 화면에 표시된 항목에만 적용됩니다. **동일**은 값이 같은 항목, **제외**는 미지원 키·차종 조건·형식과 범위 문제, **현재만**은 내 파일에만 있는 키입니다.
-4. **검토 → 적용** 후 **백업 JSON 내보내기**를 누릅니다. 선택한 값만 가져오고, 내 파일에 없던 항목은 직접 선택한 경우에만 추가합니다. 상대 파일의 미지원 키는 병합하지 않습니다. 상대 파일을 통째로 열려면 **비교 파일 전체 열기**에서 교체를 확인하세요.
+3. **변경**에서 현재 값과 상대 값을 보고 원하는 항목을 체크합니다. **검색 결과 선택**은 보이는 항목만 추가하고, **전체 선택 해제**는 검색에 가려진 선택까지 지웁니다. **동일**은 값이 같은 항목, **제외**는 미지원 키·차종 조건·형식과 범위 문제, **현재만**은 내 파일에만 있는 키입니다.
+4. **검토 → 적용** 후 **백업 JSON 내보내기**를 누릅니다. 내 파일에서 선택하지 않은 값과 미지원 키는 유지합니다. 비교 파일의 미지원 키는 병합하지 않습니다. **비교 파일 전체 열기**는 확인 후 작업 전체를 교체합니다.
 5. **수정 전후 비교**, **마지막 복원 이전 값**, **수정이력**에서 항목별로 되돌릴 수 있습니다. 적용 후 다시 편집한 항목은 마지막 복원 취소에서 보호됩니다.
+
+**모던 선택 복원**은 [공식 복원 조건](https://github.com/ajouatom/openpilot/blob/d85d3129b966eab828629616f843943b3578e054/openpilot/selfdrive/carrot/webapp/crates/server/src/settings/backup/restore.rs#L83-L99)에 맞춰 현재 백업에 유효한 값이 있는 설정만 대상으로 합니다. 없거나 잘못된 값은 설정 메뉴에서 직접 편집하세요. 기기 항목 30개는 JSON에 보존하며 모던 선택 복원에서 제외합니다. 레거시에서는 기존처럼 지원하는 항목을 골라 추가할 수 있습니다. 실제 콤마의 저장 상태와 차종에 따라 복원 가능 항목은 달라집니다.
+
+공식 `values` 형식은 안쪽 설정만 편집하고 JSON을 내보낼 때 바깥 정보도 보존합니다. 같은 키가 반복되거나 설정이 안팎에 섞인 파일은 기존 작업을 유지하고 오류를 표시합니다. 모던 정수 항목에서는 `55.0`, `1e0`과 같은 표기를 제외합니다. 서로 다른 차량, 단위, 차간거리 단계 또는 설정 구성은 기준 비교 전에 새 기준을 저장하세요.
 
 ### 기기 없이 설정 살펴보기
 
@@ -34,7 +40,7 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 ## 디바이스와 백업 항목
 
-**설정 → 디바이스** 또는 **도구 → 디바이스 백업 항목 보기**에서 기기 언어, 오픈파일럿 활성화, 가속 페달 조작 시 해제, 미터법, 주행 성향, 차량을 편집합니다. 주행 성향은 누를 때마다 네 단계를 순환합니다. 언어 변경은 콤마용 설정이며 데모 화면은 한국어로 유지됩니다.
+**설정 → 디바이스** 또는 **도구 → 디바이스 백업 항목 보기**에서 기기 언어, 오픈파일럿 활성화, 가속 페달 조작 시 해제, 미터법, 주행 성향, 차량을 편집합니다. 주행 성향은 누를 때마다 네 단계를 순환합니다. 여기서 언어를 변경하면 콤마용 백업값만 바뀝니다.
 
 - 공식 파일 백업 대상은 275개입니다. 당근파일럿 설정에 245개가 있고 디바이스에서 나머지 30개를 확인할 수 있습니다. 이 중 기기 상태와 주행 기록, 이전 버전 값 등 24개는 읽기 전용입니다.
 - 새 데모는 공식 파일 백업 대상인 메뉴 기본값 245개로 시작합니다. 기기 기록이나 차량 선택을 임의로 채우지 않습니다. 기존 파일을 가져오면 없는 키는 직접 편집할 때만 추가됩니다.
@@ -42,12 +48,12 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 ## 차량 선택과 백업 보존
 
-- 데모에서 **차량 선택**을 누르면 제조사 → 모델 → 확인 순서로 `CarSelected3` 값을 편집합니다. 기기에 즉시 적용되지는 않습니다. 실제 적용은 JSON 백업을 콤마에서 복원한 뒤 재시작해야 합니다.
+- **차량 선택**에서 제조사 → 모델 → 확인 순서로 `CarSelected3`를 편집합니다. 공식 모던 선택 복원은 이 항목을 건너뜁니다. 차량 선택은 콤마에서 직접 확인하세요.
 - 기존 백업을 불러오면 설정 수 차이를 이유로 파라미터를 자동 추가하거나 지우지 않습니다. 모르는 키, 수정하지 않은 값의 자료형과 중첩값은 내보낼 때 유지됩니다. 명시적으로 변경한 값만 저장되며, 선택한 차량은 `CarSelected3`에 기록됩니다.
 - 이진 설정은 원본에 등록된 BOOL/INT 자료형으로 해석합니다. BOOL의 `"True"`, `"yes"`, `"on"` 등은 원본 복원 규칙에 따라 표시하고, INT에서 복원할 수 없는 문자열 등은 확인이 필요한 원본 값으로 표시합니다. 편집 전 원래 값은 내보내기에서 유지됩니다.
 - 정수 설정의 원본 값이 `"2.5"`라면 레거시는 2를 기준으로 증감하고 모던은 정수가 아닌 값으로 표시합니다. 두 화면 모두 직접 편집하기 전까지 원본 값을 보존합니다.
 - 불러온 파일 이름과 임시 보관 상태를 화면에서 확인할 수 있습니다. 같은 탭을 새로고침하면 임시 보관한 작업을 복원합니다. 탭을 닫거나 다른 브라우저로 옮길 때는 JSON 파일로 내보내세요. 저장소가 차단되거나 가득 차면 경고하며, 손상된 보관본을 읽었을 때는 새 백업을 불러오거나 **새 데모 시작**을 선택하기 전까지 내보내기를 막습니다.
-- 파일을 읽는 동안 편집·내보내기·새 데모 시작을 막습니다. 다른 파일을 연속 선택하면 마지막 선택만 적용합니다. 새 파일이 적용되면 이전 편집창과 조작은 종료됩니다. 메뉴 밖 키나 중첩된 형식은 임의로 풀거나 지우지 않고 안내와 함께 보존합니다.
+- 파일을 읽는 동안 편집·내보내기·새 데모 시작을 막습니다. 다른 파일을 연속 선택하면 마지막 선택만 적용합니다. 새 파일이 적용되면 이전 편집창과 조작은 종료됩니다. 인식하지 못하는 중첩 객체는 보존합니다.
 - 화면의 유효값과 백업 원본이 다르면 구분해 표시합니다. 사용자가 값을 명시적으로 적용하면 해당 원본 키에 저장하고, 보기·취소만 했을 때는 누락된 키도 추가하지 않습니다. 내보내기 파일명에는 공식 데모 구분, 원본 파일 이름과 시각이 들어갑니다.
 - 내장 차량 목록은 원본의 차량 정의를 바탕으로 합니다. 기기별 추가 차량은 목록에 없을 수 있습니다. 기존 백업에 있는 그런 값도 그대로 보존됩니다.
 - 콤마 서버에서 받는 실제 차종별 인기값은 데모가 알 수 없어 표시하지 않습니다. 오프라인 안내로 구분합니다.
@@ -62,6 +68,7 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 ## 업데이트
 
+- **v1.1.1**은 한국어와 영어 화면 전환을 추가하고 모던 복원 대상, 중첩 JSON, 중복 키, 숫자 형식, 검색 선택 해제와 편집 이력 보호를 수정했습니다.
 - **v1.1.0**은 공식 carrot-wip [d85d3129](https://github.com/ajouatom/openpilot/commit/d85d3129b966eab828629616f843943b3578e054)의 계기판 AUTO 녹색 표시와 모던 증감 단위를 반영했습니다. 설정 비교, 선택 적용, 이력, 프로필, 즐겨찾기, 설정 코드와 QR을 오프라인에서 지원합니다.
 - **v1.0.28**은 공식 carrot-wip [ac1dc24](https://github.com/ajouatom/openpilot/commit/ac1dc247adc107c1efdb34546d49b1cae0bd0584)의 설정 250개를 반영했습니다. 모던과 레거시를 선택할 수 있으며, 화면별로 숫자 조절과 차량 목록이 달라집니다.
 - **v1.0.27**은 공식 carrot-wip [6bffc9a](https://github.com/ajouatom/openpilot/commit/6bffc9aca797d888eb8d7c993c2f67d343601371)의 당근크루즈모드 3번 선택지와 LFA 버튼 설명을 반영합니다. 백업의 `ParallaxHorn`은 **디바이스 → 이전 버전 항목**에서 읽기 전용으로 표시합니다. 기존 파일에 없으면 추가하지 않습니다.
@@ -107,12 +114,12 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 An unofficial offline demo for browsing WebCarrot settings, editing vehicle and parameter values, and sharing them as a JSON backup. It is not the official WebCarrot website. It does not connect to a device or apply settings to a car.
 
-The demo interface is currently in Korean; this README explains it in English as well.
+Choose **도구 (Tools) → English** to switch the demo from Korean to English. This preference stays in your browser. It leaves the device and sound language fields in your backup unchanged.
 
 ### Get started
 
 1. Select **Open the demo** above. To work offline, download the single HTML file and open it on your device.
-2. In the Korean **도구** (Tools) menu, select **JSON 백업 불러오기** (Import parameter backup) to load a Comma parameter backup. You can also start with the demo's included upstream defaults.
+2. Select **Tools → Import JSON backup** to open your own file or start with the included defaults.
 3. Go to **설정 → 화면 표시 → 밝기·주행화면 → 당근웹 선택** and choose **0 레거시** (Legacy) or **1 모던** (Modern, default). The demo switches immediately. The device uses your choice after a reboot. The on-road graphics setting remains independent.
 4. In **도구** (Tools), select **백업 JSON 내보내기** (Export parameter backup). Comma's file restore applies supported keys and values. For a device, start with its own backup, edit only the intended settings, and check those settings after restore.
 
@@ -120,10 +127,14 @@ Browse or search to edit settings. Tap a numeric value for direct entry. A backu
 
 ### Compare two backups offline
 
-1. Open your own file with **도구 → JSON 백업 불러오기**. This replaces the working document.
-2. Use **백업 비교 · 선택 적용** for a second JSON file, QR image or pasted text. Inspect changes, equivalent values, excluded entries and keys present only in your file. Selecting all during a search selects visible changes only.
+1. Open your backup with **Tools → Import JSON backup**. This replaces the working document.
+2. Choose **Compare and apply selected settings** to inspect another JSON file, QR image or pasted text. **Select matches** adds the visible rows. **Clear all** clears hidden selections too.
 3. Review the checked items and apply. Only selected tokens change. Unknown keys in the working document stay intact. Unknown keys in the comparison file are excluded from merging. Opening the entire comparison file requires confirmation.
-4. Export JSON or use **수정 전후 비교**, **마지막 복원 이전 값** and **수정이력** to review or undo edits. Later edits are protected when undoing a restore. History covers up to 1,000 edits in the current document, starting with this version.
+4. Export JSON or use **Compare with original**, **Undo last restore** and **Edit history**. Later edits are protected, even if you type the same value again. History covers up to 1,000 edits in this document.
+
+**Modern selective restore** requires an eligible menu setting with a valid current value. Edit missing or invalid values in Settings. The 30 device fields stay in your file and are excluded from Modern selective restore. Legacy allows supported additions. Actual restore eligibility depends on vehicle capabilities and device state.
+
+The demo edits settings inside a `values` envelope and keeps outer metadata on JSON export. Duplicate keys and ambiguous envelopes leave the current draft intact. Modern integer fields reject decimal and exponent tokens such as `55.0` and `1e0`. Save a new baseline if the vehicle, units, gap capability or settings differ.
 
 Use the star for favorites, **변경한 설정** for differences from menu defaults, **설정 코드** for a tab-local reference and **프로필** for up to 40 editable profiles. Codes cover visible settings present in the file and may differ from a device. Profiles and favorites persist in this browser. Avoid shared devices. No workspace metadata is added to exported JSON.
 
@@ -133,7 +144,7 @@ On a phone, browser Back closes vehicle and value dialogs first, then walks back
 
 ### Device settings in the backup
 
-Open **설정 → 디바이스** (Settings → Device) or **도구 → 디바이스 백업 항목 보기** (Tools → View device backup items). Edit the device language, openpilot enable switch, accelerator disengagement, metric units, driving personality or vehicle. Tap the personality to cycle through the four choices. Device language changes the value for the Comma device. The demo stays in Korean.
+Open **설정 → 디바이스** (Settings → Device) or **도구 → 디바이스 백업 항목 보기** (Tools → View device backup items). Edit the device language, openpilot enable switch, accelerator disengagement, metric units, driving personality or vehicle. Tap the personality to cycle through the four choices. Device language changes the value for the Comma device. Use Tools to change the demo language.
 
 - The official file backup covers 275 keys. The CarrotPilot menu covers 245 and Device shows the remaining 30. Of these, 24 entries for device state, history, legacy values and other parameters without an official editor are read-only.
 - A new demo starts with the 245 eligible menu defaults. It leaves vehicle choices and device records unset. Importing a file adds no missing keys until you edit them.
@@ -141,7 +152,7 @@ Open **설정 → 디바이스** (Settings → Device) or **도구 → 디바이
 
 ### Vehicle selection and backup preservation
 
-- **차량 선택** (Vehicle selection) edits `CarSelected3` through make → model → confirmation. The demo does not write to a device. To apply the choice, restore the exported JSON on the Comma device and restart it.
+- **Select car** edits `CarSelected3` after you choose a make and model and confirm. Modern selective restore skips this field. Check your vehicle selection on the device.
 - Importing a backup does not add or delete parameters just because the parameter counts differ. Unknown keys and unedited values, including their JSON types and nested structures, are preserved on export. Only explicit edits are saved; the chosen vehicle is recorded as `CarSelected3`.
 - Binary values follow the original registered BOOL/INT types. BOOL strings such as `"True"`, `"yes"` and `"on"` follow the official restore rules; invalid INT strings are marked for review. Original values remain intact until an explicit edit.
 - For a stored integer setting of `"2.5"`, Legacy starts from 2 and Modern flags a non-integer value. Both preserve the original value until you edit it.
@@ -161,6 +172,7 @@ The retired research setting is hidden. Imported `CarrotResearchMode` values are
 
 ### Updates
 
+- **v1.1.1** adds Korean and English display controls and fixes Modern selection rules, nested backups, duplicate keys, numeric tokens, filtered selection, baseline compatibility and undo protection.
 - **v1.1.0** follows official carrot-wip [d85d3129](https://github.com/ajouatom/openpilot/commit/d85d3129b966eab828629616f843943b3578e054) for cluster AUTO color and Modern increments. Adds offline comparison, selective restore, history, profiles, favorites, setting codes and QR.
 - **v1.0.28** follows the 250 settings in official carrot-wip [ac1dc24](https://github.com/ajouatom/openpilot/commit/ac1dc247adc107c1efdb34546d49b1cae0bd0584). Switch between Modern and Legacy to use their respective controls and vehicle lists.
 - **v1.0.27** follows official carrot-wip [6bffc9a](https://github.com/ajouatom/openpilot/commit/6bffc9aca797d888eb8d7c993c2f67d343601371). It adds option 3 to Carrot Cruise Mode and updates the LFA button description. The inactive `ParallaxHorn` preference is read-only under Device → Legacy. Backups without it stay unchanged.
