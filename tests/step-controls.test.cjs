@@ -7,7 +7,7 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 // Frozen oracles from openpilot/selfdrive/carrot at this official commit.
-const OFFICIAL_SHA = 'd85d3129b966eab828629616f843943b3578e054';
+const OFFICIAL_SHA = '83e652968d38d47d7f5272bf7d3c24a28a9780be';
 const OFFICIAL_PARAM_COUNT = 250;
 const DEFAULT_FILE_KEY_COUNT = 245; // menu ∩ get_all_param_values_for_backup()
 // web/js/pages/setting.js:781 and web/src/ui/components/numeric_stepper/numeric_stepper.js:18.
@@ -275,8 +275,8 @@ test('Embedded settings schema and menu match the frozen official source', () =>
   const demo = loadDemo();
   assert.equal(demo.run('SOURCE_SHA'), OFFICIAL_SHA);
   const schemaDigest = createHash('sha256').update(demo.run('JSON.stringify(SCHEMA)')).digest('hex');
-  // Frozen independently from carrot_settings.json Git blob d16fb83d820c5466a7ce3f7e79afb018948905c5.
-  assert.equal(schemaDigest, '4a1eac9dc1c06e5dd331ce87b8577378ac233b4080f30b9aed29dbb8b65fe0e1');
+  // Frozen independently from carrot_settings.json Git blob cb84c8e53312dd80914b604b45aad364c616097f.
+  assert.equal(schemaDigest, '2f9c7dffdf24fd3f08a960a5293e23f4763dcc73cf7d85c851b2afa125a2f009');
   const alwaysLateralDescriptions = {
     descr: "크루즈가 꺼져 있어도 자동 조향을 허용함.\n이 설정을 꺼도 작동 중인 크루즈의 조향은 유지됨.\nTesla는 정차 중에도 조향할 수 있음.",
     edescr: "Allow steering with cruise off. Disabling keeps steering during active cruise.\nTesla may steer at a standstill.",
@@ -2039,15 +2039,15 @@ test('Converted no-op dialogs, missing-key previews and import/edit/reload/expor
   assert.equal((await reloaded.exported()).AutoNaviSpeedBumpSpeed,'100');
 });
 
-test('Official file backup covers 245 menu keys and 30 device keys without inventing device history', async () => {
+test('Official file backup covers 245 menu keys and 25 device keys without inventing device history', async () => {
   const demo = loadDemo({ startup: true });
   const keys = JSON.parse(demo.run('JSON.stringify([...FILE_KEYS].sort())'));
   const deviceKeys = JSON.parse(demo.run('JSON.stringify(DEVICE_PARAMS.map(p=>p.name))'));
   // get_all_param_values_for_backup() on the pinned native registry, sorted and joined with LF.
-  assert.equal(createHash('sha256').update(keys.join('\n')).digest('hex'), '64f2764ab793348e31cf8d48c0f33eea386991600f1ed27f3979d91c0b3e82d8');
-  assert.equal(keys.length, 275);
-  assert.equal(deviceKeys.length, 30);
-  assert.equal(new Set(deviceKeys).size, 30);
+  assert.equal(createHash('sha256').update(keys.join('\n')).digest('hex'), '838473c4da64f0a3ac46769ffbac97a03695c9300c7f1d2eaa29ef58fcc58e73');
+  assert.equal(keys.length, 270);
+  assert.equal(deviceKeys.length, 25);
+  assert.equal(new Set(deviceKeys).size, 25);
   const defaults = await demo.exported();
   assert.deepEqual(Object.keys(defaults).sort(), keys.filter(key => !deviceKeys.includes(key)));
   assert.equal(defaults.CarrotCruiseMode, '0');
@@ -2058,10 +2058,10 @@ test('Official file backup covers 245 menu keys and 30 device keys without inven
   demo.click({ tab: 'tools' });
   assert.match(demo.element('screen').innerHTML, /CD210 · Scarab · K-model Nav.*설정 백업에 포함되지 않습니다/);
   demo.click({ action: 'deviceInfo' });
-  assert.match(demo.element('screen').innerHTML, /30개 중 0개/);
+  assert.match(demo.element('screen').innerHTML, /25개 중 0개/);
   const fixture = Object.fromEntries(deviceKeys.map((key,i)=>[key, ' '+i+' ']));
   await demo.importJson(fixture);
-  assert.equal(demo.run('state.sourceRecognized'), 30);
+  assert.equal(demo.run('state.sourceRecognized'), 25);
   demo.click({ action: 'deviceInfo' });
   const groups = [...demo.element('screen').innerHTML.matchAll(/data-action="(deviceGroup:[^"]+)"/g)];
   const rows = [];
@@ -2523,13 +2523,13 @@ test('An all-string CQR4 backup keeps unknown named fields and ambiguous-looking
  assert.deepEqual(JSON.parse(await d.run('decodeQR('+JSON.stringify(qr)+')')),await d.exported());
 });
 
-test('Modern file review requires existing valid menu values. All 30 native fields stay unchanged',async()=>{
+test('Modern file review requires existing valid menu values. All 25 native fields stay unchanged',async()=>{
  const d=loadDemo();
  const current={VEgoStopping:'50',IsMetric:true,RouteCount:12,CarSelected3:'MOCK',StopDistanceCarrot:'bad',Other:'keep'};
  await d.importJson(current);
  const other={...Object.fromEntries(d.run('[...DEVICE_BY_NAME.keys()]').map(k=>[k,'2'])),VEgoStopping:'55',NaviLimitDisplay:'1',StopDistanceCarrot:'720',Other:'drop'};
  d.run('review=compareDocument('+JSON.stringify(JSON.stringify(other))+',"input")');
- assert.equal(d.run("review.rows.filter(e=>e.reason.includes('모던 선택 복원')).length"),30);
+ assert.equal(d.run("review.rows.filter(e=>e.reason.includes('모던 선택 복원')).length"),25);
  assert.equal(d.run("review.rows.filter(e=>e.status==='change').map(e=>e.key).join()"),'VEgoStopping');
  assert.throws(()=>d.run("review.selected=new Set(['VEgoStopping','RouteCount']);applyReview(review)"));
  assert.deepEqual(await d.exported(),current);
@@ -2683,4 +2683,84 @@ test('Both modes localize old and new history, failed imports and generated name
   assert.match(before,/9007199254740993/);
   assert.match(reloaded.downloads.at(-1).name,/원본_설정/);
  }
+});
+
+for(const mode of [1,0]){
+ test((mode?'Modern':'Legacy')+' comparison edits only mine and keeps both raw documents independent',async()=>{
+  const session=new Map(),d=loadDemo({startup:true,session});
+  const mine='{"meta":{"n":9007199254740993},"values":{"CarrotWebMode":"'+mode+'","VEgoStopping":"50","StopDistanceCarrot":"650","NaviLimitDisplay":"0","IsMetric":true,"RouteCount":12,"__proto__":"mine","X":[1.2300,9007199254740993," 0 "]}}';
+  const other='{"values":{"VEgoStopping":"65","StopDistanceCarrot":720,"NaviLimitDisplay":" 1 ","RouteCount":555,"X":"no","Foreign":"no","IsMetric":false}}';
+  await d.importText(mine);
+  const before=await d.exportedText();
+  Object.assign(d.element('workspace'),{showModal(){this.open=true;}});
+  d.run('showReview(fileReview('+JSON.stringify(other)+',"B.json"))');
+  const html=d.element('workBody').innerHTML;
+  assert.match(html,/data-mine="0"/);
+  assert.match(html,/data-work="copyRow:1"/);
+  assert.match(html,/data-work="scale:0"/);
+  for(const right of html.matchAll(/class="wc-other">([\s\S]*?)<\/div>/g))assert.doesNotMatch(right[1],/<input|<select|contenteditable/);
+  assert.equal(await d.exportedText(),before);
+  d.element('workBody').querySelector=selector=>{
+   assert.match(selector,/^\[data-row="\d+"\]$/);
+   return null;
+  };
+  d.run("review.selected.add('VEgoStopping');review.selected.add('NaviLimitDisplay');cycleStep('VEgoStopping');cycleStep('VEgoStopping')");
+  d.run("stepSetting({dataset:{step:'VEgoStopping',compare:'0',delta:String(selectedStep('VEgoStopping'))},closest(){return null}})");
+  assert.equal(d.run("review.selected.has('VEgoStopping')"),false);
+  assert.equal(d.run("review.selected.has('NaviLimitDisplay')"),true);
+  d.run("editMine({dataset:{mine:'1'},value:'675',defaultValue:'650'})");
+  d.run("compareAction('copyRow',2)");
+  assert.equal(d.run("review.selected.size"),0);
+  assert.equal(d.run("review.json"),other);
+  assert.equal(d.run("review.rows[2].status"),'same');
+  assert.throws(()=>d.run("compareAction('copyRow',3)"));
+  assert.throws(()=>d.run("compareAction('copyRow',4)"));
+  assert.throws(()=>d.run("compareAction('copyRow',5)"));
+  if(mode)assert.throws(()=>d.run("compareAction('copyRow',6)"));
+  const expected=before.replace('"50"','"55"').replace('"650"','"675"').replace('"NaviLimitDisplay": "0"','"NaviLimitDisplay": " 1 "');
+  assert.equal(await d.exportedText(),expected);
+  assert.equal(await loadDemo({startup:true,session}).exportedText(),expected);
+  d.run("compareAction('copyRow',1)");
+  assert.equal(await d.exportedText(),expected.replace('"675"','720'));
+  d.run("setParam('VEgoStopping',70)");
+  assert.throws(()=>d.run("compareAction('copyRow',0)"));
+  assert.equal(await d.exportedText(),expected.replace('"675"','720').replace('"55"','"70"'));
+ });
+}
+test('Comparison accepts either file order, refuses stale reads and keeps the working document on rejection',async()=>{
+ const d=loadDemo({startup:true});
+ Object.assign(d.element('workspace'),{showModal(){this.open=true;}});
+ d.run('comparePanel()');
+ const left='{"VEgoStopping":"50","X":1.000}',right='{"VEgoStopping":"65","Y":false}';
+ const load=(fn,name,s)=>d.run(fn+'({name:"'+name+'",text:async()=>'+JSON.stringify(s)+'})');
+ await load('readOther','right.json',right);
+ await load('readMine','left.json',left);
+ assert.equal(d.run('review.json'),right);
+ assert.equal(d.run('review.rows[0].before'),'"50"');
+ const before=await d.exportedText();
+ await assert.rejects(load('readMine','bad.json','{"A":1,"A":2}'));
+ await assert.rejects(load('readOther','bad.json','{'));
+ const pending=d.run("let doneRead;readMine({name:'old.json',text:()=>new Promise(resolve=>doneRead=resolve)})");
+ await load('readOther','right.json',right);
+ d.run("doneRead('{\"VEgoStopping\":70}')");
+ await pending;
+ assert.equal(await d.exportedText(),before);
+ assert.equal(d.run('review.json'),right);
+ for(const k of ['RouteCount','LastUpdateRouteCount','UptimeOnroad','UptimeOffroad','LastUpdateUptimeOnroad']){
+  assert.equal(d.run('FILE_KEYS.has("'+k+'")'),false);
+ }
+});
+
+
+test('Copy all and copy from the right are independent workspace actions',async()=>{
+ const d=loadDemo();
+ d.element('workText').value='{"A":1}';
+ d.run("let copiedText;globalThis.navigator={clipboard:{writeText:async text=>{copiedText=text}}}");
+ await d.run("work('copy')");
+ assert.equal(d.run('copiedText'),d.element('workText').value);
+ await d.importJson({VEgoStopping:'50'});
+ d.element('workBody').querySelector=()=>null;
+ await d.run(`review=fileReview('{"VEgoStopping":"65"}','other');work('copyRow:0')`);
+ assert.deepEqual(await d.exported(),{VEgoStopping:'65'});
+ assert.equal(d.run('copiedText'),'{"A":1}');
 });

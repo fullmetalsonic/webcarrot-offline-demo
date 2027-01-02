@@ -1,4 +1,4 @@
-# WebCarrot 오프라인 설정 데모 v1.1.2 | WebCarrot Offline Settings Demo v1.1.2
+# WebCarrot 오프라인 설정 데모 v1.2.0 | WebCarrot Offline Settings Demo v1.2.0
 
 [데모 바로 실행 · Open the demo](https://fullmetalsonic.github.io/webcarrot-offline-demo/) · [최신 HTML 다운로드 · Download the latest HTML](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases/latest/download/webcarrot-offline-demo.html) · [변경 기록 · Releases](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases)
 
@@ -19,13 +19,13 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 ## 다른 사람의 백업과 비교하기
 
-1. **도구 → JSON 백업 불러오기**로 내 파일을 엽니다. 이 버튼은 현재 작업을 교체합니다.
-2. **도구 → 백업 비교 · 선택 적용**에서 다른 파일이나 QR 이미지를 고르거나 JSON 또는 QR 텍스트를 붙여넣습니다. 비교만 하면 내 작업은 그대로입니다.
-3. **변경**에서 현재 값과 상대 값을 보고 원하는 항목을 체크합니다. **검색 결과 선택**은 보이는 항목만 추가하고, **전체 선택 해제**는 검색에 가려진 선택까지 지웁니다. **동일**은 값이 같은 항목, **제외**는 미지원 키·차종 조건·형식과 범위 문제, **현재만**은 내 파일에만 있는 키입니다.
-4. **검토 → 적용** 후 **백업 JSON 내보내기**를 누릅니다. 내 파일에서 선택하지 않은 값과 미지원 키는 유지합니다. 비교 파일의 미지원 키는 병합하지 않습니다. **비교 파일 전체 열기**는 확인 후 작업 전체를 교체합니다.
+1. **도구 → 백업 비교 · 선택 적용**에서 왼쪽 **내 설정**과 오른쪽 **상대 설정**에 파일을 불러옵니다. 이미 연 내 파일은 그대로 사용할 수 있습니다.
+2. 왼쪽 숫자를 눌러 직접 입력하거나 배율을 고르고 **− / +**로 조절합니다. **← 복사**는 오른쪽 값 하나를 내 설정에 반영합니다. 오른쪽 파일은 읽기 전용입니다.
+3. **내 파일 저장**으로 새 JSON을 받습니다. 체크한 항목이 있으면 내용을 확인한 뒤 **적용 후 저장**합니다. 직접 고친 항목은 선택이 풀립니다.
+4. 여러 항목은 체크한 뒤 **검토 → 적용**할 수 있습니다. 내 파일에서 수정하지 않은 값과 미지원 키는 유지되고 상대 파일의 미지원 키는 섞이지 않습니다. **비교 파일 전체 열기**는 확인 후 작업 전체를 교체합니다.
 5. **수정 전후 비교**, **마지막 복원 이전 값**, **수정이력**에서 항목별로 되돌릴 수 있습니다. 적용 후 다시 편집한 항목은 마지막 복원 취소에서 보호됩니다.
 
-**모던 선택 복원**은 [공식 복원 조건](https://github.com/ajouatom/openpilot/blob/d85d3129b966eab828629616f843943b3578e054/openpilot/selfdrive/carrot/webapp/crates/server/src/settings/backup/restore.rs#L83-L99)에 맞춰 현재 백업에 유효한 값이 있는 설정만 대상으로 합니다. 없거나 잘못된 값은 설정 메뉴에서 직접 편집하세요. 기기 항목 30개는 JSON에 보존하며 모던 선택 복원에서 제외합니다. 레거시에서는 기존처럼 지원하는 항목을 골라 추가할 수 있습니다. 실제 콤마의 저장 상태와 차종에 따라 복원 가능 항목은 달라집니다.
+**모던 선택 복원**은 [공식 복원 조건](https://github.com/ajouatom/openpilot/blob/83e652968d38d47d7f5272bf7d3c24a28a9780be/openpilot/selfdrive/carrot/webapp/crates/server/src/settings/backup/restore.rs#L83-L99)에 맞춰 현재 백업에 유효한 값이 있는 설정만 대상으로 합니다. 없거나 잘못된 값은 왼쪽 편집란이나 설정 메뉴에서 직접 편집하세요. 기기 항목 25개는 JSON에 보존하며 모던 선택 복원에서 제외합니다. 레거시에서는 기존처럼 지원하는 항목을 골라 추가할 수 있습니다. 실제 콤마의 저장 상태와 차종에 따라 복원 가능 항목은 달라집니다.
 
 공식 `values` 형식은 안쪽 설정만 편집하고 JSON을 내보낼 때 바깥 정보도 보존합니다. 같은 키가 반복되거나 설정이 안팎에 섞인 파일은 기존 작업을 유지하고 오류를 표시합니다. 모던 정수 항목에서는 `55.0`, `1e0`과 같은 표기를 제외합니다. 서로 다른 차량, 단위, 차간거리 단계 또는 설정 구성은 기준 비교 전에 새 기준을 저장하세요.
 
@@ -42,9 +42,9 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 **설정 → 디바이스** 또는 **도구 → 디바이스 백업 항목 보기**에서 기기 언어, 오픈파일럿 활성화, 가속 페달 조작 시 해제, 미터법, 주행 성향, 차량을 편집합니다. 주행 성향은 누를 때마다 네 단계를 순환합니다. 여기서 언어를 변경하면 콤마용 백업값만 바뀝니다.
 
-- 공식 파일 백업 대상은 275개입니다. 당근파일럿 설정에 245개가 있고 디바이스에서 나머지 30개를 확인할 수 있습니다. 이 중 기기 상태와 주행 기록, 이전 버전 값 등 24개는 읽기 전용입니다.
+- 공식 파일 백업 대상은 270개입니다. 당근파일럿 설정에 245개가 있고 디바이스에서 나머지 25개를 확인할 수 있습니다. 이 중 기기 상태와 약관 기록, 이전 버전 값 등 19개는 읽기 전용입니다.
 - 새 데모는 공식 파일 백업 대상인 메뉴 기본값 245개로 시작합니다. 기기 기록이나 차량 선택을 임의로 채우지 않습니다. 기존 파일을 가져오면 없는 키는 직접 편집할 때만 추가됩니다.
-- 내부 모델(CD210 · Scarab · K-model Nav) 선택은 [별도 파일](https://github.com/ajouatom/openpilot/blob/d85d3129b966eab828629616f843943b3578e054/openpilot/common/big_model_catalog.py#L95-L108)에 저장됩니다. 외부 모델 선택도 일반 백업에 들어가지 않습니다. 콤마의 웹캐럿에서 **도구 → 모델 변경**을 사용하세요.
+- 내부 모델(CD210 · Scarab · K-model Nav) 선택은 [별도 파일](https://github.com/ajouatom/openpilot/blob/83e652968d38d47d7f5272bf7d3c24a28a9780be/openpilot/common/big_model_catalog.py#L95-L108)에 저장됩니다. 외부 모델 선택도 일반 백업에 들어가지 않습니다. 콤마의 웹캐럿에서 **도구 → 모델 변경**을 사용하세요.
 
 ## 차량 선택과 백업 보존
 
@@ -68,6 +68,7 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 ## 업데이트
 
+- **v1.2.0**은 공식 [carrot-wip 83e65296](https://github.com/ajouatom/openpilot/commit/83e652968d38d47d7f5272bf7d3c24a28a9780be) 기준입니다. 모던과 레거시에서 두 파일을 나란히 보고 편집·저장합니다. 기기 기록 5개는 복원 대상에서 빠지며 기존 파일에 있으면 보존합니다.
 - **v1.1.2**에서는 모던과 레거시의 긴 제목과 관련 설정 버튼이 내용에 맞춰 늘어납니다. 수정이력, 백업 오류, 새 데모 내보내기 안내가 현재 화면 언어를 따릅니다. 가져온 파일 이름과 백업 안의 언어 설정은 유지됩니다.
 - **v1.1.1**은 한국어와 영어 화면 전환을 추가하고 모던 복원 대상, 중첩 JSON, 중복 키, 숫자 형식, 검색 선택 해제와 편집 이력 보호를 수정했습니다.
 - **v1.1.0**은 공식 carrot-wip [d85d3129](https://github.com/ajouatom/openpilot/commit/d85d3129b966eab828629616f843943b3578e054)의 계기판 AUTO 녹색 표시와 모던 증감 단위를 반영했습니다. 설정 비교, 선택 적용, 이력, 프로필, 즐겨찾기, 설정 코드와 QR을 오프라인에서 지원합니다.
@@ -128,12 +129,12 @@ Browse or search to edit settings. Tap a numeric value for direct entry. A backu
 
 ### Compare two backups offline
 
-1. Open your backup with **Tools → Import JSON backup**. This replaces the working document.
-2. Choose **Compare and apply selected settings** to inspect another JSON file, QR image or pasted text. **Select matches** adds the visible rows. **Clear all** clears hidden selections too.
-3. Review the checked items and apply. Only selected tokens change. Unknown keys in the working document stay intact. Unknown keys in the comparison file are excluded from merging. Opening the entire comparison file requires confirmation.
+1. In **Tools → Compare and apply selected settings**, load **Mine** on the left and **Theirs** on the right in either order. You can keep the current working file.
+2. Type a number, change the multiplier and tap **− / +**, or tap **← Copy** to take a value from the read-only right side. Editing a checked row clears its selection.
+3. **Save mine** downloads a new JSON file. If rows are checked, review them and choose **Apply & save**. Unedited values and unsupported keys in your backup stay intact. Opening the entire comparison file replaces the working document after confirmation.
 4. Export JSON or use **Compare with original**, **Undo last restore** and **Edit history**. Later edits are protected, even if you type the same value again. History covers up to 1,000 edits in this document.
 
-**Modern selective restore** requires an eligible menu setting with a valid current value. Edit missing or invalid values in Settings. The 30 device fields stay in your file and are excluded from Modern selective restore. Legacy allows supported additions. Actual restore eligibility depends on vehicle capabilities and device state.
+**Modern selective restore** requires an eligible menu setting with a valid current value. Edit missing or invalid values on the left or in Settings. The 25 device fields stay in your file and are excluded from Modern selective restore. Legacy allows supported additions. Actual restore eligibility depends on vehicle capabilities and device state.
 
 The demo edits settings inside a `values` envelope and keeps outer metadata on JSON export. Duplicate keys and ambiguous envelopes leave the current draft intact. Modern integer fields reject decimal and exponent tokens such as `55.0` and `1e0`. Save a new baseline if the vehicle, units, gap capability or settings differ.
 
@@ -147,9 +148,9 @@ On a phone, browser Back closes vehicle and value dialogs first, then walks back
 
 Open **설정 → 디바이스** (Settings → Device) or **도구 → 디바이스 백업 항목 보기** (Tools → View device backup items). Edit the device language, openpilot enable switch, accelerator disengagement, metric units, driving personality or vehicle. Tap the personality to cycle through the four choices. Device language changes the value for the Comma device. Use Tools to change the demo language.
 
-- The official file backup covers 275 keys. The CarrotPilot menu covers 245 and Device shows the remaining 30. Of these, 24 entries for device state, history, legacy values and other parameters without an official editor are read-only.
+- The official file backup covers 270 keys. The CarrotPilot menu covers 245 and Device shows the remaining 25. Of these, 19 entries for device state, history, legacy values and other parameters without an official editor are read-only.
 - A new demo starts with the 245 eligible menu defaults. It leaves vehicle choices and device records unset. Importing a file adds no missing keys until you edit them.
-- The [internal model choice](https://github.com/ajouatom/openpilot/blob/d85d3129b966eab828629616f843943b3578e054/openpilot/common/big_model_catalog.py#L95-L108) (CD210, Scarab or K-model Nav) and external model choice live in separate files. Use **도구 → 모델 변경** (Tools → Change model) on the device.
+- The [internal model choice](https://github.com/ajouatom/openpilot/blob/83e652968d38d47d7f5272bf7d3c24a28a9780be/openpilot/common/big_model_catalog.py#L95-L108) (CD210, Scarab or K-model Nav) and external model choice live in separate files. Use **도구 → 모델 변경** (Tools → Change model) on the device.
 
 ### Vehicle selection and backup preservation
 
@@ -173,6 +174,7 @@ The retired research setting is hidden. Imported `CarrotResearchMode` values are
 
 ### Updates
 
+- **v1.2.0** follows [carrot-wip 83e65296](https://github.com/ajouatom/openpilot/commit/83e652968d38d47d7f5272bf7d3c24a28a9780be). Edit and save side by side in Modern and Legacy. Five counters removed from official restore remain intact in existing backups.
 - **v1.1.2** lets long titles and related settings wrap. Edit history, backup errors and new demo exports follow the display language. Imported names and device language values stay unchanged.
 - **v1.1.1** adds Korean and English display controls and fixes Modern selection rules, nested backups, duplicate keys, numeric tokens, filtered selection, baseline compatibility and undo protection.
 - **v1.1.0** follows official carrot-wip [d85d3129](https://github.com/ajouatom/openpilot/commit/d85d3129b966eab828629616f843943b3578e054) for cluster AUTO color and Modern increments. Adds offline comparison, selective restore, history, profiles, favorites, setting codes and QR.

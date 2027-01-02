@@ -5,7 +5,7 @@
 - Repository: fullmetalsonic/webcarrot-offline-demo (public).
 - Pages source: main branch, repository root.
 - `index.html` and the Release asset `webcarrot-offline-demo.html` must be byte-identical.
-- Version 1.1.2 uses official ajouatom/openpilot carrot-wip commit `d85d3129b966eab828629616f843943b3578e054` (250 settings, 341 Modern vehicle names and 334 Legacy names).
+- Version 1.2.0 uses official ajouatom/openpilot carrot-wip commit `83e652968d38d47d7f5272bf7d3c24a28a9780be` (250 settings, 341 Modern vehicle names and 334 Legacy names).
 - Source schema and vehicle catalog are embedded; no runtime device connection.
 - Published v1.0.0 on 2026-09-24. Pages built successfully and unauthenticated latest-Release API returned HTTP 200 with CORS allowed.
 - Published v1.0.1 on 2026-09-24. Pages built successfully; the latest stable Release API returned HTTP 200 with CORS allowed and `v1.0.1`.
@@ -311,3 +311,9 @@ Only the demo, public documentation and source license notices belong here. Neve
 - Official carrot-wip d85d3129 remains unchanged. Use the active locale for edit sources (including older draft labels), timestamps, backup warnings and generated names. Imported file names and raw JSON remain independent of the display language.
 - Let the existing header and related buttons grow only when needed. Keep Modern counts and chevrons on one line. The search heading and tooltip share the same renderer.
 - Verified 159 tests, 10 update responses and 570 selective edit, reload and undo runs with 156,741 untouched values. Checked 250 cards per mode, 71 menu views and 80 detail views at nine CSS widths with both scrollbar settings in Chromium. No physical phone or device test.
+
+## v1.2.0 · Side-by-side file editing
+
+- Official `ajouatom/openpilot:carrot-wip` at `83e652968d38d47d7f5272bf7d3c24a28a9780be`. The 250-setting schema updates the NaviLimitDisplay description. File backups cover 245 menu and 25 device fields. Preserve old RouteCount, LastUpdateRouteCount, UptimeOnroad, UptimeOffroad and LastUpdateUptimeOnroad tokens without restoring them.
+- The left pane edits the working draft. The right file supplies immutable comparison tokens. Single copies use the same restore checks as selected rows. After an edit, recheck the row and remove its selection. Changing mode, units, car or gap capabilities recalculates all rows.
+- Test both load orders, direct entry followed immediately by save, scale and hold behavior, copy, selection, unsupported fields and wrapped JSON. Use `node --test tests/step-controls.test.cjs`.
