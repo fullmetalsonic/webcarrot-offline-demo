@@ -5,7 +5,7 @@
 - Repository: fullmetalsonic/webcarrot-offline-demo (public).
 - Pages source: main branch, repository root.
 - `index.html` and the Release asset `webcarrot-offline-demo.html` must be byte-identical.
-- Version 1.2.0 uses official ajouatom/openpilot carrot-wip commit `83e652968d38d47d7f5272bf7d3c24a28a9780be` (250 settings, 341 Modern vehicle names and 334 Legacy names).
+- Version 1.2.1 uses official ajouatom/openpilot carrot-wip commit `83e652968d38d47d7f5272bf7d3c24a28a9780be` (250 settings, 341 Modern vehicle names and 334 Legacy names).
 - Source schema and vehicle catalog are embedded; no runtime device connection.
 - Published v1.0.0 on 2026-09-24. Pages built successfully and unauthenticated latest-Release API returned HTTP 200 with CORS allowed.
 - Published v1.0.1 on 2026-09-24. Pages built successfully; the latest stable Release API returned HTTP 200 with CORS allowed and `v1.0.1`.
@@ -317,3 +317,10 @@ Only the demo, public documentation and source license notices belong here. Neve
 - Official `ajouatom/openpilot:carrot-wip` at `83e652968d38d47d7f5272bf7d3c24a28a9780be`. The 250-setting schema updates the NaviLimitDisplay description. File backups cover 245 menu and 25 device fields. Preserve old RouteCount, LastUpdateRouteCount, UptimeOnroad, UptimeOffroad and LastUpdateUptimeOnroad tokens without restoring them.
 - The left pane edits the working draft. The right file supplies immutable comparison tokens. Single copies use the same restore checks as selected rows. After an edit, recheck the row and remove its selection. Changing mode, units, car or gap capabilities recalculates all rows.
 - Test both load orders, direct entry followed immediately by save, scale and hold behavior, copy, selection, unsupported fields and wrapped JSON. Use `node --test tests/step-controls.test.cjs`.
+
+## v1.2.1 · Comparison corrections
+
+- Keep an invalid number visible through a search. Focus the field on save or filter, then restore the search after correction or Escape.
+- Legacy uses the official numeric normalization for reset targets, including defaults below the allowed minimum. Modern keeps the schema default. Do not rewrite untouched values.
+- Reclassify edited rows immediately and finish a held step on release. Verify the active filter, counts, empty state, other selections and the Mine ← Theirs confirmation in both languages.
+- Check update failures in both languages without a second request. Run `node --test tests/step-controls.test.cjs` and verify real JSON downloads in both modes.

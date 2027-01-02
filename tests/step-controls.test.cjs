@@ -2764,3 +2764,96 @@ test('Copy all and copy from the right are independent workspace actions',async(
  assert.deepEqual(await d.exported(),{VEgoStopping:'65'});
  assert.equal(d.run('copiedText'),'{"A":1}');
 });
+
+for (const mode of [1,0]) {
+ const web=mode?'Modern':'Legacy';
+ test(web+' resets out-of-range schema defaults with the official per-mode rule',async()=>{
+  const d=loadDemo(),items=d.params.filter(p=>typeof p.default==='number'&&p.default<p.min);
+  assert.deepEqual(items.map(p=>p.name).sort(),['CruiseButtonTest1','CruiseButtonTest2','CruiseButtonTest3','SoundVolumeAdjust','SoundVolumeAdjustEngage']);
+  const original={CarrotWebMode:String(mode),untouched:' 0 '};
+  for(const p of items)original[p.name]=String(p.max);
+  await d.importJson(original);
+  d.element('workBody').querySelector=()=>null;
+  d.run('review=fileReview('+JSON.stringify(JSON.stringify(Object.fromEntries(items.map(p=>[p.name,'0']))))+',"test")');
+  d.confirmAnswer(false);
+  await d.run("work('resetMine:0')");
+  assert.deepEqual(await d.exported(),original);
+  d.confirmAnswer(true);
+  const expected={...original};
+  for(const [i,p] of items.entries()){
+   await d.run("work('resetMine:"+i+"')");
+   expected[p.name]=String(mode?p.default:p.min);
+   assert.deepEqual(await d.exported(),expected);
+   assert.equal(d.run('review.rows['+i+'].status'),mode?'same':'change');
+  }
+ });
+ test(web+' file comparison removes a reclassified row, updates counts and shows the copy direction',async()=>{
+  const d=loadDemo(),body=d.element('workBody');
+  await d.importJson({CarrotWebMode:String(mode),VEgoStopping:'50',Other:'mine'});
+  Object.assign(d.element('workspace'),{showModal(){this.open=true;}});
+  d.run('showReview(fileReview(\'{"VEgoStopping":"65","Other":"theirs"}\',"B.json"))');
+  for(const label of ['서로 다른 값 1','같은 값 0','복사 불가 1','내 파일에만 있음 1','모두 복사 선택','선택 해제','상대 파일로 교체'])assert.ok(body.innerHTML.includes(label),label);
+  const tabs=['change','same','skip'].map((t,i)=>({dataset:{work:'filter:'+t},textContent:t+' '+[1,0,1][i]}));
+  let removed=0;
+  const row={querySelector:()=>null,remove(){removed++}};
+  body.querySelector=s=>s==='[data-row="0"]'?row:null;
+  body.querySelectorAll=s=>s==='[data-work^="filter:"]'?tabs:[];
+  d.run("review.selected.add('VEgoStopping');showReview(review,true)");
+  assert.match(body.innerHTML,/내 설정[\s\S]*←[\s\S]*상대 설정[\s\S]*B\.json/);
+  await d.run("work('previous')");
+  await d.run("work('copyRow:0')");
+  assert.equal(removed,1);
+  assert.deepEqual(tabs.map(t=>t.textContent),['change 0','same 1','skip 1']);
+  assert.equal(d.run('review.selected.size'),0);
+  await d.run("work('filter:change')");
+  assert.doesNotMatch(body.innerHTML,/data-row="/);
+  await d.run("work('filter:same')");
+  assert.match(body.innerHTML,/data-row="0"/);
+  d.run("editMine({dataset:{mine:'0'},value:'70',defaultValue:'65'})");
+  assert.equal(removed,2);
+  assert.deepEqual(tabs.map(t=>t.textContent),['change 1','same 0','skip 1']);
+  assert.deepEqual(await d.exported(),{CarrotWebMode:String(mode),VEgoStopping:'70',Other:'mine'});
+ });
+ test(web+' a search cannot hide an invalid edit or silently download it',async()=>{
+  const d=loadDemo(),body=d.element('workBody'),search=d.element('workSearch');
+  await d.importJson({CarrotWebMode:String(mode),VEgoStopping:'50'});
+  d.run('review=fileReview(\'{"VEgoStopping":"65"}\',"B.json")');
+  let bad=true,focus=0,reported=0,scrolled=0;
+  const row={dataset:{search:'VEgoStopping'},hidden:true,querySelector:()=>bad?input:null};
+  const input={closest:()=>row,scrollIntoView:()=>scrolled++,focus:()=>focus++,reportValidity:()=>reported++};
+  body.querySelector=s=>s==='input[data-mine]:invalid'&&bad?input:null;
+  body.querySelectorAll=s=>s==='[data-row]'?[row]:[];
+  search.value='unrelated';
+  d.run("filterWorkRows($('workSearch'))");
+  assert.equal(row.hidden,false);
+  await d.run("work('saveMine')");
+  assert.equal(d.downloads.length,0);
+  assert.deepEqual([focus,reported,scrolled],[1,1,1]);
+  bad=false;
+  d.run("filterWorkRows($('workSearch'))");
+  assert.equal(row.hidden,true);
+  await d.run("work('saveMine')");
+  assert.equal(d.downloads.length,1);
+ });
+}
+test('Update failures retranslate without retrying or touching the working backup',async()=>{
+ for(const status of [403,404,429,500,200,'offline','invalid','timeout']){
+  const d=loadDemo();
+  await d.importJson({Unknown:' 01 ',IsMetric:false});
+  const before=await d.exportedText();
+  d.click({tab:'tools'});
+  d.run("let requests=0;fetch=async()=>{requests++;"+(status==='offline'?"throw Error('untranslated network error')":status==='timeout'?"throw Object.assign(Error(),{name:'AbortError'})":status==='invalid'?"return {ok:true,json:()=>{throw new SyntaxError()}}":"return {ok:"+(status===200)+",status:"+status+",json:async()=>({tag_name:'bad'})}")+"}");
+  await d.run('checkForUpdate(true)');
+  const ko=d.run('updateState.status');
+  assert.match(ko,/[가-힣]/);
+  d.click({locale:'en'});
+  const en=d.run('updateState.status');
+  assert.doesNotMatch(en,/[가-힣]/);
+  assert.match(en,/Update check failed/);
+  assert.ok(d.element('screen').innerHTML.includes(en));
+  d.click({locale:'ko'});
+  assert.equal(d.run('updateState.status'),ko);
+  assert.equal(d.run('requests'),1);
+  assert.equal(await d.exportedText(),before);
+ }
+});

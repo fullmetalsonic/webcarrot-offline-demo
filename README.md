@@ -1,4 +1,4 @@
-# WebCarrot 오프라인 설정 데모 v1.2.0 | WebCarrot Offline Settings Demo v1.2.0
+# WebCarrot 오프라인 설정 데모 v1.2.1 | WebCarrot Offline Settings Demo v1.2.1
 
 [데모 바로 실행 · Open the demo](https://fullmetalsonic.github.io/webcarrot-offline-demo/) · [최신 HTML 다운로드 · Download the latest HTML](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases/latest/download/webcarrot-offline-demo.html) · [변경 기록 · Releases](https://github.com/fullmetalsonic/webcarrot-offline-demo/releases)
 
@@ -22,7 +22,7 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 1. **도구 → 백업 비교 · 선택 적용**에서 왼쪽 **내 설정**과 오른쪽 **상대 설정**에 파일을 불러옵니다. 이미 연 내 파일은 그대로 사용할 수 있습니다.
 2. 왼쪽 숫자를 눌러 직접 입력하거나 배율을 고르고 **− / +**로 조절합니다. **← 복사**는 오른쪽 값 하나를 내 설정에 반영합니다. 오른쪽 파일은 읽기 전용입니다.
 3. **내 파일 저장**으로 새 JSON을 받습니다. 체크한 항목이 있으면 내용을 확인한 뒤 **적용 후 저장**합니다. 직접 고친 항목은 선택이 풀립니다.
-4. 여러 항목은 체크한 뒤 **검토 → 적용**할 수 있습니다. 내 파일에서 수정하지 않은 값과 미지원 키는 유지되고 상대 파일의 미지원 키는 섞이지 않습니다. **비교 파일 전체 열기**는 확인 후 작업 전체를 교체합니다.
+4. 여러 항목은 체크한 뒤 **검토 → 적용**할 수 있습니다. 내 파일에서 수정하지 않은 값과 미지원 키는 유지되고 상대 파일의 미지원 키는 섞이지 않습니다. **상대 파일로 교체**는 확인 후 작업 전체를 교체합니다.
 5. **수정 전후 비교**, **마지막 복원 이전 값**, **수정이력**에서 항목별로 되돌릴 수 있습니다. 적용 후 다시 편집한 항목은 마지막 복원 취소에서 보호됩니다.
 
 **모던 선택 복원**은 [공식 복원 조건](https://github.com/ajouatom/openpilot/blob/83e652968d38d47d7f5272bf7d3c24a28a9780be/openpilot/selfdrive/carrot/webapp/crates/server/src/settings/backup/restore.rs#L83-L99)에 맞춰 현재 백업에 유효한 값이 있는 설정만 대상으로 합니다. 없거나 잘못된 값은 왼쪽 편집란이나 설정 메뉴에서 직접 편집하세요. 기기 항목 25개는 JSON에 보존하며 모던 선택 복원에서 제외합니다. 레거시에서는 기존처럼 지원하는 항목을 골라 추가할 수 있습니다. 실제 콤마의 저장 상태와 차종에 따라 복원 가능 항목은 달라집니다.
@@ -68,6 +68,7 @@ WebCarrot 설정 메뉴를 오프라인에서 살펴보고, 차량·파라미터
 
 ## 업데이트
 
+- **v1.2.1**에서 복사나 편집 후 비교 목록과 건수가 함께 바뀝니다. 잘못된 숫자는 검색 중에도 표시합니다. 레거시 기본값 복원과 업데이트 오류 번역을 수정했습니다.
 - **v1.2.0**은 공식 [carrot-wip 83e65296](https://github.com/ajouatom/openpilot/commit/83e652968d38d47d7f5272bf7d3c24a28a9780be) 기준입니다. 모던과 레거시에서 두 파일을 나란히 보고 편집·저장합니다. 기기 기록 5개는 복원 대상에서 빠지며 기존 파일에 있으면 보존합니다.
 - **v1.1.2**에서는 모던과 레거시의 긴 제목과 관련 설정 버튼이 내용에 맞춰 늘어납니다. 수정이력, 백업 오류, 새 데모 내보내기 안내가 현재 화면 언어를 따릅니다. 가져온 파일 이름과 백업 안의 언어 설정은 유지됩니다.
 - **v1.1.1**은 한국어와 영어 화면 전환을 추가하고 모던 복원 대상, 중첩 JSON, 중복 키, 숫자 형식, 검색 선택 해제와 편집 이력 보호를 수정했습니다.
@@ -131,7 +132,7 @@ Browse or search to edit settings. Tap a numeric value for direct entry. A backu
 
 1. In **Tools → Compare and apply selected settings**, load **Mine** on the left and **Theirs** on the right in either order. You can keep the current working file.
 2. Type a number, change the multiplier and tap **− / +**, or tap **← Copy** to take a value from the read-only right side. Editing a checked row clears its selection.
-3. **Save mine** downloads a new JSON file. If rows are checked, review them and choose **Apply & save**. Unedited values and unsupported keys in your backup stay intact. Opening the entire comparison file replaces the working document after confirmation.
+3. **Save mine** downloads a new JSON file. If rows are checked, review them and choose **Apply & save**. Unedited values and unsupported keys in your backup stay intact. **Replace with their file** replaces the working document after confirmation.
 4. Export JSON or use **Compare with original**, **Undo last restore** and **Edit history**. Later edits are protected, even if you type the same value again. History covers up to 1,000 edits in this document.
 
 **Modern selective restore** requires an eligible menu setting with a valid current value. Edit missing or invalid values on the left or in Settings. The 25 device fields stay in your file and are excluded from Modern selective restore. Legacy allows supported additions. Actual restore eligibility depends on vehicle capabilities and device state.
@@ -174,6 +175,7 @@ The retired research setting is hidden. Imported `CarrotResearchMode` values are
 
 ### Updates
 
+- **v1.2.1** keeps the list and counts in sync after a copy or edit. Invalid inputs stay visible during search. Legacy resets and update error translations now follow the active mode and language.
 - **v1.2.0** follows [carrot-wip 83e65296](https://github.com/ajouatom/openpilot/commit/83e652968d38d47d7f5272bf7d3c24a28a9780be). Edit and save side by side in Modern and Legacy. Five counters removed from official restore remain intact in existing backups.
 - **v1.1.2** lets long titles and related settings wrap. Edit history, backup errors and new demo exports follow the display language. Imported names and device language values stay unchanged.
 - **v1.1.1** adds Korean and English display controls and fixes Modern selection rules, nested backups, duplicate keys, numeric tokens, filtered selection, baseline compatibility and undo protection.
